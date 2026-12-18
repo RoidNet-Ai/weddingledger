@@ -1,0 +1,160 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app.dart';
+import '../core/theme.dart';
+import '../data/store.dart';
+import '../ui/record_editor.dart';
+import '../ui/widgets.dart';
+
+/// The envelopes: each category as a bar of committed money with the paid
+/// part filled in, which is how a wedding budget actually runs out.
+class SignaturePage extends StatelessWidget {
+  const SignaturePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final p = Palette.of(c.spec, theme.brightness);
+    final arabic = c.arabic;
+    final categoryField = c.spec.field(c.spec.record.groupField);
+
+    final committed = <String, num>{};
+    final paid = <String, num>{};
+    for (final r in c.records) {
+      final raw = '${r[c.spec.record.groupField] ?? ''}'.trim();
+      final key = raw.isEmpty ? s.t('none') : raw;
+      committed[key] = (committed[key] ?? 0) + c.amountOf(r);
+      if (c.isDone(r)) {
+        paid[key] = (paid[key] ?? 0) + c.amountOf(r);
+      }
+    }
+    String label(String id) {
+      if (categoryField == null) return id;
+      for (final option in categoryField.options) {
+        if (option.id == id) return option.label(arabic);
+      }
+      return id;
+    }
+
+    final rows = committed.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final biggest = rows.isEmpty ? 0 : rows.first.value;
+    final totalCommitted = committed.values.fold<num>(0, (a, b) => a + b);
+    final totalPaid = paid.values.fold<num>(0, (a, b) => a + b);
+
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
+        ),
+        icon: const Icon(Icons.add),
+        label: Text(s.t('addRecord')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+        children: [
+          PageHeader(kicker: c.spec.name(arabic), title: s.t('envelopes')),
+          const SizedBox(height: 6),
+          Text(s.t('envelopesBody'), style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 16),
+          SectionCard(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Figure(
+                    value: formatAmount(totalCommitted, c.currency),
+                    label: s.t('committed'),
+                    size: 24,
+                  ),
+                ),
+                Expanded(
+                  child: Figure(
+                    value: formatAmount(totalCommitted - totalPaid, c.currency),
+                    label: s.t('stillOwed'),
+                    color: p.accent,
+                    size: 24,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          if (rows.isEmpty)
+            SectionCard(
+              child: EmptyState(
+                title: s.t('homeEmptyTitle'),
+                body: s.t('envelopesBody'),
+                icon: Icons.account_balance_wallet_outlined,
+              ),
+            )
+          else
+            for (final row in rows) ...[
+              SectionCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(label(row.key),
+                              style: theme.textTheme.titleMedium),
+                        ),
+                        Text(
+                          formatAmount(row.value, c.currency),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final width = constraints.maxWidth;
+                        final total = biggest == 0
+                            ? 0.0
+                            : (row.value / biggest) * width;
+                        final done = row.value == 0
+                            ? 0.0
+                            : ((paid[row.key] ?? 0) / row.value) * total;
+                        return Stack(
+                          children: [
+                            Container(
+                              height: 12,
+                              width: total,
+                              decoration: BoxDecoration(
+                                color: p.cardDeep,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            Container(
+                              height: 12,
+                              width: done,
+                              decoration: BoxDecoration(
+                                color: p.primary,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      s.t('paidOfShort', {
+                        'paid': formatAmount(paid[row.key] ?? 0, c.currency),
+                        'total': formatAmount(row.value, c.currency),
+                      }),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+        ],
+      ),
+    );
+  }
+}

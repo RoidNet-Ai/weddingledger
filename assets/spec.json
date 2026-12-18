@@ -1,0 +1,301 @@
+{
+ "id": "weddingledger",
+ "package": "com.roidnet.weddingledger",
+ "nameEn": "Wedding Ledger: Budget & Guests",
+ "nameAr": "دفتر الزفاف: الميزانية والمدعوون",
+ "taglineEn": "Every cost, every deposit, and what is still unpaid",
+ "taglineAr": "كل تكلفة وكل عربون وما لم يُدفع بعد",
+ "descriptionEn": "A wedding budget that stays true: each cost with its deposit date, what is paid, what is still owed, and a cost per guest that updates as the list changes.",
+ "readmeEn": "Weddings overspend in deposits, not in flowers. This keeps every cost with its due date and its payment state, totals what is committed, shows what a guest actually costs, and exports the whole ledger when the last invoice arrives.",
+ "motif": "rings",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 20,
+ "private": true,
+ "palette": {
+  "paper": "#FAF4F2",
+  "ink": "#1C1719",
+  "primary": "#6B4A63",
+  "accent": "#B08A3E"
+ },
+ "record": {
+  "oneEn": "Cost",
+  "oneAr": "تكلفة",
+  "manyEn": "Costs",
+  "manyAr": "تكاليف",
+  "titleField": "item",
+  "amountField": "amount",
+  "dateField": "due",
+  "groupField": "category",
+  "doneField": "paid"
+ },
+ "fields": [
+  {
+   "id": "item",
+   "type": "text",
+   "labelEn": "Cost",
+   "labelAr": "التكلفة",
+   "required": true,
+   "hintEn": "Venue deposit",
+   "hintAr": "عربون القاعة"
+  },
+  {
+   "id": "category",
+   "type": "choice",
+   "labelEn": "Category",
+   "labelAr": "الفئة",
+   "options": [
+    {
+     "id": "venue",
+     "en": "Venue",
+     "ar": "القاعة"
+    },
+    {
+     "id": "catering",
+     "en": "Catering",
+     "ar": "الطعام"
+    },
+    {
+     "id": "attire",
+     "en": "Attire",
+     "ar": "الملابس"
+    },
+    {
+     "id": "photos",
+     "en": "Photo and video",
+     "ar": "التصوير"
+    },
+    {
+     "id": "music",
+     "en": "Music",
+     "ar": "الموسيقى"
+    },
+    {
+     "id": "decor",
+     "en": "Decor and flowers",
+     "ar": "الديكور والزهور"
+    },
+    {
+     "id": "invites",
+     "en": "Invitations",
+     "ar": "الدعوات"
+    },
+    {
+     "id": "rings",
+     "en": "Rings",
+     "ar": "الخواتم"
+    },
+    {
+     "id": "other",
+     "en": "Other",
+     "ar": "أخرى"
+    }
+   ]
+  },
+  {
+   "id": "amount",
+   "type": "money",
+   "labelEn": "Amount",
+   "labelAr": "المبلغ",
+   "required": true
+  },
+  {
+   "id": "due",
+   "type": "date",
+   "labelEn": "Due date",
+   "labelAr": "تاريخ الاستحقاق",
+   "required": true
+  },
+  {
+   "id": "paid",
+   "type": "bool",
+   "labelEn": "Paid",
+   "labelAr": "مدفوع"
+  },
+  {
+   "id": "refundable",
+   "type": "bool",
+   "labelEn": "Deposit refundable",
+   "labelAr": "العربون قابل للاسترداد"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "Contract notes",
+   "labelAr": "ملاحظات العقد"
+  },
+  {
+   "id": "invoice",
+   "type": "photo",
+   "labelEn": "Invoice",
+   "labelAr": "الفاتورة"
+  }
+ ],
+ "tools": [
+  {
+   "id": "guest",
+   "titleEn": "Cost per guest",
+   "titleAr": "التكلفة لكل مدعو",
+   "bodyEn": "The catering and venue total divided by the guest count. This is the number that changes when the list grows.",
+   "bodyAr": "إجمالي الطعام والقاعة مقسوم على عدد المدعوين. هذا الرقم هو ما يتغير حين تنمو القائمة.",
+   "inputs": [
+    {
+     "id": "cost",
+     "labelEn": "Catering and venue",
+     "labelAr": "الطعام والقاعة",
+     "type": "number"
+    },
+    {
+     "id": "guests",
+     "labelEn": "Guests",
+     "labelAr": "المدعوون",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Per guest",
+   "resultLabelAr": "لكل مدعو",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "left",
+   "titleEn": "What is left of the budget",
+   "titleAr": "ما تبقى من الميزانية",
+   "bodyEn": "The budget minus everything already committed, paid or not.",
+   "bodyAr": "الميزانية ناقص كل ما التُزم به، مدفوعاً كان أو لا.",
+   "inputs": [
+    {
+     "id": "budget",
+     "labelEn": "Budget",
+     "labelAr": "الميزانية",
+     "type": "number"
+    },
+    {
+     "id": "committed",
+     "labelEn": "Committed",
+     "labelAr": "الملتزم به",
+     "type": "number"
+    }
+   ],
+   "formula": "subtract",
+   "resultLabelEn": "Left",
+   "resultLabelAr": "المتبقي",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "deposit",
+   "titleEn": "A typical deposit",
+   "titleAr": "عربون معتاد",
+   "bodyEn": "A percentage of a supplier's total, which is how most deposits are quoted.",
+   "bodyAr": "نسبة من إجمالي المورّد، وهكذا تُقتبس معظم العربونات.",
+   "inputs": [
+    {
+     "id": "total",
+     "labelEn": "Supplier total",
+     "labelAr": "إجمالي المورّد",
+     "type": "number"
+    },
+    {
+     "id": "pct",
+     "labelEn": "Deposit percent",
+     "labelAr": "نسبة العربون %",
+     "type": "number"
+    }
+   ],
+   "formula": "percent",
+   "resultLabelEn": "Deposit",
+   "resultLabelAr": "العربون",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "The budget is the wedding",
+   "intro1Body": "Every cost with its due date and its payment state, in one ledger.",
+   "intro2Title": "Know the cost per guest",
+   "intro2Body": "The list is the biggest lever. This shows what each additional name actually costs.",
+   "intro3Title": "No surprise invoices",
+   "intro3Body": "Deposits, balances and what is still unpaid, visible before the last month.",
+   "tabSignature": "Envelopes",
+   "envelopes": "The envelopes",
+   "envelopesBody": "Every category as a bar: the committed total, with the paid part filled in.",
+   "committed": "Committed",
+   "stillOwed": "Still owed",
+   "paidOfShort": "Paid {paid} of {total}",
+   "tabRecords": "Payments",
+   "tabTools": "Budget",
+   "tabLibrary": "Vendors",
+   "tabSettings": "Settings"
+  },
+  "ar": {
+   "intro1Title": "الميزانية هي الزفاف",
+   "intro1Body": "كل تكلفة بتاريخ استحقاقها وحالة دفعها، في دفتر واحد.",
+   "intro2Title": "اعرف تكلفة كل مدعو",
+   "intro2Body": "القائمة هي أكبر رافعة. هذا يظهر تكلفة كل اسم إضافي فعلاً.",
+   "intro3Title": "بلا فواتير مفاجئة",
+   "intro3Body": "العربونات والأرصدة وما لم يُدفع، ظاهرة قبل الشهر الأخير.",
+   "tabSignature": "المظاريف",
+   "envelopes": "المظاريف",
+   "envelopesBody": "كل فئة كعمود: الإجمالي الملتزم به والمدفوع مملوءاً.",
+   "committed": "الملتزم به",
+   "stillOwed": "المتبقي",
+   "paidOfShort": "مدفوع {paid} من {total}",
+   "tabRecords": "الدفعات",
+   "tabTools": "الميزانية",
+   "tabLibrary": "الموردون",
+   "tabSettings": "الإعدادات"
+  }
+ },
+ "nav": [
+  "signature",
+  "tools",
+  "library",
+  "records",
+  "settings"
+ ],
+ "signatureIcon": "envelope",
+ "example": [
+  {
+   "item": "Venue",
+   "category": "venue",
+   "amount": 180000,
+   "due": "2026-12-15",
+   "paid": true,
+   "refundable": false,
+   "note": "Deposit and balance paid."
+  },
+  {
+   "item": "Photographer",
+   "category": "photos",
+   "amount": 45000,
+   "due": "2026-12-28",
+   "paid": false,
+   "refundable": true,
+   "note": "Balance on the day."
+  },
+  {
+   "item": "Catering",
+   "category": "catering",
+   "amount": 95000,
+   "due": "2027-01-10",
+   "paid": false,
+   "refundable": false,
+   "note": "120 guests."
+  },
+  {
+   "item": "Band",
+   "category": "music",
+   "amount": 30000,
+   "due": "2027-01-20",
+   "paid": false,
+   "refundable": true,
+   "note": ""
+  }
+ ]
+}

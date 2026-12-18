@@ -1,0 +1,761 @@
+{
+ "chapters": [
+  {
+   "id": "number",
+   "titleEn": "Set the number first",
+   "titleAr": "حدد الرقم أولاً",
+   "subtitleEn": "The guest list and the budget decide each other. Decide in that order.",
+   "subtitleAr": "قائمة المدعوين والميزانية تحدد إحداهما الأخرى. قرر بهذا الترتيب.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Write the total you can actually spend",
+     "titleAr": "اكتب الإجمالي الذي تستطيع إنفاقه فعلاً",
+     "bodyEn": "Not the number you hope for and not what a magazine suggests. Money you have, plus what is genuinely being contributed, is the budget.",
+     "bodyAr": "لا الرقم الذي تتمناه ولا ما تقترحه مجلة. المال الذي لديك وما يُساهم به فعلاً هو الميزانية.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Write the total",
+       "ar": "اكتب الإجمالي"
+      },
+      {
+       "id": "a1t2",
+       "en": "Add the contributions",
+       "ar": "أضف المساهمات"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "Split it into five envelopes",
+     "titleAr": "قسّمها إلى خمسة مظاريف",
+     "bodyEn": "Venue and food, attire, photo, music and decor, everything else. Most weddings overspend in the first envelope and cut the last.",
+     "bodyAr": "القاعة والطعام والملابس والتصوير والموسيقى والديكور وكل ما تبقى. معظم الأعراس تتجاوز في المظروف الأول وتقتطع من الأخير.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Assign a number to each",
+       "ar": "أعطِ كل مظروف رقماً"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "Set the guest count before the venue",
+     "titleAr": "حدد عدد المدعوين قبل القاعة",
+     "bodyEn": "The venue and the food are priced per head, so the count sets half the budget. A list of 120 in a hall for 200 spends money on empty chairs.",
+     "bodyAr": "القاعة والطعام مسعّران للفرد، فالعدد يحدد نصف الميزانية. قائمة 120 في قاعة لـ200 تنفق على كراسٍ فارغة.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Write the guest count",
+       "ar": "اكتب عدد المدعوين"
+      },
+      {
+       "id": "a3t2",
+       "en": "Calculate the cost per guest",
+       "ar": "احسب التكلفة لكل مدعو"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "titleEn": "Keep a contingency of ten percent",
+     "titleAr": "احفظ احتياطياً بعشرة بالمئة",
+     "bodyEn": "Something always appears: a service charge, a delivery, a last-minute addition. Ten percent is not pessimism; it is the difference between a calm month and a loan.",
+     "bodyAr": "شيء ما يظهر دائماً: رسم خدمة أو توصيل أو إضافة في اللحظة الأخيرة. عشرة بالمئة ليست تشاؤماً، بل الفرق بين شهر هادئ وقرض.",
+     "tasks": [
+      {
+       "id": "a4t1",
+       "en": "Set the contingency aside",
+       "ar": "افصل الاحتياطي"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bigthree",
+   "titleEn": "The three costs that decide it",
+   "titleAr": "التكاليف الثلاثة الحاسمة",
+   "subtitleEn": "Venue, food, photo. Everything else is a rounding error.",
+   "subtitleAr": "القاعة والطعام والتصوير. ما بعدها خطأ تقريب.",
+   "items": [
+    {
+     "id": "b1",
+     "titleEn": "Compare venues on the total, not the hire fee",
+     "titleAr": "قارن القاعات بالإجمالي لا بأجرة الإيجار",
+     "bodyEn": "A cheap hall with mandatory catering at twice the price is the expensive option. Compare what the day costs with the minimum spend included.",
+     "bodyAr": "قاعة رخيصة بطعام إلزامي بضعف السعر هي الخيار الغالي. قارن تكلفة اليوم مع الحد الأدنى للإنفاق.",
+     "tasks": [
+      {
+       "id": "b1t1",
+       "en": "Get the minimum spend",
+       "ar": "اعرف الحد الأدنى للإنفاق"
+      },
+      {
+       "id": "b1t2",
+       "en": "Record the total per venue",
+       "ar": "سجّل الإجمالي لكل قاعة"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "titleEn": "Ask what the catering price includes",
+     "titleAr": "اسأل عمّا يشمله سعر الطعام",
+     "bodyEn": "Service charge, staff, crockery, a drinks package, a cake-cutting fee. The line that says excluded is where the budget breaks.",
+     "bodyAr": "رسم الخدمة والطاقم والأواني وباقة المشروبات ورسم تقطيع الكعكة. السطر الذي يقول مستثنى هو حيث تنكسر الميزانية.",
+     "tasks": [
+      {
+       "id": "b2t1",
+       "en": "List the exclusions",
+       "ar": "اكتب الاستثناءات"
+      },
+      {
+       "id": "b2t2",
+       "en": "Add them to the cost",
+       "ar": "أضفها للتكلفة"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "titleEn": "Book the photographer on the album, not the hours",
+     "titleAr": "احجز المصور بالألبوم لا بالساعات",
+     "bodyEn": "Hours are negotiable on the day; the album and the edited set are what you keep. Agree the number of delivered images in writing.",
+     "bodyAr": "الساعات قابلة للتفاوض في اليوم، والألبوم والصور المعدلة هما ما يبقى. اتفق على عدد الصور المسلمة كتابةً.",
+     "tasks": [
+      {
+       "id": "b3t1",
+       "en": "Ask for delivered image count",
+       "ar": "اسأل عن عدد الصور المسلمة"
+      },
+      {
+       "id": "b3t2",
+       "en": "Write it in the contract",
+       "ar": "اكتبه في العقد"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "titleEn": "Decide what you will not pay for",
+     "titleAr": "قرر ما لن تدفع مقابله",
+     "bodyEn": "The photo booth, the fireworks, the second dress. A written list of no keeps the yes list funded.",
+     "bodyAr": "الكشك المصور والألعاب النارية والفستان الثاني. قائمة لا مكتوبة تُبقي قائمة نعم ممولة.",
+     "tasks": [
+      {
+       "id": "b4t1",
+       "en": "Write the no list",
+       "ar": "اكتب قائمة لا"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deposits",
+   "titleEn": "Deposits and contracts",
+   "titleAr": "العربونات والعقود",
+   "subtitleEn": "Every deposit is a small bet that the day happens as planned.",
+   "subtitleAr": "كل عربون رهان صغير أن اليوم سيكون كما خُطط.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "Record every deposit the day you pay it",
+     "titleAr": "سجّل كل عربون يوم دفعه",
+     "bodyEn": "Amount, supplier, date and the invoice photo. Deposits are the money most often forgotten and the hardest to prove.",
+     "bodyAr": "المبلغ والمورّد والتاريخ وصورة الفاتورة. العربونات أكثر ما يُنسى وأصعب ما يُثبت.",
+     "tasks": [
+      {
+       "id": "c1t1",
+       "en": "Add the deposit",
+       "ar": "أضف العربون"
+      },
+      {
+       "id": "c1t2",
+       "en": "Photograph the invoice",
+       "ar": "صوّر الفاتورة"
+      },
+      {
+       "id": "c1t3",
+       "en": "Mark it paid",
+       "ar": "علّمه مدفوعاً"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Ask whether the deposit is refundable",
+     "titleAr": "اسأل إن كان العربون قابلاً للاسترداد",
+     "bodyEn": "Most are not, and some are only refundable if you cancel before a date. The flag on the entry reminds you which is which before a change of plan.",
+     "bodyAr": "معظمها غير قابل للاسترداد، وبعضها فقط إن ألغيت قبل تاريخ. العلامة على القيد تذكرك بأيها أيها قبل تغيير الخطة.",
+     "tasks": [
+      {
+       "id": "c2t1",
+       "en": "Mark refundable or not",
+       "ar": "علّم: قابل للاسترداد أم لا"
+      },
+      {
+       "id": "c2t2",
+       "en": "Write the cancellation date",
+       "ar": "اكتب تاريخ الإلغاء"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Read the cancellation clause out loud",
+     "titleAr": "اقرأ بند الإلغاء بصوت مسموع",
+     "bodyEn": "What happens if the date moves, if the count drops, if the venue closes. It is the clause nobody reads and everybody needs.",
+     "bodyAr": "ماذا يحدث إن تغير التاريخ أو انخفض العدد أو أُغلقت القاعة. البند الذي لا يقرأه أحد ويحتاجه الجميع.",
+     "tasks": [
+      {
+       "id": "c3t1",
+       "en": "Read the clause",
+       "ar": "اقرأ البند"
+      },
+      {
+       "id": "c3t2",
+       "en": "Note the key terms",
+       "ar": "دوّن الشروط الأساسية"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Track what is still owed",
+     "titleAr": "تابع ما لم يُدفع",
+     "bodyEn": "A balance due two weeks before the day is a bill in the worst fortnight. The due date in the ledger moves it earlier.",
+     "bodyAr": "رصيد مستحق قبل أسبوعين من اليوم فاتورة في أسوأ أسبوعين. تاريخ الاستحقاق في الدفتر يقدمه.",
+     "tasks": [
+      {
+       "id": "c4t1",
+       "en": "Add the final balances",
+       "ar": "أضف الأرصدة النهائية"
+      },
+      {
+       "id": "c4t2",
+       "en": "Check what is unpaid",
+       "ar": "تحقق مما لم يُدفع"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "titleEn": "Keep one folder for every contract",
+     "titleAr": "احفظ عقداً واحداً في ملف",
+     "bodyEn": "One photo per contract, in the entry for that supplier. On the day, the folder is the only thing you need to find.",
+     "bodyAr": "صورة لكل عقد في قيد مورّده. في اليوم، الملف هو الشيء الوحيد الذي تحتاج إيجاده.",
+     "tasks": [
+      {
+       "id": "c5t1",
+       "en": "Photograph every contract",
+       "ar": "صوّر كل عقد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guests",
+   "titleEn": "Guests and seating",
+   "titleAr": "المدعوون والجلوس",
+   "subtitleEn": "The list is the biggest lever on the budget.",
+   "subtitleAr": "القائمة أكبر رافعة على الميزانية.",
+   "items": [
+    {
+     "id": "d1",
+     "titleEn": "Build the list in three circles",
+     "titleAr": "ابنِ القائمة في ثلاث دوائر",
+     "bodyEn": "Must, would like, and if there is room. Deciding the circles before the venue is booked is what keeps the count honest.",
+     "bodyAr": "ضروري، ومرغوب، وإن بقي مكان. تحديد الدوائر قبل حجز القاعة هو ما يبقي العدد صادقاً.",
+     "tasks": [
+      {
+       "id": "d1t1",
+       "en": "Write the three lists",
+       "ar": "اكتب القوائم الثلاث"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "titleEn": "Know what each extra guest costs",
+     "titleAr": "اعرف تكلفة كل مدعو إضافي",
+     "bodyEn": "Twenty more people at the per-head price is a number, not a feeling. The calculator makes the trade visible before the invitation is printed.",
+     "bodyAr": "عشرون شخصاً إضافياً بسعر الفرد رقم لا شعور. الحاسبة تجعل المقايضة ظاهرة قبل طباعة الدعوة.",
+     "tasks": [
+      {
+       "id": "d2t1",
+       "en": "Calculate the per-guest cost",
+       "ar": "احسب تكلفة المدعو"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "titleEn": "Confirm numbers two weeks out",
+     "titleAr": "أكّد الأعداد قبل أسبوعين",
+     "bodyEn": "Caterers charge for confirmed covers. Chasing the last twenty replies two weeks early saves paying for people who never came.",
+     "bodyAr": "المطاعم تحاسب على الأعداد المؤكدة. متابعة آخر عشرين رداً قبل أسبوعين توفر الدفع عن أشخاص لم يحضروا.",
+     "tasks": [
+      {
+       "id": "d3t1",
+       "en": "Chase the replies",
+       "ar": "تابع الردود"
+      },
+      {
+       "id": "d3t2",
+       "en": "Confirm the final count",
+       "ar": "أكّد العدد النهائي"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "titleEn": "Keep the seating plan where you can change it",
+     "titleAr": "احفظ مخطط الجلوس حيث تستطيع تغييره",
+     "bodyEn": "Tables change until the last week. A plan you can edit beats a printed board you have to reprint.",
+     "bodyAr": "الطاولات تتغير حتى الأسبوع الأخير. مخطط قابل للتعديل أفضل من لوحة مطبوعة تُعاد طباعتها.",
+     "tasks": [
+      {
+       "id": "d4t1",
+       "en": "Draft the tables",
+       "ar": "اكتب مسودة الطاولات"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lastmonth",
+   "titleEn": "The last month",
+   "titleAr": "الشهر الأخير",
+   "subtitleEn": "Payments, paperwork and the things nobody remembers.",
+   "subtitleAr": "الدفعات والأوراق وما لا يتذكره أحد.",
+   "items": [
+    {
+     "id": "e1",
+     "titleEn": "Pay the balances in date order",
+     "titleAr": "ادفع الأرصدة بترتيب التواريخ",
+     "bodyEn": "The ledger sorted by due date is the payment plan. Doing it in that order stops a forgotten balance becoming a same-day problem.",
+     "bodyAr": "الدفتر المرتب بالتواريخ هو خطة الدفع. الترتيب يمنع رصيداً منسياً من أن يصبح مشكلة اليوم نفسه.",
+     "tasks": [
+      {
+       "id": "e1t1",
+       "en": "Sort by due date",
+       "ar": "رتّب بالتواريخ"
+      },
+      {
+       "id": "e1t2",
+       "en": "Pay what is due",
+       "ar": "ادفع المستحق"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "titleEn": "Collect the documents you will need",
+     "titleAr": "اجمع الوثائق التي ستحتاجها",
+     "bodyEn": "The marriage contract, the IDs, the venue permit if one is required. Each has an office and a queue, and none of them are open on the day.",
+     "bodyAr": "عقد الزواج والهويات وتصريح القاعة إن لزم. لكل منها مكتب وطابور، ولا أحدها يفتح في اليوم نفسه.",
+     "tasks": [
+      {
+       "id": "e2t1",
+       "en": "List the documents",
+       "ar": "اكتب الوثائق"
+      },
+      {
+       "id": "e2t2",
+       "en": "Book the appointments",
+       "ar": "احجز المواعيد"
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "titleEn": "Write the day-of contacts in one place",
+     "titleAr": "اكتب جهات يوم الزفاف في مكان",
+     "bodyEn": "Venue, photographer, caterer, the person holding the rings. On the day nobody should be searching a phone for a number.",
+     "bodyAr": "القاعة والمصور والمطعم ومن يحمل الخواتم. في اليوم لا يجب أن يبحث أحد عن رقم في هاتف.",
+     "tasks": [
+      {
+       "id": "e3t1",
+       "en": "Add every supplier number",
+       "ar": "أضف رقم كل مورّد"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "titleEn": "Export the ledger before the day",
+     "titleAr": "صدّر الدفتر قبل اليوم",
+     "bodyEn": "A PDF of every cost and payment is what settles a final invoice argument in the week after, when nobody remembers what was agreed.",
+     "bodyAr": "ملف PDF بكل تكلفة ودفعة هو ما يحسم جدال الفاتورة الأخيرة في الأسبوع التالي، حين لا يتذكر أحد ما اتُّفق عليه.",
+     "tasks": [
+      {
+       "id": "e4t1",
+       "en": "Export as PDF",
+       "ar": "صدّر PDF"
+      },
+      {
+       "id": "e4t2",
+       "en": "Save a backup",
+       "ar": "احفظ نسخة احتياطية"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "timeline",
+   "titleEn": "The timeline, month by month",
+   "titleAr": "الجدول الزمني شهراً بشهر",
+   "subtitleEn": "What has to be decided by when, so the last month is payments and not panic.",
+   "subtitleAr": "ما يجب حسمه ومتى، ليكون الشهر الأخير دفعات لا ذعراً.",
+   "items": [
+    {
+     "id": "tl1",
+     "titleEn": "Twelve months out",
+     "titleAr": "قبل اثني عشر شهراً",
+     "bodyEn": "Budget, guest count and the venue. Everything after this depends on those three numbers, so nothing else is worth booking first.",
+     "bodyAr": "الميزانية وعدد المدعوين والقاعة. كل ما بعدها يعتمد على هذه الأرقام الثلاثة، فلا يستحق شيء آخر الحجز أولاً.",
+     "tasks": [
+      {
+       "id": "tl1-1",
+       "en": "Set the budget",
+       "ar": "حدد الميزانية"
+      },
+      {
+       "id": "tl1-2",
+       "en": "Set the guest count",
+       "ar": "حدد عدد المدعوين"
+      },
+      {
+       "id": "tl1-3",
+       "en": "Book the venue",
+       "ar": "احجز القاعة"
+      }
+     ]
+    },
+    {
+     "id": "tl2",
+     "titleEn": "Nine months out",
+     "titleAr": "قبل تسعة أشهر",
+     "bodyEn": "The three suppliers that book out first: photographer, caterer and music. Each needs a deposit and a written scope.",
+     "bodyAr": "الموردون الثلاثة الأسرع حجزاً: المصور والمطعم والموسيقى. لكل منهم عربون ونطاق مكتوب.",
+     "tasks": [
+      {
+       "id": "tl2-1",
+       "en": "Book the photographer",
+       "ar": "احجز المصور"
+      },
+      {
+       "id": "tl2-2",
+       "en": "Confirm the caterer",
+       "ar": "أكد المطعم"
+      },
+      {
+       "id": "tl2-3",
+       "en": "Book the music",
+       "ar": "احجز الموسيقى"
+      }
+     ]
+    },
+    {
+     "id": "tl3",
+     "titleEn": "Six months out",
+     "titleAr": "قبل ستة أشهر",
+     "bodyEn": "Attire, rings, invitations and the paperwork that has an office behind it. The paperwork is the one that cannot be rushed in the final week.",
+     "bodyAr": "الملابس والخواتم والدعوات والأوراق التي خلفها مكتب. الأوراق هي ما لا يمكن استعجاله في الأسبوع الأخير.",
+     "tasks": [
+      {
+       "id": "tl3-1",
+       "en": "Order the attire",
+       "ar": "اطلب الملابس"
+      },
+      {
+       "id": "tl3-2",
+       "en": "Order the rings",
+       "ar": "اطلب الخواتم"
+      },
+      {
+       "id": "tl3-3",
+       "en": "Check the legal paperwork",
+       "ar": "تحقق من الأوراق الرسمية"
+      }
+     ]
+    },
+    {
+     "id": "tl4",
+     "titleEn": "Three months out",
+     "titleAr": "قبل ثلاثة أشهر",
+     "bodyEn": "Invitations out, seating drafted, and the balance dates confirmed with every supplier. This is the month where the ledger pays for itself.",
+     "bodyAr": "إرسال الدعوات ومسودة الجلوس وتأكيد تواريخ الأرصدة مع كل مورّد. هذا الشهر الذي يسدد فيه الدفتر ثمنه.",
+     "tasks": [
+      {
+       "id": "tl4-1",
+       "en": "Send the invitations",
+       "ar": "أرسل الدعوات"
+      },
+      {
+       "id": "tl4-2",
+       "en": "Draft the seating",
+       "ar": "اكتب مسودة الجلوس"
+      },
+      {
+       "id": "tl4-3",
+       "en": "Confirm every balance date",
+       "ar": "أكّد كل تاريخ رصيد"
+      }
+     ]
+    },
+    {
+     "id": "tl5",
+     "titleEn": "One month out",
+     "titleAr": "قبل شهر",
+     "bodyEn": "Final numbers, final payments, the day-of contacts and the run sheet. Everything that is still a decision should be decided now.",
+     "bodyAr": "الأعداد النهائية والدفعات الأخيرة وجهات يوم الزفاف وجدول اليوم. كل ما هو ما يزال قراراً يجب حسمه الآن.",
+     "tasks": [
+      {
+       "id": "tl5-1",
+       "en": "Confirm the final count",
+       "ar": "أكّد العدد النهائي"
+      },
+      {
+       "id": "tl5-2",
+       "en": "Pay what is due",
+       "ar": "ادفع المستحق"
+      },
+      {
+       "id": "tl5-3",
+       "en": "Write the run sheet",
+       "ar": "اكتب جدول اليوم"
+      }
+     ]
+    },
+    {
+     "id": "tl6",
+     "titleEn": "The week of",
+     "titleAr": "أسبوع الزفاف",
+     "bodyEn": "Collect the documents, hand the run sheet to two people, and stop adding. A change this week costs double and is noticed by nobody.",
+     "bodyAr": "اجمع الوثائق وسلّم جدول اليوم لشخصين وتوقف عن الإضافة. تغيير هذا الأسبوع يكلف ضعفاً ولا يلاحظه أحد.",
+     "tasks": [
+      {
+       "id": "tl6-1",
+       "en": "Collect the documents",
+       "ar": "اجمع الوثائق"
+      },
+      {
+       "id": "tl6-2",
+       "en": "Give the run sheet to two people",
+       "ar": "سلّم الجدول لشخصين"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contracts",
+   "titleEn": "Supplier contract checks",
+   "titleAr": "فحص عقود الموردين",
+   "subtitleEn": "Five lines to read before you sign, on every contract.",
+   "subtitleAr": "خمسة أسطر تُقرأ قبل التوقيع في كل عقد.",
+   "items": [
+    {
+     "id": "sc1",
+     "titleEn": "What is included, in numbers",
+     "titleAr": "ما هو مشمول، بالأرقام",
+     "bodyEn": "Hours, covers, delivered images, bottles, staff. A contract that says 'full service' has not said anything you can hold anyone to.",
+     "bodyAr": "الساعات والأعداد والصور المسلمة والقوارير والطاقم. عقد يقول «خدمة كاملة» لم يقل شيئاً يمكن الاحتجاج به.",
+     "tasks": [
+      {
+       "id": "sc1-1",
+       "en": "Write the numbers into the entry",
+       "ar": "اكتب الأرقام في القيد"
+      }
+     ]
+    },
+    {
+     "id": "sc2",
+     "titleEn": "The payment schedule",
+     "titleAr": "جدول الدفعات",
+     "bodyEn": "How much, on which dates, and what happens to each payment if the date changes. The last payment should follow the work, not precede it.",
+     "bodyAr": "كم وفي أي تواريخ وما يحدث لكل دفعة إن تغير التاريخ. الدفعة الأخيرة تتبع العمل لا تسبقه.",
+     "tasks": [
+      {
+       "id": "sc2-1",
+       "en": "Record each payment date",
+       "ar": "سجّل كل تاريخ دفعة"
+      }
+     ]
+    },
+    {
+     "id": "sc3",
+     "titleEn": "Cancellation and postponement",
+     "titleAr": "الإلغاء والتأجيل",
+     "bodyEn": "What is refundable and until when, and what happens if the venue or the supplier cancels. Read it out loud; it is the clause nobody reads.",
+     "bodyAr": "ما هو قابل للاسترداد وحتى متى، وما يحدث إن ألغت القاعة أو المورّد. اقرأه بصوت مسموع؛ هو البند الذي لا يقرأه أحد.",
+     "tasks": [
+      {
+       "id": "sc3-1",
+       "en": "Write the cancellation deadline",
+       "ar": "اكتب مهلة الإلغاء"
+      }
+     ]
+    },
+    {
+     "id": "sc4",
+     "titleEn": "Who else they will send",
+     "titleAr": "من سيرسلونه",
+     "bodyEn": "A named photographer, a named coordinator, or 'someone from the team'. The difference matters on the day and should be in the contract.",
+     "bodyAr": "مصور بالاسم أو منسق بالاسم أو «أحد من الفريق». الفرق مهم في اليوم ويجب أن يكون في العقد.",
+     "tasks": [
+      {
+       "id": "sc4-1",
+       "en": "Get the names in writing",
+       "ar": "احصل على الأسماء كتابةً"
+      }
+     ]
+    },
+    {
+     "id": "sc5",
+     "titleEn": "Insurance and liability",
+     "titleAr": "التأمين والمسؤولية",
+     "bodyEn": "Who pays if a guest is injured, a venue is damaged, or the equipment fails. Ask for the certificate rather than assuming.",
+     "bodyAr": "من يدفع إن أُصيب مدعو أو تضررت قاعة أو تعطلت المعدات. اطلب الشهادة بدل الافتراض.",
+     "tasks": [
+      {
+       "id": "sc5-1",
+       "en": "Ask for the certificate",
+       "ar": "اطلب الشهادة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guestlist",
+   "titleEn": "Guest list etiquette",
+   "titleAr": "آداب قائمة المدعوين",
+   "subtitleEn": "Four decisions that keep the list from becoming the problem.",
+   "subtitleAr": "أربع قرارات تمنع القائمة من أن تصبح المشكلة.",
+   "items": [
+    {
+     "id": "gl1",
+     "titleEn": "Plus-ones, decided once",
+     "titleAr": "المرافقون، قرار واحد",
+     "bodyEn": "Either every adult gets one or only couples living together do. A rule applied unevenly is what people remember.",
+     "bodyAr": "إما لكل بالغ مرافق أو للأزواج الساكنين معاً فقط. القاعدة غير المطردة هي ما يتذكره الناس.",
+     "tasks": [
+      {
+       "id": "gl1-1",
+       "en": "Write the plus-one rule",
+       "ar": "اكتب قاعدة المرافق"
+      }
+     ]
+    },
+    {
+     "id": "gl2",
+     "titleEn": "Children, decided once",
+     "titleAr": "الأطفال، قرار واحد",
+     "bodyEn": "A child-free wedding is fine if it is said early and kindly on the invitation. Said late, it is a babysitting crisis for forty people.",
+     "bodyAr": "زفاف بلا أطفال مقبول إن قيل مبكراً بلطف في الدعوة. قيل متأخراً يصبح أزمة جليسة لأربعين شخصاً.",
+     "tasks": [
+      {
+       "id": "gl2-1",
+       "en": "Decide and state it early",
+       "ar": "قرر واذكره مبكراً"
+      }
+     ]
+    },
+    {
+     "id": "gl3",
+     "titleEn": "The people you must invite",
+     "titleAr": "من يجب دعوتهم",
+     "bodyEn": "Family politics is cheaper than family resentment. Put the obligation names on the list first and build the rest around them.",
+     "bodyAr": "سياسة العائلة أرخص من ضغينتها. ضع أسماء الواجب أولاً وابنِ الباقي حولها.",
+     "tasks": [
+      {
+       "id": "gl3-1",
+       "en": "List the obligation guests",
+       "ar": "اكتب مدعوي الواجب"
+      }
+     ]
+    },
+    {
+     "id": "gl4",
+     "titleEn": "Tell the ones who cannot come",
+     "titleAr": "أبلغ من لا يستطيع الحضور",
+     "bodyEn": "A short message to the people who will notice they were not invited is worth more than a perfect seating chart.",
+     "bodyAr": "رسالة قصيرة لمن سيلاحظ أنه لم يُدعَ أثمن من مخطط جلوس مثالي.",
+     "tasks": [
+      {
+       "id": "gl4-1",
+       "en": "Send the short messages",
+       "ar": "أرسل الرسائل القصيرة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "titleEn": "The week after",
+   "titleAr": "الأسبوع التالي",
+   "subtitleEn": "Three things that cost nothing now and a lot later.",
+   "subtitleAr": "ثلاثة أشياء لا تكلف الآن وتكلف كثيراً لاحقاً.",
+   "items": [
+    {
+     "id": "af1",
+     "titleEn": "Settle the last invoices against the ledger",
+     "titleAr": "سوِّ آخر الفواتير مقابل الدفتر",
+     "bodyEn": "Compare each final invoice with what was agreed and what was paid. This is the only week in which anyone remembers the details.",
+     "bodyAr": "قارن كل فاتورة أخيرة بما اتُّفق عليه وما دُفع. هذا الأسبوع الوحيد الذي يتذكر فيه أحد التفاصيل.",
+     "tasks": [
+      {
+       "id": "af1-1",
+       "en": "Check each final invoice",
+       "ar": "راجع كل فاتورة أخيرة"
+      }
+     ]
+    },
+    {
+     "id": "af2",
+     "titleEn": "Collect the photos and the deliverables",
+     "titleAr": "استلم الصور والمخرجات",
+     "bodyEn": "The album, the video and the files are on a timeline of their own. Note the promised date in the ledger so it is not forgotten in three months.",
+     "bodyAr": "الألبوم والفيديو والملفات لها جدولها. دوّن التاريخ الموعود في الدفتر حتى لا يُنسى بعد ثلاثة أشهر.",
+     "tasks": [
+      {
+       "id": "af2-1",
+       "en": "Record the delivery date",
+       "ar": "سجّل تاريخ التسليم"
+      }
+     ]
+    },
+    {
+     "id": "af3",
+     "titleEn": "Write the thank-you list while you remember",
+     "titleAr": "اكتب قائمة الشكر وأنت تتذكر",
+     "bodyEn": "Who gave what, and who helped. A list made in the first week is a list that gets used; one made in the third month is a guess.",
+     "bodyAr": "من أعطى ماذا ومن ساعد. قائمة في الأسبوع الأول قائمة تُستخدم؛ وفي الشهر الثالث تخمين.",
+     "tasks": [
+      {
+       "id": "af3-1",
+       "en": "Record each gift",
+       "ar": "سجّل كل هدية"
+      },
+      {
+       "id": "af3-2",
+       "en": "Save the backup",
+       "ar": "احفظ نسخة احتياطية"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
