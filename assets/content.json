@@ -72,6 +72,20 @@
        "ar": "افصل الاحتياطي"
       }
      ]
+    },
+    {
+     "id": "n9",
+     "titleEn": "The guest count is the budget",
+     "titleAr": "عدد المدعوين هو الميزانية",
+     "bodyEn": "Every guest is a plate, a chair, a favour and a slice, so the count decides the total before any supplier does. Fix the number first, then let it move ten at a time, and watch what ten costs before you agree to twenty.",
+     "bodyAr": "كل مدعو طبق وكرسي وتذكار وحصة، فعدد المدعوين يحدد الإجمالي قبل أي مزوّد. ثبّت الرقم أولاً، ثم حرّكه عشرةً عشرة، وانظر كم تكلف العشرة قبل أن توافق على عشرين.",
+     "tasks": [
+      {
+       "id": "n9t1",
+       "en": "Set the guest number",
+       "ar": "حدد عدد المدعوين"
+      }
+     ]
     }
    ]
   },
@@ -150,6 +164,20 @@
        "id": "b4t1",
        "en": "Write the no list",
        "ar": "اكتب قائمة لا"
+      }
+     ]
+    },
+    {
+     "id": "b9",
+     "titleEn": "What to cut when the total goes over",
+     "titleAr": "ما يُحذف حين يتجاوز الإجمالي",
+     "bodyEn": "Cut from the parts nobody photographs: transport, favours, the second dress, the extra hour of band. Cutting the food or the room is remembered for years; cutting the favours is remembered by nobody, including the people who took one home.",
+     "bodyAr": "احذف من الأجزاء التي لا يصوّرها أحد: النقل، والتذكارات، والفستان الثاني، وساعة إضافية للفرقة. تقليص الطعام أو القاعة يُذكر سنوات؛ أما التذكارات فلا يذكرها أحد، ولا من أخذ واحداً إلى بيته.",
+     "tasks": [
+      {
+       "id": "b9t1",
+       "en": "List the three least-remembered items",
+       "ar": "اكتب ثلاثة بنود لا يذكرها أحد"
       }
      ]
     }
@@ -256,6 +284,34 @@
        "ar": "صوّر كل عقد"
       }
      ]
+    },
+    {
+     "id": "d9",
+     "titleEn": "The deposit you will not get back",
+     "titleAr": "العربون الذي لن يعود",
+     "bodyEn": "Assume every deposit is gone the day you pay it, then read what triggers a refund. A date, a headcount, a weather clause: the trigger is the only part worth arguing about eight months later.",
+     "bodyAr": "اعتبر كل عربون مفقوداً يوم دفعه، ثم اقرأ ما الذي يعيده. تاريخ، أو عدد حضور، أو بند طقس: المحرّك هو الجزء الوحيد الذي يستحق الجدال بعد ثمانية أشهر.",
+     "tasks": [
+      {
+       "id": "d9t1",
+       "en": "Write the cancellation date for each supplier",
+       "ar": "اكتب تاريخ الإلغاء لكل مزوّد"
+      }
+     ]
+    },
+    {
+     "id": "d10",
+     "titleEn": "The balances that fall after the wedding",
+     "titleAr": "الأرصدة التي تستحق بعد الزفاف",
+     "bodyEn": "The final invoice often arrives the week you are away. Put every balance date in the ledger before the day, so nothing is paid late from a beach and nothing is paid twice by two people who each thought the other had not.",
+     "bodyAr": "الفاتورة الأخيرة تصل غالباً في الأسبوع الذي تكون فيه مسافراً. ضع كل تاريخ رصيد في الدفتر قبل اليوم، فلا يُدفع شيء متأخراً من شاطئ، ولا مرتين من شخصين ظنّ كل منهما أن الآخر لم يدفع.",
+     "tasks": [
+      {
+       "id": "d10t1",
+       "en": "Enter every balance date",
+       "ar": "أدخل كل تاريخ رصيد"
+      }
+     ]
     }
    ]
   },
@@ -324,6 +380,34 @@
        "id": "d4t1",
        "en": "Draft the tables",
        "ar": "اكتب مسودة الطاولات"
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "titleEn": "The B list, written before the A list is full",
+     "titleAr": "قائمة ب قبل أن تكتمل أ",
+     "bodyEn": "Twenty names you would invite if a room freed up turn a cancellation from a loss into a swap. Written afterwards, in the last week, it is a scramble with a printer.",
+     "bodyAr": "عشرون اسماً تدعوهم لو خلا مقعد يحوّلون الإلغاء من خسارة إلى تبديل. أما كتابتها لاحقاً، في الأسبوع الأخير، فهي هرولة مع طابعة.",
+     "tasks": [
+      {
+       "id": "g9t1",
+       "en": "Write the B list",
+       "ar": "اكتب قائمة ب"
+      }
+     ]
+    },
+    {
+     "id": "g10",
+     "titleEn": "A plus-one rule you can defend",
+     "titleAr": "قاعدة للمرافق يمكن الدفاع عنها",
+     "bodyEn": "Married, engaged, living together, or travelling more than an hour: pick one rule and say it once, to everyone, in the same words. A rule applied unevenly costs more than the extra plate ever would.",
+     "bodyAr": "متزوجان، أو مخطوبان، أو يعيشان معاً، أو يسافران أكثر من ساعة: اختر قاعدة واحدة وقلها مرة واحدة للجميع بالكلمات نفسها. القاعدة المطبقة بتفاوت تكلف أكثر من الطبق الإضافي.",
+     "tasks": [
+      {
+       "id": "g10t1",
+       "en": "Write the plus-one rule",
+       "ar": "اكتب قاعدة المرافق"
       }
      ]
     }
@@ -404,6 +488,20 @@
        "id": "e4t2",
        "en": "Save a backup",
        "ar": "احفظ نسخة احتياطية"
+      }
+     ]
+    },
+    {
+     "id": "l9",
+     "titleEn": "The week before: stop deciding",
+     "titleAr": "الأسبوع الأخير: توقف عن القرار",
+     "bodyEn": "Anything not decided seven days out stays as it is. The last week is for confirming numbers with suppliers, packing, and sleeping; an idea that arrives then costs three times what it cost in March and is judged twice as harshly.",
+     "bodyAr": "كل ما لم يُقرر قبل سبعة أيام يبقى كما هو. الأسبوع الأخير لتثبيت الأعداد مع المزوّدين، والتجهيز، والنوم؛ والفكرة التي تصل حينها تكلف ثلاثة أضعاف ما كلفته في آذار وتُحكم عليها بضعف القسوة.",
+     "tasks": [
+      {
+       "id": "l9t1",
+       "en": "Freeze the decisions",
+       "ar": "جمّد القرارات"
       }
      ]
     }
@@ -752,6 +850,20 @@
        "id": "af3-2",
        "en": "Save the backup",
        "ar": "احفظ نسخة احتياطية"
+      }
+     ]
+    },
+    {
+     "id": "a9",
+     "titleEn": "The invoices nobody chases",
+     "titleAr": "فواتير لا يطاردها أحد",
+     "bodyEn": "The photographer album, the dress cleaning, the venue damage deposit, the band extra hour. They arrive after the day and are easy to pay twice or not at all; list them before the wedding while you still have the paperwork in one place.",
+     "bodyAr": "ألبوم المصور، وتنظيف الفستان، وتأمين تلف القاعة، وساعة الفرقة الإضافية. تصل بعد اليوم ويسهل دفعها مرتين أو عدم دفعها؛ اكتبها قبل الزفاف ما دامت الأوراق في مكان واحد.",
+     "tasks": [
+      {
+       "id": "a9t1",
+       "en": "List the after-invoices",
+       "ar": "اكتب فواتير ما بعد الزفاف"
       }
      ]
     }
