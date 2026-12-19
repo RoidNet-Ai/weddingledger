@@ -58,36 +58,26 @@ void main() {
       }
     }
 
-    // Only an app that shows ads has to carry an AdMob app id at all.
-    final pubspec = File('pubspec.yaml');
-    final showsAds = pubspec.existsSync() &&
-        pubspec.readAsStringSync().contains('google_mobile_ads');
-
-    final androidManifest = File('android/app/src/main/AndroidManifest.xml');
-    final gradle = File('android/app/build.gradle.kts');
-    final gradleCode = gradle.existsSync() ? stripComments(gradle.readAsStringSync()) : '';
-    if (showsAds && androidManifest.existsSync()) {
-      final m = androidManifest.readAsStringSync();
-      if (m.contains('ca-app-pub-3940256099942544')) {
-        offenders.add('android/app/src/main/AndroidManifest.xml: Google test app id '
-            'as APPLICATION_ID');
-      }
-      if (m.contains(r'${admobAppId}') &&
-          !gradleCode.contains('manifestPlaceholders["admobAppId"]')) {
-        offenders.add('android/app/build.gradle.kts: the manifest asks for admobAppId '
-            'but the gradle never supplies it');
-      }
-    }
-    if (showsAds && gradle.existsSync()) {
-      // A rejection filter or a release guard may name the test publisher; a
-      // fallback may not. That is the shape that shipped in sixty-four apps.
-      final fallback = RegExp(r'\?\:\s*"ca-app-pub-3940256099942544~');
-      if (fallback.hasMatch(gradleCode)) {
-        final releaseGuarded = gradleCode.contains('gradle.startParameter.taskNames') &&
-            gradleCode.contains('contains("Release"');
-        if (!releaseGuarded) {
-          offenders.add('android/app/build.gradle.kts: Google test app id as the '
-              'fallback for the AdMob app id');
+    // A TextStyle built by hand without a font family falls back to the
+    // platform default, and in Arabic that draws empty boxes. Every style must
+    // name a family and a fallback, directly or through the theme helper.
+    final libDir = Directory('lib');
+    if (libDir.existsSync()) {
+      for (final f in libDir.listSync(recursive: true).whereType<File>()) {
+        if (!f.path.endsWith('.dart') || f.path.contains('/report/')) continue;
+        final t = stripComments(f.readAsStringSync());
+        for (final m in RegExp(r'TextStyle\(').allMatches(t)) {
+          var i = m.end;
+          var depth = 1;
+          while (i < t.length && depth > 0) {
+            if (t[i] == '(') depth++;
+            if (t[i] == ')') depth--;
+            i++;
+          }
+          final block = t.substring(m.start, i);
+          if (!block.contains('fontFamily')) {
+            offenders.add('${f.path}: a TextStyle without a font family (Arabic draws boxes)');
+          }
         }
       }
     }

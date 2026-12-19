@@ -342,5 +342,83 @@
    "note": ""
   }
  ],
- "descriptionAr": "الجانب المالي من الزفاف، وهو فقط: كل تكلفة مع موعد عربونها، وما دُفع، وما بقي، والدفعة القادمة، وتكلفة الضيف الواحد التي تتغير مع تغير القائمة. لا سوق ولا توجيه إلى موردين، ولا حساب تسجّل فيه. يعمل دون إنترنت، بالعربية والإنجليزية."
+ "descriptionAr": "الجانب المالي من الزفاف، وهو فقط: كل تكلفة مع موعد عربونها، وما دُفع، وما بقي، والدفعة القادمة، وتكلفة الضيف الواحد التي تتغير مع تغير القائمة. لا سوق ولا توجيه إلى موردين، ولا حساب تسجّل فيه. يعمل دون إنترنت، بالعربية والإنجليزية.",
+ "exampleI18n": {
+  "en": [
+   {
+    "item": "Venue",
+    "category": "venue",
+    "amount": 180000,
+    "due": "2026-12-15",
+    "paid": true,
+    "refundable": false,
+    "note": "Deposit and balance paid."
+   },
+   {
+    "item": "Photographer",
+    "category": "photos",
+    "amount": 45000,
+    "due": "2026-12-28",
+    "paid": false,
+    "refundable": true,
+    "note": "Balance on the day."
+   },
+   {
+    "item": "Catering",
+    "category": "catering",
+    "amount": 95000,
+    "due": "2027-01-10",
+    "paid": false,
+    "refundable": false,
+    "note": "120 guests."
+   },
+   {
+    "item": "Band",
+    "category": "music",
+    "amount": 30000,
+    "due": "2027-01-20",
+    "paid": false,
+    "refundable": true,
+    "note": ""
+   }
+  ],
+  "ar": [
+   {
+    "item": "مكان الحفل",
+    "category": "venue",
+    "amount": 180000,
+    "due": "2026-12-15",
+    "paid": true,
+    "refundable": false,
+    "note": "العربون والباقي مدفوعان."
+   },
+   {
+    "item": "المصوّر",
+    "category": "photos",
+    "amount": 45000,
+    "due": "2026-12-28",
+    "paid": false,
+    "refundable": true,
+    "note": "الباقي يوم الحفل."
+   },
+   {
+    "item": "الضيافة",
+    "category": "catering",
+    "amount": 95000,
+    "due": "2027-01-10",
+    "paid": false,
+    "refundable": false,
+    "note": "120 ضيفاً."
+   },
+   {
+    "item": "الفرقة الموسيقية",
+    "category": "music",
+    "amount": 30000,
+    "due": "2027-01-20",
+    "paid": false,
+    "refundable": true,
+    "note": ""
+   }
+  ]
+ }
 }
