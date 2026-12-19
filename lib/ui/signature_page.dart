@@ -61,22 +61,44 @@ class SignaturePage extends StatelessWidget {
           Text(s.t('envelopesBody'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
           SectionCard(
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Figure(
-                    value: formatAmount(totalCommitted, c.currency),
-                    label: s.t('committed'),
-                    size: 24,
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Figure(
+                        value: formatAmount(totalCommitted, c.currency),
+                        label: s.t('committed'),
+                        size: 24,
+                      ),
+                    ),
+                    Expanded(
+                      child: Figure(
+                        value: formatAmount(totalCommitted - totalPaid, c.currency),
+                        label: s.t('stillOwed'),
+                        color: p.accent,
+                        size: 24,
+                      ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: Figure(
-                    value: formatAmount(totalCommitted - totalPaid, c.currency),
-                    label: s.t('stillOwed'),
-                    color: p.accent,
-                    size: 24,
-                  ),
+                const SizedBox(height: 8),
+                // The sum on the screen, so the reader can check the total
+                // against the envelopes below instead of believing it.
+                Text(
+                  rows.length > 5
+                      ? s.t('reconcileMany', {
+                          'count': '${rows.length}',
+                          'total': formatAmount(totalCommitted, c.currency),
+                        })
+                      : s.t('reconcile', {
+                          'parts': rows
+                              .map((r) => formatAmount(r.value, c.currency))
+                              .join(' + '),
+                          'total': formatAmount(totalCommitted, c.currency),
+                        }),
+                  style: theme.textTheme.bodySmall,
                 ),
               ],
             ),
