@@ -9,17 +9,6 @@ import '../ui/widgets.dart';
 
 /// The envelopes: each category as a bar of committed money with the paid
 /// part filled in, which is how a wedding budget actually runs out.
-/// A due date alone makes the reader do the arithmetic the screen exists to do:
-/// whether the payment is late. Today is "today", a future date is "in N days",
-/// a past one is "N days overdue", each in the form its count asks for.
-String _dueLabel(L s, DateTime due, DateTime now) {
-  final d0 = DateTime(due.year, due.month, due.day);
-  final t0 = DateTime(now.year, now.month, now.day);
-  final days = d0.difference(t0).inDays;
-  if (days == 0) return s.t('dueToday');
-  return days > 0 ? s.tn('dueInDays', days) : s.tn('dueOverdue', -days);
-}
-
 class SignaturePage extends StatelessWidget {
   const SignaturePage({super.key});
 
@@ -144,7 +133,7 @@ class SignaturePage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     '${formatDate(parseDate(unpaid.first['due'])!, arabic)} · '
-                    '${_dueLabel(s, parseDate(unpaid.first['due'])!, DateTime.now())}',
+                    '${dueStateLabel(s, parseDate(unpaid.first['due'])!, DateTime.now())}',
                     style: theme.textTheme.bodySmall,
                   ),
                 ],
