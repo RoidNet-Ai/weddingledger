@@ -21,7 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/theme.dart';
 import 'package:weddingledger/data/store.dart';
-import 'package:weddingledger/ui/home_page.dart';
+import 'package:weddingledger/ui/signature_page.dart';
 
 const _records = [
   {'item': "Hall deposit", 'category': 'venue', 'amount': 45000, 'due': '2027-03-01', 'paid': true, 'refundable': true, 'note': "Deposit paid; the balance is due on the night."},
@@ -221,7 +221,7 @@ void main() {
                 locale: arabic ? const Locale('ar') : const Locale('en'),
                 supportedLocales: const [Locale('en'), Locale('ar')],
                 localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                home: const HomePage(),
+                home: const SignaturePage(),
               ),
             ),
           ),

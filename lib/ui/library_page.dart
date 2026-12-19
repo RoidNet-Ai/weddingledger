@@ -79,10 +79,17 @@ class LibraryPage extends StatelessWidget {
                               // they are.
                               Expanded(
                                 child: Text(
-                                  s.t('stepsDone', {
-                                    'done': '${c.chapterDone(chapter)}',
-                                    'total': '${chapter.taskCount}',
-                                  }),
+                                  // The noun follows the number: three to ten
+                                  // takes the plural, eleven and up the
+                                  // singular. tn picks the form from the total.
+                                  s.tn(
+                                    'stepsDone',
+                                    chapter.taskCount,
+                                    {
+                                      'done': '${c.chapterDone(chapter)}',
+                                      'total': '${chapter.taskCount}',
+                                    },
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.end,
