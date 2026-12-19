@@ -167,9 +167,9 @@ void main() {
       debugDisableShadows = false; // real soft shadows, not solid shapes
       addTearDown(() => debugDisableShadows = true);
       // ignore: avoid_print
-      print('BOOT start arabic=\$arabic');
+      debugPrint('BOOT start arabic=\$arabic');
       final controller = await _boot(arabic: arabic);
-      print('BOOT done');
+      debugPrint('BOOT done');
       // Taller than a phone: the lists have room to end above the floating
       // button, and the card bleeds off the bottom of the frame anyway.
       tester.view.physicalSize = const Size(1170, 2900);
@@ -179,7 +179,7 @@ void main() {
       final key = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(key: key, child: RoidApp(controller: controller)));
       await tester.pump(const Duration(milliseconds: 600));
-      print('PUMPED shell');
+      debugPrint('PUMPED shell');
 
       final nav = controller.spec.nav.isEmpty
           ? const ['home', 'records', 'library', 'tools', 'settings']
@@ -199,9 +199,9 @@ void main() {
       debugDisableShadows = false; // real soft shadows, not solid shapes
       addTearDown(() => debugDisableShadows = true);
       // ignore: avoid_print
-      print('BOOT start arabic=\$arabic');
+      debugPrint('BOOT start arabic=\$arabic');
       final controller = await _boot(arabic: arabic);
-      print('BOOT done');
+      debugPrint('BOOT done');
       // Taller than a phone: the lists have room to end above the floating
       // button, and the card bleeds off the bottom of the frame anyway.
       tester.view.physicalSize = const Size(1170, 2900);
