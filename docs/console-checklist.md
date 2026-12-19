@@ -53,7 +53,11 @@ id are matched character for character by the app, RevenueCat and the store.
     device unless the user exports a file.
   Confirm each line against the current AdMob and RevenueCat disclosures before
   submitting; the SDKs' behaviour, not this file, is the source of truth.
-- Privacy policy URL: required because of ads. Not written yet, and it is his.
+- Privacy policy URL: https://roidnet.com/links/app-privacy.html (checked today,
+  answers 200 with the real policy). Terms, where a field asks for one:
+  https://roidnet.com/links/app-terms.html. Both pages are written in Arabic;
+  the listing is bilingual, so an English reader lands on Arabic text. Worth a
+  word in his ear, not a blocker.
 
 ## 5. Store listing
 
