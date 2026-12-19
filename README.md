@@ -1,8 +1,8 @@
-# Wedding Ledger: Budget & Guests
+# Wedding Budget Ledger
 
 The money side of a wedding, and only the money: every cost with its deposit date, what is paid, what is still owed, the next payment due, and a cost per guest that updates as the list changes. No marketplace, no vendor steering, nothing to sign up for. Works offline, in Arabic and English.
 
-دفتر الزفاف: الميزانية والمدعوون
+دفتر ميزانية الزفاف
 
 ## What it is
 

@@ -1,8 +1,8 @@
 {
  "id": "weddingledger",
  "package": "com.roidnet.weddingledger",
- "nameEn": "Wedding Ledger: Budget & Guests",
- "nameAr": "دفتر الزفاف: الميزانية والمدعوون",
+ "nameEn": "Wedding Budget Ledger",
+ "nameAr": "دفتر ميزانية الزفاف",
  "taglineEn": "Every cost, every deposit, and what is still unpaid",
  "taglineAr": "كل تكلفة وكل عربون وما لم يُدفع بعد",
  "descriptionEn": "The money side of a wedding, and only the money: every cost with its deposit date, what is paid, what is still owed, the next payment due, and a cost per guest that updates as the list changes. No marketplace, no vendor steering, nothing to sign up for. Works offline, in Arabic and English.",
@@ -249,7 +249,11 @@
    "perGuestSentence": "Removing a guest does not remove money already committed: the deposits stay, so each remaining guest carries more.",
    "guestReconcile": "{parts} = {total} committed, divided by {guests} guests",
    "guestNoneYet": "Log the catering and venue costs and this fills in by itself.",
-   "perGuestLabel": "Per guest"
+   "perGuestLabel": "Per guest",
+   "perGuestVenue": "Catering and venue",
+   "perGuestAll": "Whole budget",
+   "guestReconcileAll": "{total} committed in all, divided by {guests} guests",
+   "guestReconcileVenue": "{parts} = {total} committed, divided by {guests} guests"
   },
   "ar": {
    "intro1Title": "الميزانية هي الزفاف",
@@ -285,7 +289,11 @@
    "perGuestSentence": "حذف مدعو لا يحذف مالاً التُزم به: العربونات تبقى، فيحمل كل مدعو متبقٍ أكثر.",
    "guestReconcile": "{parts} = {total} ملتزم به، مقسوماً على {guests} مدعواً",
    "guestNoneYet": "سجّل تكلفة الطعام والقاعة ويمتلئ هذا الرقم وحده.",
-   "perGuestLabel": "لكل مدعو"
+   "perGuestLabel": "لكل مدعو",
+   "perGuestVenue": "الطعام والقاعة",
+   "perGuestAll": "الميزانية كلها",
+   "guestReconcileAll": "{total} ملتزم به إجمالاً، مقسوماً على {guests} مدعواً",
+   "guestReconcileVenue": "{parts} = {total} ملتزم به، مقسوماً على {guests} مدعواً"
   }
  },
  "nav": [

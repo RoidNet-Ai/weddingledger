@@ -5,9 +5,9 @@ promise; neither is a word-for-word translation of the other.
 
 ## Title
 
-Wedding Ledger: Budget & Guests
+Wedding Budget Ledger
 
-دفتر الزفاف: الميزانية والمدعوون
+دفتر ميزانية الزفاف
 
 ## Short description
 

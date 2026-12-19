@@ -32,6 +32,19 @@ void main() {
     expect(after.paid, before.paid);
   });
 
+  test('the whole budget gives a second, larger figure from the same count', () {
+    const all = {'catering', 'venue', 'photos', 'music'};
+    final venue = guestSummary(records, guests: 120, categories: categories);
+    final everything = guestSummary(records, guests: 120, categories: all);
+    expect(everything.committed, 320000);
+    expect(everything.perGuest, closeTo(2666.67, 0.01));
+    expect(everything.perGuest, greaterThan(venue.perGuest));
+    // Both move the same way when the list shrinks.
+    final fewer = guestSummary(records, guests: 100, categories: all);
+    expect(fewer.perGuest, closeTo(3200, 0.001));
+    expect(fewer.committed, everything.committed);
+  });
+
   test('no guests is not a division by zero', () {
     final g = guestSummary(records, guests: 0, categories: categories);
     expect(g.perGuest, 0);

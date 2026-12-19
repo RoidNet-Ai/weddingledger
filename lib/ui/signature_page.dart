@@ -282,10 +282,18 @@ class _GuestCardState extends State<_GuestCard> {
     final c = AppScope.of(context);
     final s = c.strings;
     final theme = Theme.of(context);
-    final summary = guestSummary(
+    final venue = guestSummary(
       widget.records,
       guests: _guests,
       categories: {'catering', 'venue'},
+    );
+    final everything = guestSummary(
+      widget.records,
+      guests: _guests,
+      categories: widget.records
+          .map((r) => '${r['category'] ?? ''}')
+          .where((k) => k.isNotEmpty)
+          .toSet(),
     );
     final parts = widget.records
         .where((r) => {'catering', 'venue'}.contains('${r['category'] ?? ''}'))
@@ -304,50 +312,67 @@ class _GuestCardState extends State<_GuestCard> {
             children: [
               Expanded(
                 child: Figure(
-                  value: summary.guests <= 0 || summary.committed <= 0
+                  value: venue.guests <= 0 || venue.committed <= 0
                       ? '—'
-                      : formatAmount(summary.perGuest.round(), widget.currency),
-                  label: s.t('perGuestLabel'),
-                  size: 26,
+                      : formatAmount(venue.perGuest.round(), widget.currency),
+                  label: s.t('perGuestVenue'),
+                  size: 24,
                   color: widget.accent,
                 ),
               ),
-              Column(
-                children: [
-                  Text(s.t('guestsLabel'), style: theme.textTheme.labelSmall),
-                  Row(
-                    children: [
-                  IconButton(
-                    onPressed: _loaded ? () => _setGuests(_guests - 1) : null,
-                    icon: const Icon(Icons.remove_circle_outline),
-                    tooltip: s.t('guestsLabel'),
-                  ),
-                  Text('${summary.guests}', style: theme.textTheme.titleMedium),
-                  IconButton(
-                    onPressed: _loaded ? () => _setGuests(_guests + 1) : null,
-                    icon: const Icon(Icons.add_circle_outline),
-                    tooltip: s.t('guestsLabel'),
-                  ),
-                    ],
-                  ),
-                ],
+              Expanded(
+                child: Figure(
+                  value: everything.guests <= 0 || everything.committed <= 0
+                      ? '—'
+                      : formatAmount(everything.perGuest.round(), widget.currency),
+                  label: s.t('perGuestAll'),
+                  size: 24,
+                  color: widget.primary,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          if (summary.committed <= 0)
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text(s.t('guestsLabel'), style: theme.textTheme.labelSmall),
+              IconButton(
+                onPressed: _loaded ? () => _setGuests(_guests - 1) : null,
+                icon: const Icon(Icons.remove_circle_outline),
+                tooltip: s.t('guestsLabel'),
+              ),
+              Text('${venue.guests}', style: theme.textTheme.titleMedium),
+              IconButton(
+                onPressed: _loaded ? () => _setGuests(_guests + 1) : null,
+                icon: const Icon(Icons.add_circle_outline),
+                tooltip: s.t('guestsLabel'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          if (venue.committed <= 0)
             Text(s.t('guestNoneYet'), style: theme.textTheme.bodySmall)
-          else
+          else ...[
             Text(
-              s.t('guestReconcile', {
+              s.t('guestReconcileVenue', {
                 'parts': parts
                     .map((a) => formatAmount(a, widget.currency))
                     .join(' + '),
-                'total': formatAmount(summary.committed, widget.currency),
-                'guests': '${summary.guests}',
+                'total': formatAmount(venue.committed, widget.currency),
+                'guests': '${venue.guests}',
               }),
               style: theme.textTheme.bodySmall,
             ),
+            const SizedBox(height: 2),
+            Text(
+              s.t('guestReconcileAll', {
+                'total': formatAmount(everything.committed, widget.currency),
+                'guests': '${everything.guests}',
+              }),
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
           const SizedBox(height: 8),
           Text(
             s.t('perGuestSentence'),
