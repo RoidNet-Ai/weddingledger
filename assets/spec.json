@@ -243,7 +243,13 @@
    "dueOverdue.one": "{n} day overdue",
    "dueOverdue.two": "{n} days overdue",
    "dueOverdue.few": "{n} days overdue",
-   "dueOverdue.many": "{n} days overdue"
+   "dueOverdue.many": "{n} days overdue",
+   "costPerGuest": "Cost per guest",
+   "guestsLabel": "Guests",
+   "perGuestSentence": "Removing a guest does not remove money already committed: the deposits stay, so each remaining guest carries more.",
+   "guestReconcile": "{parts} = {total} committed, divided by {guests} guests",
+   "guestNoneYet": "Log the catering and venue costs and this fills in by itself.",
+   "perGuestLabel": "Per guest"
   },
   "ar": {
    "intro1Title": "الميزانية هي الزفاف",
@@ -273,7 +279,13 @@
    "dueOverdue.one": "متأخر يوماً واحداً",
    "dueOverdue.two": "متأخر يومين",
    "dueOverdue.few": "متأخر {n} أيام",
-   "dueOverdue.many": "متأخر {n} يوماً"
+   "dueOverdue.many": "متأخر {n} يوماً",
+   "costPerGuest": "التكلفة لكل مدعو",
+   "guestsLabel": "المدعوون",
+   "perGuestSentence": "حذف مدعو لا يحذف مالاً التُزم به: العربونات تبقى، فيحمل كل مدعو متبقٍ أكثر.",
+   "guestReconcile": "{parts} = {total} ملتزم به، مقسوماً على {guests} مدعواً",
+   "guestNoneYet": "سجّل تكلفة الطعام والقاعة ويمتلئ هذا الرقم وحده.",
+   "perGuestLabel": "لكل مدعو"
   }
  },
  "nav": [

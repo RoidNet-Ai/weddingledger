@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/guest_summary.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
@@ -110,6 +113,14 @@ class SignaturePage extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 16),
+          _GuestCard(
+            records: c.records,
+            currency: c.currency,
+            arabic: arabic,
+            accent: p.accent,
+            primary: p.primary,
+          ),
           if (unpaid.isNotEmpty) ...[
             const SizedBox(height: 16),
             SectionCard(
@@ -212,6 +223,136 @@ class SignaturePage extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
+        ],
+      ),
+    );
+  }
+}
+
+/// What one guest costs, and the sentence that makes it honest. The count is a
+/// real field the user sets, the money is the catering and venue records they
+/// already logged, and the figure is the one divided by the other. Dropping a
+/// guest does not drop the deposits, so the line says so instead of quietly
+/// showing a smaller number.
+class _GuestCard extends StatefulWidget {
+  const _GuestCard({
+    required this.records,
+    required this.currency,
+    required this.arabic,
+    required this.accent,
+    required this.primary,
+  });
+
+  final List<Map<String, dynamic>> records;
+  final String currency;
+  final bool arabic;
+  final Color accent;
+  final Color primary;
+
+  @override
+  State<_GuestCard> createState() => _GuestCardState();
+}
+
+class _GuestCardState extends State<_GuestCard> {
+  static const _key = 'guests';
+  int _guests = 120;
+  var _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((prefs) {
+      if (!mounted) return;
+      setState(() {
+        _guests = prefs.getInt(_key) ?? 120;
+        _loaded = true;
+      });
+    });
+  }
+
+  Future<void> _setGuests(int value) async {
+    final next = value < 0 ? 0 : value;
+    setState(() => _guests = next);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_key, next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final summary = guestSummary(
+      widget.records,
+      guests: _guests,
+      categories: {'catering', 'venue'},
+    );
+    final parts = widget.records
+        .where((r) => {'catering', 'venue'}.contains('${r['category'] ?? ''}'))
+        .map((r) => r['amount'])
+        .whereType<num>()
+        .where((a) => a > 0)
+        .toList();
+
+    return SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.t('costPerGuest'), style: theme.textTheme.labelLarge),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: Figure(
+                  value: summary.guests <= 0 || summary.committed <= 0
+                      ? '—'
+                      : formatAmount(summary.perGuest.round(), widget.currency),
+                  label: s.t('perGuestLabel'),
+                  size: 26,
+                  color: widget.accent,
+                ),
+              ),
+              Column(
+                children: [
+                  Text(s.t('guestsLabel'), style: theme.textTheme.labelSmall),
+                  Row(
+                    children: [
+                  IconButton(
+                    onPressed: _loaded ? () => _setGuests(_guests - 1) : null,
+                    icon: const Icon(Icons.remove_circle_outline),
+                    tooltip: s.t('guestsLabel'),
+                  ),
+                  Text('${summary.guests}', style: theme.textTheme.titleMedium),
+                  IconButton(
+                    onPressed: _loaded ? () => _setGuests(_guests + 1) : null,
+                    icon: const Icon(Icons.add_circle_outline),
+                    tooltip: s.t('guestsLabel'),
+                  ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          if (summary.committed <= 0)
+            Text(s.t('guestNoneYet'), style: theme.textTheme.bodySmall)
+          else
+            Text(
+              s.t('guestReconcile', {
+                'parts': parts
+                    .map((a) => formatAmount(a, widget.currency))
+                    .join(' + '),
+                'total': formatAmount(summary.committed, widget.currency),
+                'guests': '${summary.guests}',
+              }),
+              style: theme.textTheme.bodySmall,
+            ),
+          const SizedBox(height: 8),
+          Text(
+            s.t('perGuestSentence'),
+            style: theme.textTheme.bodySmall?.copyWith(color: widget.accent),
+          ),
         ],
       ),
     );
