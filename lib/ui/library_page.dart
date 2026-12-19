@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/ads/banner_ad_bar.dart';
-import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import 'widgets.dart';
@@ -29,8 +28,7 @@ class LibraryPage extends StatelessWidget {
                   kicker: s.t('reference'),
                   title: s.t('tabLibrary'),
                   trailing: Pill(
-                    text: itemsCountLabel(
-                        c.content.itemCount, c.arabic, s),
+                    text: s.tn('itemsCount', c.content.itemCount),
                     tone: PillTone.quiet,
                   ),
                 ),
@@ -79,8 +77,7 @@ class LibraryPage extends StatelessWidget {
                           Row(
                             children: [
                               Text(
-                                itemsCountLabel(
-                                    chapter.items.length, c.arabic, s),
+                                s.tn('itemsCount', chapter.items.length),
                                 style: theme.textTheme.bodySmall,
                               ),
                               const Spacer(),

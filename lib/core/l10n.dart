@@ -1,17 +1,5 @@
 /// Every user-facing line goes through one table per language. Arabic is
 /// written as Arabic, not as English word order with Arabic words.
-/// A counted noun in Arabic has four forms: one, two, three to ten, and eleven
-/// and above. "{n} عنصر" is the singular after every number, which reads as a
-/// translation at five and at forty-six alike, so the count is built here
-/// rather than interpolated from one string.
-String itemsCountLabel(int n, bool arabic, L s) {
-  if (!arabic) return s.t('itemsCount', {'n': '$n'});
-  if (n == 1) return 'عنصر واحد';
-  if (n == 2) return 'عنصران';
-  if (n <= 10) return '$n عناصر';
-  return '$n عنصراً';
-}
-
 class L {
   L(this.code, this._map);
   final String code;
@@ -21,6 +9,20 @@ class L {
     var value = _map[key] ?? baseStrings['en']![key] ?? key;
     args.forEach((k, v) => value = value.replaceAll('{$k}', v));
     return d(value);
+  }
+
+  /// A counted noun, in the form its count asks for. Arabic has four: one,
+  /// two, three to ten, and eleven and up. A sentence written for one number is
+  /// wrong for the next. The table carries the four forms as key.one, key.two,
+  /// key.few, key.many; English uses one and many.
+  String tn(String key, int n) {
+    final v = n.abs();
+    final form = !isArabic
+        ? (v == 1 ? 'one' : 'many')
+        : (v == 1 ? 'one' : (v == 2 ? 'two' : (v <= 10 ? 'few' : 'many')));
+    final table = _map['$key.$form'] ?? baseStrings[code]?['$key.$form'];
+    final fallback = _map[key] ?? baseStrings[code]?[key] ?? key;
+    return d((table ?? fallback).replaceAll('{n}', '$v'));
   }
 
   /// Latin digits in every language, and a number run kept in written order
@@ -109,7 +111,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'filterAll': 'All',
     'noRecordsTitle': 'No records',
     'noRecordsBody': 'Records you add are kept on this phone and work offline.',
-    'recordsCount': '{n} records',
+    'recordsCount.one': '{n} record',
+    'recordsCount.two': '{n} records',
+    'recordsCount.few': '{n} records',
+    'recordsCount.many': '{n} records',
     'addRecord': 'Add',
     'editRecord': 'Edit',
     'save': 'Save',
@@ -125,7 +130,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'exported': 'Saved',
     'exportFailed': 'Could not save the file',
     'chapters': 'Chapters',
-    'itemsCount': '{n} items',
+    'itemsCount.one': '{n} item',
+    'itemsCount.two': '{n} items',
+    'itemsCount.few': '{n} items',
+    'itemsCount.many': '{n} items',
     'tasksDone': '{done} of {total}',
     'markAll': 'Mark all done',
     'resetProgress': 'Clear progress',
@@ -243,7 +251,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'filterAll': 'الكل',
     'noRecordsTitle': 'لا توجد سجلات',
     'noRecordsBody': 'السجلات التي تضيفها تبقى على هذا الهاتف وتعمل دون إنترنت.',
-    'recordsCount': '{n} سجل',
+    'recordsCount.one': 'سجل واحد',
+    'recordsCount.two': 'سجلان',
+    'recordsCount.few': '{n} سجلات',
+    'recordsCount.many': '{n} سجلاً',
     'addRecord': 'إضافة',
     'editRecord': 'تعديل',
     'save': 'حفظ',
@@ -259,7 +270,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'exported': 'تم الحفظ',
     'exportFailed': 'تعذر حفظ الملف',
     'chapters': 'الفصول',
-    'itemsCount': '{n} عنصر',
+    'itemsCount.one': 'عنصر واحد',
+    'itemsCount.two': 'عنصران',
+    'itemsCount.few': '{n} عناصر',
+    'itemsCount.many': '{n} عنصراً',
     'tasksDone': '{done} من {total}',
     'markAll': 'تحديد الكل',
     'resetProgress': 'مسح التقدم',
