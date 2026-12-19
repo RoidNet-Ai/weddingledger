@@ -1,0 +1,235 @@
+// Store-art captures, not regression goldens.
+//
+// These frames feed store/screenshots/tools/render.py. Every frame is the app's
+// own widget tree drawn at phone size and written straight to PNG: no painted
+// screens, nothing compared by the suite.
+//
+//   flutter test test/store_shots_test.dart
+//
+// Records are seeded through the same prefs key the app reads, so the screens
+// show filled, believable entries.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:weddingledger/app.dart';
+import 'package:weddingledger/core/theme.dart';
+import 'package:weddingledger/data/store.dart';
+import 'package:weddingledger/ui/home_page.dart';
+
+const _records = [
+  {'item': "Hall deposit", 'category': 'venue', 'amount': 45000, 'due': '2027-03-01', 'paid': true, 'refundable': true, 'note': "Deposit paid; the balance is due on the night."},
+  {'item': "Catering, 180 guests", 'category': 'catering', 'amount': 108000, 'due': '2027-05-15', 'paid': false, 'refundable': false, 'note': "Two tastings done, menu signed."},
+  {'item': "Photographer, full day", 'category': 'photos', 'amount': 28000, 'due': '2027-04-10', 'paid': true, 'refundable': false, 'note': "Includes the album."},
+  {'item': "Bride's dress", 'category': 'attire', 'amount': 18000, 'due': '2027-02-20', 'paid': true, 'refundable': false, 'note': "Two fittings left."},
+  {'item': "Groom's suit", 'category': 'attire', 'amount': 6500, 'due': '2027-03-05', 'paid': true, 'refundable': false, 'note': "Alterations included."},
+  {'item': "Florist and table decor", 'category': 'decor', 'amount': 14000, 'due': '2027-05-01', 'paid': false, 'refundable': false, 'note': "Sample centrepiece approved."},
+  {'item': "Band and DJ", 'category': 'music', 'amount': 22000, 'due': '2027-05-20', 'paid': false, 'refundable': true, 'note': "Deposit refundable until April."},
+  {'item': "Invitations and printing", 'category': 'invites', 'amount': 4200, 'due': '2027-01-15', 'paid': true, 'refundable': false, 'note': "120 cards, both languages."},
+  {'item': "Wedding cake", 'category': 'catering', 'amount': 5500, 'due': '2027-05-10', 'paid': false, 'refundable': false, 'note': "Three tiers, pistachio."},
+  {'item': "The rings", 'category': 'rings', 'amount': 12000, 'due': '2027-02-01', 'paid': true, 'refundable': false, 'note': "Engraved, collected."},
+  {'item': "Hair and makeup", 'category': 'other', 'amount': 6000, 'due': '2027-05-25', 'paid': false, 'refundable': false, 'note': "Trial booked for March."},
+  {'item': "Guest transport", 'category': 'other', 'amount': 3500, 'due': '2027-05-30', 'paid': false, 'refundable': true, 'note': "Two coaches, refundable until May."},
+];
+
+// The same wedding, entered in Arabic.
+const _recordsAr = [
+  {'item': "عربون القاعة", 'category': 'venue', 'amount': 45000, 'due': '2027-03-01', 'paid': true, 'refundable': true, 'note': "العربون مدفوع، والباقي ليلة الحفل."},
+  {'item': "الضيافة، 180 ضيفا", 'category': 'catering', 'amount': 108000, 'due': '2027-05-15', 'paid': false, 'refundable': false, 'note': "تذوقان، والقائمة موقعة."},
+  {'item': "مصور يوم كامل", 'category': 'photos', 'amount': 28000, 'due': '2027-04-10', 'paid': true, 'refundable': false, 'note': "يشمل الألبوم."},
+  {'item': "فستان العروس", 'category': 'attire', 'amount': 18000, 'due': '2027-02-20', 'paid': true, 'refundable': false, 'note': "بقي قياسان."},
+  {'item': "بدلة العريس", 'category': 'attire', 'amount': 6500, 'due': '2027-03-05', 'paid': true, 'refundable': false, 'note': "التعديلات مشمولة."},
+  {'item': "الزهور وتنسيق الطاولات", 'category': 'decor', 'amount': 14000, 'due': '2027-05-01', 'paid': false, 'refundable': false, 'note': "تم اعتماد نموذج الطاولة."},
+  {'item': "الفرقة والدي جي", 'category': 'music', 'amount': 22000, 'due': '2027-05-20', 'paid': false, 'refundable': true, 'note': "العربون مسترد حتى أبريل."},
+  {'item': "الدعوات والطباعة", 'category': 'invites', 'amount': 4200, 'due': '2027-01-15', 'paid': true, 'refundable': false, 'note': "120 بطاقة بلغتين."},
+  {'item': "كعكة الزفاف", 'category': 'catering', 'amount': 5500, 'due': '2027-05-10', 'paid': false, 'refundable': false, 'note': "ثلاث طبقات بالفستق."},
+  {'item': "الخواتم", 'category': 'rings', 'amount': 12000, 'due': '2027-02-01', 'paid': true, 'refundable': false, 'note': "منقوشة، تم الاستلام."},
+  {'item': "الشعر والمكياج", 'category': 'other', 'amount': 6000, 'due': '2027-05-25', 'paid': false, 'refundable': false, 'note': "تجربة في مارس."},
+  {'item': "نقل الضيوف", 'category': 'other', 'amount': 3500, 'due': '2027-05-30', 'paid': false, 'refundable': true, 'note': "حافلتان، مسترد حتى مايو."},
+];
+
+const _tasks = <String, bool>{
+  'a1t1': true,
+  'a1t2': true,
+  'a2t1': true,
+  'a3t1': true,
+  'b1t1': true,
+  'b1t2': true,
+  'b2t1': true,
+  'b2t2': true,
+  'b3t1': true,
+  'c1t1': true,
+  'c1t2': true,
+  'c1t3': true,
+  'c2t1': true,
+  'c2t2': true,
+  'c3t1': true,
+  'c3t2': true,
+  'd1t1': true,
+  'd2t1': true,
+  'd3t1': true,
+  'd3t2': true,
+  'e1t1': true,
+  'e1t2': true,
+  'e2t1': true,
+  'e2t2': true,
+  'e3t1': true,
+  'tl1-1': true,
+  'tl1-2': true,
+  'tl1-3': true,
+  'tl2-1': true,
+  'tl2-2': true,
+  'tl2-3': true,
+  'tl3-1': true,
+  'tl3-2': true,
+  'tl3-3': true,
+  'tl4-1': true,
+  'tl4-2': true,
+  'sc1-1': true,
+  'sc2-1': true,
+  'sc3-1': true,
+  'gl1-1': true,
+  'gl2-1': true,
+  'af1-1': true,
+  'af2-1': true,
+  'af3-1': true,
+};
+
+/// Where the frames go, found from wherever the test runner starts: the first
+/// ancestor that holds a store/ directory. Keeps the captures out of test/.
+String captureDir() {
+  var d = Directory.current;
+  for (var i = 0; i < 4; i++) {
+    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    d = d.parent;
+  }
+  return 'store/captures';
+}
+
+Future<void> _loadFonts() async {
+  final noto = FontLoader('Noto Sans')
+    ..addFont(rootBundle.load('assets/fonts/noto/NotoSans-Regular.ttf'))
+    ..addFont(rootBundle.load('assets/fonts/noto/NotoSans-Bold.ttf'));
+  await noto.load();
+  final almarai = FontLoader('Almarai')
+    ..addFont(rootBundle.load('assets/fonts/almarai/Almarai-Regular.ttf'))
+    ..addFont(rootBundle.load('assets/fonts/almarai/Almarai-Bold.ttf'))
+    ..addFont(rootBundle.load('assets/fonts/almarai/Almarai-ExtraBold.ttf'));
+  await almarai.load();
+  final icons = FontLoader('MaterialIcons')
+    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  await icons.load();
+}
+
+Future<AppController> _boot({required bool arabic}) async {
+  SharedPreferences.setMockInitialValues({
+    'records': jsonEncode(arabic ? _recordsAr : _records),
+    'example_active': false,
+    'tasks': jsonEncode(_tasks),
+    'intro_seen': true,
+    if (arabic) 'language': 'ar',
+  });
+  return AppController.load();
+}
+
+Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
+  final path = '${captureDir()}/$name.png';
+  if (File(path).existsSync()) return;
+  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 3.0);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
+    image.dispose();
+  });
+}
+
+void main() {
+  // The test renderer draws shadows as solid shapes by default, which turns a
+  // soft button shadow into a black ring. Draw the real shadow.
+  debugDisableShadows = false;
+
+  setUpAll(() async {
+    Directory(captureDir()).createSync(recursive: true);
+    await _loadFonts();
+  });
+
+  for (final arabic in [false, true]) {
+    final suffix = arabic ? '_ar' : '';
+
+    testWidgets('capture ${arabic ? 'ar' : 'en'} tabs', (tester) async {
+      debugDisableShadows = false; // real soft shadows, not solid shapes
+      addTearDown(() => debugDisableShadows = true);
+      // ignore: avoid_print
+      print('BOOT start arabic=\$arabic');
+      final controller = await _boot(arabic: arabic);
+      print('BOOT done');
+      // Taller than a phone: the lists have room to end above the floating
+      // button, and the card bleeds off the bottom of the frame anyway.
+      tester.view.physicalSize = const Size(1170, 2900);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final key = GlobalKey();
+      await tester.pumpWidget(RepaintBoundary(key: key, child: RoidApp(controller: controller)));
+      await tester.pump(const Duration(milliseconds: 600));
+      print('PUMPED shell');
+
+      final nav = controller.spec.nav.isEmpty
+          ? const ['home', 'records', 'library', 'tools', 'settings']
+          : controller.spec.nav;
+      for (var i = 0; i < nav.length; i++) {
+        if (i > 0) {
+          await tester.tap(find.byType(NavigationDestination).at(i));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 600));
+        }
+        await _shoot(tester, key, 'tab_${nav[i]}$suffix');
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+    }, timeout: const Timeout(Duration(seconds: 60)));
+
+    testWidgets('capture ${arabic ? 'ar' : 'en'} home', (tester) async {
+      debugDisableShadows = false; // real soft shadows, not solid shapes
+      addTearDown(() => debugDisableShadows = true);
+      // ignore: avoid_print
+      print('BOOT start arabic=\$arabic');
+      final controller = await _boot(arabic: arabic);
+      print('BOOT done');
+      // Taller than a phone: the lists have room to end above the floating
+      // button, and the card bleeds off the bottom of the frame anyway.
+      tester.view.physicalSize = const Size(1170, 2900);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: key,
+          child: AppScope(
+            controller: controller,
+            child: Builder(
+              builder: (context) => MaterialApp(
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
+                locale: arabic ? const Locale('ar') : const Locale('en'),
+                supportedLocales: const [Locale('en'), Locale('ar')],
+                localizationsDelegates: GlobalMaterialLocalizations.delegates,
+                home: const HomePage(),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await _shoot(tester, key, 'home$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
+    }, timeout: const Timeout(Duration(seconds: 60)));
+  }
+}

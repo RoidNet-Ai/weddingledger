@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+"""The Wedding Budget Ledger store set, frame by frame.
+
+Every frame is a real capture from store/captures, rendered by the app's own
+widget tests (test/store_shots_test.dart). Nothing here draws an app screen.
+
+`offset` scrolls the capture up inside the card, in logical pixels, so the app's
+own kicker line and the count pill fall outside the frame instead of repeating
+the app name or hanging half-cut at the top.
+"""
+
+APP = {
+    "name_en": "Wedding Budget Ledger",
+    "name_ar": "دفتر ميزانية الزفاف",
+    "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
+    "motif": "envelope",
+    "captures_dir": "store/captures",
+    "captures_commit": None,
+}
+
+# capture, offset, caption en, caption ar
+APPLE = [
+    ("tab_signature", 48, "The deposits, the balances, and the cost of each guest",
+                          "العربون والباقي وتكلفة كل ضيف"),
+    ("tab_records",   48, "Twelve costs, one total, nothing in a spreadsheet",
+                          "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
+    ("tab_library",   48, "The vendor questions, answered before you sign",
+                          "أسئلة الموردين، بأجوبتها قبل التوقيع"),
+    ("tab_settings",  40, "Your budget leaves as a file you own",
+                          "ميزانيتك تخرج ملفاً تملكه"),
+]
+
+PLAY = APPLE[:4]
+
+SEARCH = {
+    "capture": "home",
+    "claim_en": "What the wedding costs, and what is still owed",
+    "claim_ar": "كم يكلف الزفاف، وكم بقي عليه",
+    "phone_top": 1080,
+    "headline_size": 124,
+}
+
+FEATURE = {
+    "capture": "home",
+    "promise_en": "Every deposit, every balance and the cost per guest, in one ledger",
+    "promise_ar": "كل عربون وكل باقٍ وتكلفة الضيف في دفتر واحد",
+}
