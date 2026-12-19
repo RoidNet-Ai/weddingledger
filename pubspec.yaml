@@ -1,5 +1,5 @@
 name: weddingledger
-description: "A wedding budget that stays true: each cost with its deposit date, what is paid, what is still owed, and a cost per guest that updates as the list changes."
+description: "The money side of a wedding, and only the money: every cost with its deposit date, what is paid, what is still owed, the next payment due, and a cost per guest that updates as the list changes. No marketplace, no vendor steering, nothing to sign up for. Works offline, in Arabic and English."
 publish_to: 'none'
 version: 1.0.0+1
 
