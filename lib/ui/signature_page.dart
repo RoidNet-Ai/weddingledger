@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
@@ -8,6 +9,17 @@ import '../ui/widgets.dart';
 
 /// The envelopes: each category as a bar of committed money with the paid
 /// part filled in, which is how a wedding budget actually runs out.
+/// A due date alone makes the reader do the arithmetic the screen exists to do:
+/// whether the payment is late. Today is "today", a future date is "in N days",
+/// a past one is "N days overdue", each in the form its count asks for.
+String _dueLabel(L s, DateTime due, DateTime now) {
+  final d0 = DateTime(due.year, due.month, due.day);
+  final t0 = DateTime(now.year, now.month, now.day);
+  final days = d0.difference(t0).inDays;
+  if (days == 0) return s.t('dueToday');
+  return days > 0 ? s.tn('dueInDays', days) : s.tn('dueOverdue', -days);
+}
+
 class SignaturePage extends StatelessWidget {
   const SignaturePage({super.key});
 
@@ -43,6 +55,12 @@ class SignaturePage extends StatelessWidget {
     final biggest = rows.isEmpty ? 0 : rows.first.value;
     final totalCommitted = committed.values.fold<num>(0, (a, b) => a + b);
     final totalPaid = paid.values.fold<num>(0, (a, b) => a + b);
+    // The money the marketplace will not tell you: what is owed next, and when.
+    final unpaid = c.records.where((r) {
+      final d = parseDate(r['due']);
+      return d != null && r['paid'] != true;
+    }).toList()
+      ..sort((a, b) => parseDate(a['due'])!.compareTo(parseDate(b['due'])!));
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -103,6 +121,36 @@ class SignaturePage extends StatelessWidget {
               ],
             ),
           ),
+          if (unpaid.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.t('nextPayment'), style: theme.textTheme.labelLarge),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text('${unpaid.first['item'] ?? ''}',
+                            style: theme.textTheme.titleMedium),
+                      ),
+                      Text(
+                        formatAmount(c.amountOf(unpaid.first), c.currency),
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${formatDate(parseDate(unpaid.first['due'])!, arabic)} · '
+                    '${_dueLabel(s, parseDate(unpaid.first['due'])!, DateTime.now())}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           if (rows.isEmpty)
             SectionCard(
