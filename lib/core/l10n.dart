@@ -1,5 +1,17 @@
 /// Every user-facing line goes through one table per language. Arabic is
 /// written as Arabic, not as English word order with Arabic words.
+/// A counted noun in Arabic has four forms: one, two, three to ten, and eleven
+/// and above. "{n} عنصر" is the singular after every number, which reads as a
+/// translation at five and at forty-six alike, so the count is built here
+/// rather than interpolated from one string.
+String itemsCountLabel(int n, bool arabic, L s) {
+  if (!arabic) return s.t('itemsCount', {'n': '$n'});
+  if (n == 1) return 'عنصر واحد';
+  if (n == 2) return 'عنصران';
+  if (n <= 10) return '$n عناصر';
+  return '$n عنصراً';
+}
+
 class L {
   L(this.code, this._map);
   final String code;
