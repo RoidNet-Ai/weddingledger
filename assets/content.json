@@ -188,7 +188,7 @@
    "titleEn": "Deposits and contracts",
    "titleAr": "العربونات والعقود",
    "subtitleEn": "Every deposit is a small bet that the day happens as planned.",
-   "subtitleAr": "كل عربون رهان صغير أن اليوم سيكون كما خُطط.",
+   "subtitleAr": "كل عربون رهان صغير على أن اليوم سيكون كما خُطط.",
    "items": [
     {
      "id": "c1",
@@ -219,7 +219,7 @@
      "titleEn": "Ask whether the deposit is refundable",
      "titleAr": "اسأل إن كان العربون قابلاً للاسترداد",
      "bodyEn": "Most are not, and some are only refundable if you cancel before a date. The flag on the entry reminds you which is which before a change of plan.",
-     "bodyAr": "معظمها غير قابل للاسترداد، وبعضها فقط إن ألغيت قبل تاريخ. العلامة على القيد تذكرك بأيها أيها قبل تغيير الخطة.",
+     "bodyAr": "معظمها غير قابل للاسترداد، وبعضها فقط إن ألغيت قبل تاريخ. العلامة على القيد تذكرك أيّها قابل للاسترداد وأيّها لا قبل تغيير الخطة.",
      "tasks": [
       {
        "id": "c2t1",
@@ -274,7 +274,7 @@
     {
      "id": "c5",
      "titleEn": "Keep one folder for every contract",
-     "titleAr": "احفظ عقداً واحداً في ملف",
+     "titleAr": "احفظ كل العقود في ملف واحد",
      "bodyEn": "One photo per contract, in the entry for that supplier. On the day, the folder is the only thing you need to find.",
      "bodyAr": "صورة لكل عقد في قيد مورّده. في اليوم، الملف هو الشيء الوحيد الذي تحتاج إيجاده.",
      "tasks": [
@@ -290,7 +290,7 @@
      "titleEn": "The deposit you will not get back",
      "titleAr": "العربون الذي لن يعود",
      "bodyEn": "Assume every deposit is gone the day you pay it, then read what triggers a refund. A date, a headcount, a weather clause: the trigger is the only part worth arguing about eight months later.",
-     "bodyAr": "اعتبر كل عربون مفقوداً يوم دفعه، ثم اقرأ ما الذي يعيده. تاريخ، أو عدد حضور، أو بند طقس: المحرّك هو الجزء الوحيد الذي يستحق الجدال بعد ثمانية أشهر.",
+     "bodyAr": "اعتبر كل عربون مفقوداً يوم دفعه، ثم اقرأ ما الذي يعيده. تاريخ، أو عدد حضور، أو بند طقس: الشرط المُطلِق هو الجزء الوحيد الذي يستحق الجدال بعد ثمانية أشهر.",
      "tasks": [
       {
        "id": "d9t1",
@@ -615,7 +615,7 @@
      "titleEn": "One month out",
      "titleAr": "قبل شهر",
      "bodyEn": "Final numbers, final payments, the day-of contacts and the run sheet. Everything that is still a decision should be decided now.",
-     "bodyAr": "الأعداد النهائية والدفعات الأخيرة وجهات يوم الزفاف وجدول اليوم. كل ما هو ما يزال قراراً يجب حسمه الآن.",
+     "bodyAr": "الأعداد النهائية والدفعات الأخيرة وجهات يوم الزفاف وجدول اليوم. كل ما هو قرار بعد يجب حسمه الآن.",
      "tasks": [
       {
        "id": "tl5-1",
