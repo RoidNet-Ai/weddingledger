@@ -158,12 +158,12 @@
      "titleEn": "Decide what you will not pay for",
      "titleAr": "قرر ما لن تدفع مقابله",
      "bodyEn": "The photo booth, the fireworks, the second dress. A written list of no keeps the yes list funded.",
-     "bodyAr": "الكشك المصور والألعاب النارية والفستان الثاني. قائمة لا مكتوبة تُبقي قائمة نعم ممولة.",
+     "bodyAr": "الكشك المصور والألعاب النارية والفستان الثاني. قائمة الرفض المكتوبة تُبقي قائمة القبول ممولة.",
      "tasks": [
       {
        "id": "b4t1",
        "en": "Write the no list",
-       "ar": "اكتب قائمة لا"
+       "ar": "اكتب قائمة المرفوضات"
       }
      ]
     },
