@@ -118,6 +118,51 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
     shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
 
 
+
+def check_captures(root):
+    """The captures must be the ones the config says they are.
+
+    captures_commit is a claim about provenance: this set was cut from captures
+    written at that head. Nothing enforced it, so a re-shot capture with an
+    unbumped field made the frames look unchanged and correct while certifying
+    the wrong commit. Compare every capture against that commit and refuse to
+    build when one differs.
+
+    A config with no commit at all refuses to build: a frame whose provenance is
+    None is a picture of an unknown tree, and the field exists to stop exactly
+    that. Name the head the captures were shot at before rendering again.
+    """
+    commit = cfg.APP.get("captures_commit")
+    if not commit:
+        raise SystemExit(
+            "captures_commit is unset: this set would certify a tree nobody can "
+            "name. Re-shoot the captures at head, put that head in "
+            "set_config.py's captures_commit, and render again.")
+    capdir = cfg.APP["captures_dir"]
+    names = sorted({s[0] for s in cfg.APPLE} | {s[0] for s in cfg.PLAY})
+    stale = []
+    for name in names:
+        for suffix in ("", "_ar"):
+            rel = os.path.join(capdir, name + suffix + ".png")
+            path = os.path.join(root, rel)
+            if not os.path.exists(path):
+                stale.append("%s is missing" % rel)
+                continue
+            want = subprocess.run(["git", "-C", root, "rev-parse", "%s:%s" % (commit, rel)],
+                                  capture_output=True, text=True)
+            if want.returncode != 0:
+                stale.append("%s is not in %s" % (rel, commit))
+                continue
+            got = subprocess.run(["git", "-C", root, "hash-object", path],
+                                 capture_output=True, text=True).stdout.strip()
+            if got != want.stdout.strip():
+                stale.append("%s is not the file %s holds" % (rel, commit))
+    if stale:
+        raise SystemExit(
+            "the captures do not match captures_commit (%s): %s. Re-shoot them "
+            "and bump captures_commit to the head they were shot at, or the set "
+            "will certify a commit it was not cut from." % (commit, "; ".join(stale)))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo")
@@ -129,6 +174,7 @@ def main():
     global ROOT
     root = repo_root(args.repo)
     ROOT = root
+    check_captures(root)
     fonts = os.path.join(root, "assets", "fonts", "almarai")
     if os.path.isdir(fonts):
         os.environ["APP_FONT_DIR"] = fonts

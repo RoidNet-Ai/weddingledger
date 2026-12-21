@@ -1,13 +1,25 @@
-# Store screenshot generator: Teacher Kit
+# Store screenshot generator: Wedding Ledger: Budget & Costs
 
 This builds the store set from the app's own captures. No screen is ever drawn
-here: each frame is a real PNG from `test/goldens` placed inside a frame with a
+here: each frame is a real PNG from `store/captures` placed inside a frame with a
 caption. If a capture is missing, the build stops and names the missing file.
 
-The current set on disk was drawn from captures at commit **c1debb2**
-(`captures: the rate tool with a result, the add-a-line editor, and the export
-surface, both languages`). Re-run the build after the app changes; the frame
-will change with the app rather than going stale.
+## Where this set actually comes from
+
+The set on disk is older than head. It was rendered on 20 December 2026 from
+captures whose commit was never recorded: `set_config.py` carried
+`captures_commit: None`, so nothing tied the captures to a tree, and `lib/`
+changed afterwards, last at `8ebbae6` (20 December 2026, 11:44). `render.py` now refuses to render
+with an unset or mismatched `captures_commit`, so the next render cannot
+repeat that.
+
+The paragraph this file used to carry named commit `c1debb2` and a subject
+about the rate tool. That commit is not in this repository: it is another
+app's capture commit, carried in with this generator, and nothing ever
+checked it. It is withdrawn here.
+
+Treat every frame in `store/screenshots/` as a picture of an unknown tree
+until the set is re-shot at head and `captures_commit` names that head.
 
 ## Files
 
