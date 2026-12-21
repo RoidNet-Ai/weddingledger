@@ -28,7 +28,10 @@ class AdConfig {
       AdRequest(nonPersonalizedAds: true);
 
   /// Capture builds run with ads off: a store screenshot may not carry an ad.
-  static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
+  // A release build can never be a capture: with the define alone, a release
+  // built with it would stop serving ads altogether.
+  static const bool captureMode =
+      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
 
   static const String _androidAppId =
       String.fromEnvironment('ADMOB_APP_ID_ANDROID');
