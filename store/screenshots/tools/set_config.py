@@ -20,11 +20,11 @@ APP = {
 
 # capture, offset, caption en, caption ar
 APPLE = [
-    ("tab_signature", 48, "The deposits, the balances, and the cost of each guest",
+    ("tab_signature", 40, "The deposits, the balances, and the cost of each guest",
                           "العربون والباقي وتكلفة كل ضيف"),
-    ("tab_records",   48, "Twelve costs, one total, nothing in a spreadsheet",
+    ("tab_records",   40, "Twelve costs, one total, nothing in a spreadsheet",
                           "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
-    ("tab_library",   48, "The vendor questions, answered before you sign",
+    ("tab_library",   40, "The vendor questions, answered before you sign",
                           "أسئلة الموردين، بأجوبتها قبل التوقيع"),
     ("tab_settings",  40, "Your budget leaves as a file you own",
                           "ميزانيتك تخرج ملفاً تملكه"),
