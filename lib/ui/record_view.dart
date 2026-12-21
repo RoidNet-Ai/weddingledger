@@ -106,9 +106,13 @@ class RecordTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // A title that has to say "10 يناير 2027 · الطعام" needs more
+                  // than one line on a narrow phone in Arabic; cutting it to
+                  // "10 يناير 2027 · ..." hides which group the row belongs to.
+                  // Two lines only when it needs them.
                   Text(
                     recordTitle(c, record),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleMedium,
                   ),
@@ -116,7 +120,7 @@ class RecordTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall,
                     ),
@@ -126,9 +130,20 @@ class RecordTile extends StatelessWidget {
             ),
             if (showAmount && hasAmount) ...[
               const SizedBox(width: 8),
-              Text(
-                formatAmount(amount, c.currency),
-                style: theme.textTheme.titleMedium,
+              // The figure used to take its natural width, so "$170,000" left
+              // the title a sliver: on a 412 dp phone "Annual booster" drew as
+              // "Ann...". The amount keeps its own cap and shrinks inside it,
+              // and the title keeps the rest of the row.
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 120),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(
+                    formatAmount(amount, c.currency),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
               ),
             ],
           ],

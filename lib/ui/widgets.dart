@@ -185,17 +185,23 @@ class Figure extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontFamily: AppType.displayFamily(arabic),
-            fontFamilyFallback: AppType.fallbackFor(arabic),
-            fontSize: size,
-            fontWeight: AppType.displayWeight(arabic),
-            height: 1.1,
-            color: color ?? p.ink,
+        // A figure is the point of the tile: "$170,000" drawn as "$170..." is
+        // worse than the same figure a little smaller. It shrinks to the width
+        // it has instead of being cut, and only when it has to.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            value,
+            maxLines: 1,
+            style: TextStyle(
+              fontFamily: AppType.displayFamily(arabic),
+              fontFamilyFallback: AppType.fallbackFor(arabic),
+              fontSize: size,
+              fontWeight: AppType.displayWeight(arabic),
+              height: 1.1,
+              color: color ?? p.ink,
+            ),
           ),
         ),
         const SizedBox(height: 4),

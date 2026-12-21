@@ -234,10 +234,22 @@ class _RecordsPageState extends State<RecordsPage> {
                                     style: theme.textTheme.bodyLarge,
                                   ),
                                 ),
-                                Text(
-                                  formatAmount(entry.value, c.currency, arabic: c.arabic),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: p.primary,
+                                const SizedBox(width: 8),
+                                // The group's total shrinks inside its own
+                                // share instead of squeezing the group's name
+                                // out of the row.
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(maxWidth: 120),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Text(
+                                      formatAmount(entry.value, c.currency,
+                                          arabic: c.arabic),
+                                      style: theme.textTheme.titleMedium?.copyWith(
+                                        color: p.primary,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],
