@@ -48,3 +48,15 @@ promotional text 170.
 
     EN  Every cost with its deposit date, what is paid, what is still owed, and a cost per guest that updates as the list changes.
     AR  كل تكلفة مع موعد عربونها، وما دُفع، وما بقي، وتكلفة الضيف الواحد التي تتغير مع تغير القائمة.
+
+## Links both stores require on the listing
+
+The per-app pages, not the fleet page: a listing must point at a page that
+names the app and its package. The fleet page carries the same text and the
+list of every app, and it is what the per-app page points to at the end.
+
+    EN  Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/weddingledger/privacy/en/
+        Terms of use:   https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/weddingledger/terms/en/
+
+    AR  سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/weddingledger/privacy/ar/
+        شروط الاستخدام: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/weddingledger/terms/ar/
