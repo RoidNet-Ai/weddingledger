@@ -188,19 +188,26 @@ class Figure extends StatelessWidget {
         // A figure is the point of the tile: "$170,000" drawn as "$170..." is
         // worse than the same figure a little smaller. It shrinks to the width
         // it has instead of being cut, and only when it has to.
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            value,
-            maxLines: 1,
-            style: TextStyle(
-              fontFamily: AppType.displayFamily(arabic),
-              fontFamilyFallback: AppType.fallbackFor(arabic),
-              fontSize: size,
-              fontWeight: AppType.displayWeight(arabic),
-              height: 1.1,
-              color: color ?? p.ink,
+        // The figure takes the tile's whole width so it has something to
+        // shrink into: a FittedBox in a loose column sizes itself to its text
+        // and overflows instead, which is how "$350,000" ran 12 dp past the
+        // edge of its half of a two-up tile at 360 dp.
+        SizedBox(
+          width: double.infinity,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: TextStyle(
+                fontFamily: AppType.displayFamily(arabic),
+                fontFamilyFallback: AppType.fallbackFor(arabic),
+                fontSize: size,
+                fontWeight: AppType.displayWeight(arabic),
+                height: 1.1,
+                color: color ?? p.ink,
+              ),
             ),
           ),
         ),
