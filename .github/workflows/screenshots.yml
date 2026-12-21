@@ -38,7 +38,7 @@ jobs:
         # already carries a set would upload the old one. Delete first.
         run: |
           rm -f store/captures/*.png
-          flutter test test/store_shots_test.dart
+          flutter test test/store_shots_test.dart --dart-define=CAPTURE_MODE=true
       - name: What was captured
         run: ls -l store/captures | head -40 && echo "count=$(ls store/captures | wc -l)"
       - uses: actions/upload-artifact@v4
