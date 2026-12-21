@@ -22,3 +22,29 @@ The money side of a wedding, and only the money: every cost with its deposit dat
 ## Full description, Arabic
 
 الجانب المالي من الزفاف، وهو فقط: كل تكلفة مع موعد عربونها، وما دُفع، وما بقي، والدفعة القادمة، وتكلفة الضيف الواحد التي تتغير مع تغير القائمة. لا سوق ولا توجيه إلى موردين، ولا حساب تسجّل فيه. يعمل دون إنترنت، بالعربية والإنجليزية.
+
+## App Store
+
+Apple indexes the subtitle and the keywords; a listing without them is
+invisible in App Store search. Limits: name 30, subtitle 30, keywords 100,
+promotional text 170.
+
+### Name (limit 30)
+
+    EN  Wedding Budget Ledger
+    AR  دفتر ميزانية الزفاف
+
+### Subtitle (limit 30)
+
+    EN  Every cost and what is unpaid
+    AR  كل تكلفة وما لم يُدفع بعد
+
+### Keywords (limit 100, comma separated, no spaces after the commas)
+
+    EN  wedding,budget,ledger,deposit,cost per guest,payment,planner,expenses,unpaid
+    AR  زفاف,ميزانية,عربون,تكلفة,دفعات,تخطيط,مصروفات,متبقي,ضيوف
+
+### Promotional text (limit 170, changeable without a new build)
+
+    EN  Every cost with its deposit date, what is paid, what is still owed, and a cost per guest that updates as the list changes.
+    AR  كل تكلفة مع موعد عربونها، وما دُفع، وما بقي، وتكلفة الضيف الواحد التي تتغير مع تغير القائمة.
