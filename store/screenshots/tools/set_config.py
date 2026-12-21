@@ -20,17 +20,34 @@ APP = {
 
 # capture, offset, caption en, caption ar
 APPLE = [
-    ("tab_signature", 40, "The deposits, the balances, and the cost of each guest",
+    # The offset is per language: Arabic rows are a different height, so one
+    # offset that ends English in the blank band between rows ends Arabic
+    # inside a row and slices its text at the card edge. Each value below was
+    # derived from the capture's own ink profile - the row the card edge lands
+    # on must be a blank band in that language's capture, at the top and the
+    # bottom of the card - not nudged until it looked right.
+    ("tab_signature", (40, 40), "The deposits, the balances, and the cost of each guest",
                           "العربون والباقي وتكلفة كل ضيف"),
-    ("tab_records",   40, "Twelve costs, one total, nothing in a spreadsheet",
+    ("tab_records",   (40, 66), "Twelve costs, one total, nothing in a spreadsheet",
                           "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
-    ("tab_library",   40, "The vendor questions, answered before you sign",
+    ("tab_library",   (40, 40), "The vendor questions, answered before you sign",
                           "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("tab_settings",  40, "Your budget leaves as a file you own",
+    ("tab_settings",  (15, 44), "Your budget leaves as a file you own",
                           "ميزانيتك تخرج ملفاً تملكه"),
 ]
 
-PLAY = APPLE[:4]
+# Play is a separate list, not APPLE[:n]: the Play card is shorter, so the row
+# its edge lands on is a different row and needs its own offset per language.
+PLAY = [
+    ("tab_signature", (40, 22), "The deposits, the balances, and the cost of each guest",
+                          "العربون والباقي وتكلفة كل ضيف"),
+    ("tab_records",   (38, 40), "Twelve costs, one total, nothing in a spreadsheet",
+                          "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
+    ("tab_library",   (40, 40), "The vendor questions, answered before you sign",
+                          "أسئلة الموردين، بأجوبتها قبل التوقيع"),
+    ("tab_settings",  (51, 24), "Your budget leaves as a file you own",
+                          "ميزانيتك تخرج ملفاً تملكه"),
+]
 
 SEARCH = {
     "capture": "home",
