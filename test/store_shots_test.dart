@@ -12,6 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,21 @@ import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/theme.dart';
 import 'package:weddingledger/data/store.dart';
 import 'package:weddingledger/ui/signature_page.dart';
+
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print dates and countdowns, so a capture taken on the wall clock asserts that
+/// day - a countdown moves a day per day and the frame goes red with no commit
+/// to blame. The harness pins the clock here; lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
+
+/// A capture test with the clock frozen at [kShotAt] for the whole body, so
+/// every date on every frame comes from the pin and not from the runner.
+void shotTest(String description, Future<void> Function(WidgetTester tester) body,
+    {Timeout? timeout}) {
+  testWidgets(description,
+      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+      timeout: timeout);
+}
 
 const _records = [
   {'item': "Hall deposit", 'category': 'venue', 'amount': 45000, 'due': '2027-03-01', 'paid': true, 'refundable': true, 'note': "Deposit paid; the balance is due on the night."},
@@ -163,7 +179,7 @@ void main() {
   for (final arabic in [false, true]) {
     final suffix = arabic ? '_ar' : '';
 
-    testWidgets('capture ${arabic ? 'ar' : 'en'} tabs', (tester) async {
+    shotTest('capture ${arabic ? 'ar' : 'en'} tabs', (tester) async {
       debugDisableShadows = false; // real soft shadows, not solid shapes
       addTearDown(() => debugDisableShadows = true);
       // ignore: avoid_print
@@ -195,7 +211,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     }, timeout: const Timeout(Duration(seconds: 60)));
 
-    testWidgets('capture ${arabic ? 'ar' : 'en'} home', (tester) async {
+    shotTest('capture ${arabic ? 'ar' : 'en'} home', (tester) async {
       debugDisableShadows = false; // real soft shadows, not solid shapes
       addTearDown(() => debugDisableShadows = true);
       // ignore: avoid_print

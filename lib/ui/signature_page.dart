@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -144,7 +145,7 @@ class SignaturePage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     '${formatDate(parseDate(unpaid.first['due'])!, arabic)} · '
-                    '${dueStateLabel(s, parseDate(unpaid.first['due'])!, DateTime.now())}',
+                    '${dueStateLabel(s, parseDate(unpaid.first['due'])!, clock.now())}',
                     style: theme.textTheme.bodySmall,
                   ),
                 ],
