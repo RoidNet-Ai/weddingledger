@@ -15,7 +15,7 @@ APP = {
     "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
     "motif": "envelope",
     "captures_dir": "store/captures",
-    "captures_commit": "0c1128e",
+    "captures_commit": "4cf2ec7",
 }
 
 # capture, offset, caption en, caption ar
