@@ -44,7 +44,7 @@ python3 render.py --repo /path/to/repo
 ```
 
 The repo root is found from the script's own path, so the usual checkout layout
-works with no arguments. Captures come from `<repo>/test/goldens`, the Arabic
+works with no arguments. Captures come from `<repo>/store/captures`, the Arabic
 face from `<repo>/assets/fonts/almarai`.
 
 ## The frames
@@ -55,7 +55,7 @@ face from `<repo>/assets/fonts/almarai`.
 ("home", 0, "English caption", "التعليق العربي")
 ```
 
-- first item: the capture name in `test/goldens` (the `_ar` file is picked
+- first item: the capture name in `store/captures` (the `_ar` file is picked
   automatically for Arabic)
 - second: how far the capture is scrolled up inside the card, in logical pixels.
   Use it only when a frame should open on a block lower down the screen; a tuple
