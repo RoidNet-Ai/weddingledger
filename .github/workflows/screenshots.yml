@@ -1,0 +1,46 @@
+name: store captures
+
+# Writes the app's own store captures with the app's own widget tests, on a
+# public repo runner, and uploads them. Nothing is committed and no store is
+# touched: the artifact is the deliverable. The captures are the input the frame
+# renderer in store/screenshots/tools needs, and they are the only honest way to
+# get a set that matches head on a machine with no Flutter SDK.
+#
+# The captures carry no provenance of their own. Whoever renders frames from
+# this artifact must put the head it ran on into set_config.py's
+# captures_commit; render.py refuses to build otherwise.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: Dependencies
+        run: flutter pub get
+      - name: Capture
+        # The capture test leaves an existing PNG alone, so a checkout that
+        # already carries a set would upload the old one. Delete first.
+        run: |
+          rm -f store/captures/*.png
+          flutter test test/store_shots_test.dart
+      - name: What was captured
+        run: ls -l store/captures | head -40 && echo "count=$(ls store/captures | wc -l)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-captures
+          path: store/captures/
+          if-no-files-found: error
