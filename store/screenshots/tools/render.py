@@ -120,7 +120,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         card_h = int(round(_h * pr["screen_w"] / _w * pr["phone_scale"]))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
-                               phone_h=card_h, respect_floor=True)
+                               phone_h=card_h, respect_floor=not bot)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
