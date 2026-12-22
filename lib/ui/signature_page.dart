@@ -45,7 +45,6 @@ class SignaturePage extends StatelessWidget {
 
     final rows = committed.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    final biggest = rows.isEmpty ? 0 : rows.first.value;
     final totalCommitted = committed.values.fold<num>(0, (a, b) => a + b);
     final totalPaid = paid.values.fold<num>(0, (a, b) => a + b);
     // The money the marketplace will not tell you: what is owed next, and when.
@@ -183,12 +182,17 @@ class SignaturePage extends StatelessWidget {
                     LayoutBuilder(
                       builder: (context, constraints) {
                         final width = constraints.maxWidth;
-                        final total = biggest == 0
-                            ? 0.0
-                            : (row.value / biggest) * width;
+                        // One meaning per bar: the track is the whole width, and
+                        // the fill is the fraction of this category that is paid,
+                        // which is what the line under it says. The track used to
+                        // be the category's share of the largest one, so a fully
+                        // paid small category and a partly paid large one drew the
+                        // same shape while the label under both named a fraction.
+                        // How big a category is, is already printed as its amount.
+                        final total = width;
                         final done = row.value == 0
                             ? 0.0
-                            : ((paid[row.key] ?? 0) / row.value) * total;
+                            : ((paid[row.key] ?? 0) / row.value) * width;
                         return Stack(
                           children: [
                             Container(
