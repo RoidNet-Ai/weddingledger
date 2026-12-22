@@ -15,7 +15,7 @@ APP = {
     "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
     "motif": "envelope",
     "captures_dir": "store/captures",
-    "captures_commit": "2714256",
+    "captures_commit": "e1672b805aae74c57bbc3378212af0d060059b19",
 }
 
 # capture, offset, caption en, caption ar
@@ -55,6 +55,14 @@ PLAY = [
 # the caption at different rows, so the scaled value lands between them and the
 # card opens on a sliced line.
 OFFSETS = {
+    ("ipad", "tab_signature", "en"): 104,
+    ("ipad", "tab_signature", "ar"): 110,
+    ("ipad", "tab_records", "en"): 116,
+    ("ipad", "tab_records", "ar"): 115,
+    ("ipad", "tab_library", "en"): 115,
+    ("ipad", "tab_library", "ar"): 122,
+    ("ipad", "tab_settings", "en"): 42,
+    ("ipad", "tab_settings", "ar"): 42,
 }
 
 SEARCH = {
