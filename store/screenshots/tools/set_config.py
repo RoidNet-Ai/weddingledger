@@ -28,9 +28,9 @@ APPLE = [
     # bottom of the card - not nudged until it looked right.
     ("tab_signature", (40, 40), "The deposits, the balances, and the cost of each guest",
                           "العربون والباقي وتكلفة كل ضيف"),
-    ("tab_records",   (40, 66), "Twelve costs, one total, nothing in a spreadsheet",
+    ("tab_records",   (40, 85), "Twelve costs, one total, nothing in a spreadsheet",
                           "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
-    ("tab_library",   (40, 40), "The vendor questions, answered before you sign",
+    ("tab_library",   (40, 43), "The vendor questions, answered before you sign",
                           "أسئلة الموردين، بأجوبتها قبل التوقيع"),
     ("tab_settings",  (15, 0), "Your budget leaves as a file you own",
                           "ميزانيتك تخرج ملفاً تملكه"),
@@ -39,13 +39,13 @@ APPLE = [
 # Play is a separate list, not APPLE[:n]: the Play card is shorter, so the row
 # its edge lands on is a different row and needs its own offset per language.
 PLAY = [
-    ("tab_signature", (40, 22), "The deposits, the balances, and the cost of each guest",
+    ("tab_signature", (40, 40), "The deposits, the balances, and the cost of each guest",
                           "العربون والباقي وتكلفة كل ضيف"),
-    ("tab_records",   (38, 40), "Twelve costs, one total, nothing in a spreadsheet",
+    ("tab_records",   (42, 40), "Twelve costs, one total, nothing in a spreadsheet",
                           "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
-    ("tab_library",   (40, 40), "The vendor questions, answered before you sign",
+    ("tab_library",   (40, 43), "The vendor questions, answered before you sign",
                           "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("tab_settings",  (51, 0), "Your budget leaves as a file you own",
+    ("tab_settings",  (68, 0), "Your budget leaves as a file you own",
                           "ميزانيتك تخرج ملفاً تملكه"),
 ]
 

@@ -41,13 +41,23 @@ TABLET = dict(W=2064, H=2752, brand_top=150, brand_size=46, dot=88, icon=48, ins
               floor=1900, radius=44, cap_lo=980, cap_hi=1560)
 
 
+_LOGICAL = ("screen_w", "screen_min")
+
+
 def _scaled(name):
     base = _BASE[name]
     W, H = CANVAS[name]
     s = W / float(base["W"])
     out = {}
     for k, v in base.items():
-        if isinstance(v, bool):
+        if k in _LOGICAL:
+            # screen_w and screen_min are the inner capture's own logical width and
+            # height, not canvas measurements: scaling them zoomed the capture inside
+            # a card that had grown by a different factor, so the phone frames drew
+            # 2% too large on the App Store canvas and 25% too large on Play, with
+            # the sides of the page cut off by the card's edges.
+            out[k] = v
+        elif isinstance(v, bool):
             out[k] = v
         elif isinstance(v, (int, float)):
             out[k] = v * s
