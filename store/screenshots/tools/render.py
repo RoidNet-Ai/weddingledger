@@ -10,7 +10,7 @@ Reads captures from the app's captures_dir (store/captures here) and fonts from 
 writes the frames into --out. The repo root is found from this file's path
 (store/screenshots/tools/render.py -> three levels up), or pass --repo.
 """
-import argparse, os, subprocess, sys
+import argparse, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -54,22 +54,44 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang):
+def capture_path(name, lang, tablet=False):
     """Where the store captures live: the app's own captures dir, never test/goldens."""
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
-    return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
+    suffix = (("_ar" if lang == "ar" else "") + "_tablet") if tablet else ("_ar" if lang == "ar" else "")
+    return os.path.join(ROOT, d, name + suffix + ".png")
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
     capture, offset, cap_en, cap_ar = shot_cfg
     if isinstance(offset, (tuple, list)):
         offset = offset[0] if lang == "en" else offset[1]
-    src = capture_path(capture, lang)
+    src = capture_path(capture, lang, tablet=(profile == "ipad"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
-    shift = "margin-top:-%dpx;" % offset if offset else ""
+    shift = ""
+    if profile == "ipad":
+        # A tablet offset is a row in the capture itself, cropped with PIL before
+        # the card is built, because the number comes from the capture's own ink
+        # profile and has to mean the same thing in both languages.
+        key = (profile, capture, "en" if lang == "en" else "ar")
+        off = getattr(cfg, "OFFSETS", {}).get(key, 0)
+        if off:
+            from PIL import Image
+            cropped = os.path.join(tempfile.gettempdir(),
+                                   "crop_%s_%s_%d.png" % (capture, lang, off))
+            im = Image.open(src)
+            im.crop((0, off, im.width, im.height)).save(cropped)
+            src = cropped
+    else:
+        # The phone sets scroll the capture up inside the card in logical pixels,
+        # which is the value every offset in APPLE and PLAY already carries.
+        shift = "margin-top:-%dpx;" % offset if offset else ""
+    # The capture is drawn at the width the profile expects: 396 logical px for a
+    # phone capture, 1032 for a tablet one. A fixed width here drew the tablet
+    # capture as a postage stamp in the corner of its own card.
+    screen_w = canvas2.PROFILES[profile]["screen_w"]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
@@ -135,8 +157,13 @@ def check_captures(root):
     captures_commit is a claim about provenance: this set was cut from captures
     written at that head. Nothing enforced it, so a re-shot capture with an
     unbumped field made the frames look unchanged and correct while certifying
-    the wrong commit. Compare every capture against that commit and refuse to
+    the wrong commit. Compare every capture against what HEAD holds and refuse to
     build when one differs.
+
+    The captures are compared against HEAD, not against captures_commit, because
+    the capture workflow commits the set on top of the head it ran on: the head
+    names the app code, the commit after it carries the pixels. A capture dropped
+    into the tree without a commit still fails, which is the case worth failing.
 
     A config with no commit at all refuses to build: a frame whose provenance is
     None is a picture of an unknown tree, and the field exists to stop exactly
@@ -158,27 +185,27 @@ def check_captures(root):
             if not os.path.exists(path):
                 stale.append("%s is missing" % rel)
                 continue
-            want = subprocess.run(["git", "-C", root, "rev-parse", "%s:%s" % (commit, rel)],
+            want = subprocess.run(["git", "-C", root, "rev-parse", "HEAD:%s" % rel],
                                   capture_output=True, text=True)
             if want.returncode != 0:
-                stale.append("%s is not in %s" % (rel, commit))
+                stale.append("%s is not committed" % rel)
                 continue
             got = subprocess.run(["git", "-C", root, "hash-object", path],
                                  capture_output=True, text=True).stdout.strip()
             if got != want.stdout.strip():
-                stale.append("%s is not the file %s holds" % (rel, commit))
+                stale.append("%s is not the file HEAD holds" % rel)
     if stale:
         raise SystemExit(
-            "the captures do not match captures_commit (%s): %s. Re-shoot them "
-            "and bump captures_commit to the head they were shot at, or the set "
-            "will certify a commit it was not cut from." % (commit, "; ".join(stale)))
+            "the captures are not the committed set (%s): %s. Re-shoot them at "
+            "head and commit the set, or the frames will certify a tree they were "
+            "not cut from." % (commit, "; ".join(stale)))
 
 def check_freshness(root):
     """A set is only as current as the last commit on the branch.
 
     captures_commit names the head the captures were shot at. A commit after it
     that can move a pixel - a lib change, a dependency bump, a new asset, a
-    re-shot capture - means these frames may certify a tree that no longer
+    change to the capture harness - means these frames may certify a tree that no longer
     exists, and nothing else here would notice: the captures still match the
     commit they came from, because that commit is in the past. Refuse to build
     and say how far behind the set is.
@@ -186,7 +213,11 @@ def check_freshness(root):
     commit = cfg.APP.get("captures_commit")
     if not commit:
         return
-    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", cfg.APP["captures_dir"]]
+    # captures_dir is deliberately absent: the capture workflow commits the set
+    # on top of the head it ran on, so that commit always sits after
+    # captures_commit and would make every freshly shot set look stale. The set
+    # is checked against HEAD instead, by check_captures.
+    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", "test"]
     r = subprocess.run(["git", "-C", root, "rev-list", "--count", "%s..HEAD" % commit, "--"] + paths,
                        capture_output=True, text=True)
     if r.returncode != 0:
@@ -209,7 +240,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -232,10 +263,26 @@ def main():
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1
+        if args.profile in ("ipad", "both"):
+            # The tablet set: the same frames drawn on a 3:4 canvas from captures
+            # taken at tablet size, so the app lays out at tablet width rather
+            # than being stretched up from a phone.
+            for i, s in enumerate(cfg.APPLE, start=1):
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
+                      profile="ipad")
+                made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
+
+    # A render is not done until the frames are known to be free of the
+    # framework's debug banner: a flag in a harness can be dropped again, a pixel
+    # check cannot. Non-zero here fails the render.
+    import subprocess as _sp, sys as _sys
+    _check = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_frames.py")
+    if _sp.call([_sys.executable, _check, args.out]) != 0:
+        raise SystemExit("render refused: a frame carries the framework's debug banner")
 
 
 if __name__ == "__main__":

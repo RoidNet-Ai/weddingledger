@@ -49,6 +49,14 @@ PLAY = [
                           "ميزانيتك تخرج ملفاً تملكه"),
 ]
 
+# Tablet offsets, in the tablet capture's own pixels: the row the card's top edge
+# lands on, derived from that language's ink profile rather than nudged. A phone
+# offset scaled up is not the same number - the tablet layout puts the heading and
+# the caption at different rows, so the scaled value lands between them and the
+# card opens on a sliced line.
+OFFSETS = {
+}
+
 SEARCH = {
     "capture": "home",
     "claim_en": "What the wedding costs, and what is still owed",
