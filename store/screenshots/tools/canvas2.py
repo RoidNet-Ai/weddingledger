@@ -65,7 +65,7 @@ PROFILES["ipad"] = TABLET
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None):
+                phone_h=None, respect_floor=True):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
@@ -105,7 +105,16 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     cap = H - phone_top + int(30 * W / 1290)
     # Card height: the build fills this in from a measurement pass. Left as the
     # frame-bottom cap here so the HTML renders sensibly on its own.
-    phone_h = cap if phone_h is None else min(max(int(phone_h), pr["floor"]), cap)
+    # floor keeps a card from looking like a scrap of paper when a capture is short,
+    # but a card that was deliberately cut to end where its content ends must be
+    # allowed to be shorter than the floor: filling the rest of the frame with blank
+    # paper reads as an empty half-frame, not as a page that continues.
+    if phone_h is None:
+        phone_h = cap
+    elif respect_floor:
+        phone_h = min(max(int(phone_h), pr["floor"]), cap)
+    else:
+        phone_h = min(int(phone_h), cap)
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}

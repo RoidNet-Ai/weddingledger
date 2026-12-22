@@ -69,6 +69,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     shift = ""
+    bot = None
     if profile == "ipad":
         # A tablet offset is a row in the capture itself, cropped with PIL before
         # the card is built, because the number comes from the capture's own ink
@@ -87,6 +88,19 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # The phone sets scroll the capture up inside the card in logical pixels,
         # which is the value every offset in APPLE and PLAY already carries.
         shift = "margin-top:-%dpx;" % offset if offset else ""
+        # A phone frame can end before a section too, for the same reason the tablet
+        # one does: the settings page carries a purchase card under its export block,
+        # and a store frame does not sell. The cut is a bottom row in capture pixels
+        # and the card keeps its full height, so the page reads as continuing.
+        key = (profile, capture, "en" if lang == "en" else "ar")
+        bot = getattr(cfg, "BOTTOMS", {}).get(key)
+        if bot:
+            from PIL import Image
+            cropped = os.path.join(tempfile.gettempdir(),
+                                   "crop_%s_%s_%s.png" % (profile, capture, lang))
+            im = Image.open(src)
+            im.crop((0, 0, im.width, bot)).save(cropped)
+            src = cropped
     # The capture is drawn at the width the profile expects: 396 logical px for a
     # phone capture, 1032 for a tablet one. A fixed width here drew the tablet
     # capture as a postage stamp in the corner of its own card.
@@ -95,8 +109,18 @@ def frame(shot_cfg, lang, out, profile="apple"):
              "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
+    card_h = None
+    if bot and profile == "ipad":
+        # A card cut on purpose ends where its content ends. Left to the canvas
+        # default it runs to the frame's bottom edge and the rest is blank paper,
+        # which reads as an empty half-frame rather than a page continuing below.
+        from PIL import Image as _Image
+        _w, _h = _Image.open(src).size
+        pr = canvas2.PROFILES[profile]
+        card_h = int(round(_h * pr["screen_w"] / _w * pr["phone_scale"]))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
-                               motif=cfg.APP["motif"], profile=profile)
+                               motif=cfg.APP["motif"], profile=profile,
+                               phone_h=card_h, respect_floor=True)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 

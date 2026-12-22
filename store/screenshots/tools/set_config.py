@@ -15,7 +15,7 @@ APP = {
     "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
     "motif": "envelope",
     "captures_dir": "store/captures",
-    "captures_commit": "e1672b805aae74c57bbc3378212af0d060059b19",
+    "captures_commit": "482f69c8362525a00e9a0e79b6592998d26e385c",
 }
 
 # capture, offset, caption en, caption ar
@@ -32,7 +32,7 @@ APPLE = [
                           "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
     ("tab_library",   (40, 40), "The vendor questions, answered before you sign",
                           "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("tab_settings",  (15, 44), "Your budget leaves as a file you own",
+    ("tab_settings",  (15, 0), "Your budget leaves as a file you own",
                           "ميزانيتك تخرج ملفاً تملكه"),
 ]
 
@@ -45,7 +45,7 @@ PLAY = [
                           "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
     ("tab_library",   (40, 40), "The vendor questions, answered before you sign",
                           "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("tab_settings",  (51, 24), "Your budget leaves as a file you own",
+    ("tab_settings",  (51, 0), "Your budget leaves as a file you own",
                           "ميزانيتك تخرج ملفاً تملكه"),
 ]
 
@@ -72,6 +72,13 @@ OFFSETS = {
 BOTTOMS = {
     ("ipad", "tab_settings", "en"): 1650,
     ("ipad", "tab_settings", "ar"): 1650,
+    # The phone sets carry the same page: the export block ends near the card's
+    # bottom and the purchase card starts just under it, so the frame stops in the
+    # blank band between the two.
+    ("apple", "tab_settings", "en"): 1840,
+    ("apple", "tab_settings", "ar"): 1710,
+    ("play", "tab_settings", "en"): 1840,
+    ("play", "tab_settings", "ar"): 1710,
 }
 
 SEARCH = {
