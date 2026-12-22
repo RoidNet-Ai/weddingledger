@@ -75,12 +75,13 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # profile and has to mean the same thing in both languages.
         key = (profile, capture, "en" if lang == "en" else "ar")
         off = getattr(cfg, "OFFSETS", {}).get(key, 0)
-        if off:
+        bot = getattr(cfg, "BOTTOMS", {}).get(key)
+        if off or bot:
             from PIL import Image
             cropped = os.path.join(tempfile.gettempdir(),
-                                   "crop_%s_%s_%d.png" % (capture, lang, off))
+                                   "crop_%s_%s_%d_%s.png" % (capture, lang, off, bot))
             im = Image.open(src)
-            im.crop((0, off, im.width, im.height)).save(cropped)
+            im.crop((0, off, im.width, bot or im.height)).save(cropped)
             src = cropped
     else:
         # The phone sets scroll the capture up inside the card in logical pixels,

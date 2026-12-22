@@ -41,7 +41,7 @@ void shotTest(String description, Future<void> Function(WidgetTester tester) bod
 
 const _records = [
   {'item': "Hall deposit", 'category': 'venue', 'amount': 45000, 'due': '2027-03-01', 'paid': true, 'refundable': true, 'note': "Deposit paid; the balance is due on the night."},
-  {'item': "Catering, 180 guests", 'category': 'catering', 'amount': 108000, 'due': '2027-05-15', 'paid': false, 'refundable': false, 'note': "Two tastings done, menu signed."},
+  {'item': "Catering, 120 guests", 'category': 'catering', 'amount': 108000, 'due': '2027-05-15', 'paid': false, 'refundable': false, 'note': "Two tastings done, menu signed."},
   {'item': "Photographer, full day", 'category': 'photos', 'amount': 28000, 'due': '2027-04-10', 'paid': true, 'refundable': false, 'note': "Includes the album."},
   {'item': "Bride's dress", 'category': 'attire', 'amount': 18000, 'due': '2027-02-20', 'paid': true, 'refundable': false, 'note': "Two fittings left."},
   {'item': "Groom's suit", 'category': 'attire', 'amount': 6500, 'due': '2027-03-05', 'paid': true, 'refundable': false, 'note': "Alterations included."},
@@ -57,7 +57,7 @@ const _records = [
 // The same wedding, entered in Arabic.
 const _recordsAr = [
   {'item': "عربون القاعة", 'category': 'venue', 'amount': 45000, 'due': '2027-03-01', 'paid': true, 'refundable': true, 'note': "العربون مدفوع، والباقي ليلة الحفل."},
-  {'item': "الضيافة، 180 ضيفا", 'category': 'catering', 'amount': 108000, 'due': '2027-05-15', 'paid': false, 'refundable': false, 'note': "تذوقان، والقائمة موقعة."},
+  {'item': "الضيافة، 120 ضيفا", 'category': 'catering', 'amount': 108000, 'due': '2027-05-15', 'paid': false, 'refundable': false, 'note': "تذوقان، والقائمة موقعة."},
   {'item': "مصور يوم كامل", 'category': 'photos', 'amount': 28000, 'due': '2027-04-10', 'paid': true, 'refundable': false, 'note': "يشمل الألبوم."},
   {'item': "فستان العروس", 'category': 'attire', 'amount': 18000, 'due': '2027-02-20', 'paid': true, 'refundable': false, 'note': "بقي قياسان."},
   {'item': "بدلة العريس", 'category': 'attire', 'amount': 6500, 'due': '2027-03-05', 'paid': true, 'refundable': false, 'note': "التعديلات مشمولة."},

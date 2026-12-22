@@ -65,6 +65,15 @@ OFFSETS = {
     ("ipad", "tab_settings", "ar"): 42,
 }
 
+# The row the card's bottom edge stops at, in the same capture pixels as OFFSETS.
+# Settings carries a purchase card and a privacy line that names it; a store frame
+# does not sell, so the card ends in the blank band above that section and the page
+# reads as continuing below the frame.
+BOTTOMS = {
+    ("ipad", "tab_settings", "en"): 1650,
+    ("ipad", "tab_settings", "ar"): 1650,
+}
+
 SEARCH = {
     "capture": "home",
     "claim_en": "What the wedding costs, and what is still owed",
