@@ -5,8 +5,8 @@ name: Check
 # A README edit does not trigger it; only code and dependencies do.
 
 on:
-  # So a red Check can be re-run on demand: a store-only commit touches none
-  # of the paths below, and a check you cannot re-run is a check you have to trust.
+  # Re-runnable on demand, and store/** is watched: this check verifies what is in
+  # store/, so a commit that only touches store/ is exactly the commit it should see.
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,6 +15,7 @@ on:
       - "android/**"
       - "lib/**"
       - "test/**"
+      - "store/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
@@ -25,6 +26,7 @@ on:
       - "android/**"
       - "lib/**"
       - "test/**"
+      - "store/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
