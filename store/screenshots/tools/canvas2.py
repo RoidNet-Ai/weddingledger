@@ -119,12 +119,23 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     # but a card that was deliberately cut to end where its content ends must be
     # allowed to be shorter than the floor: filling the rest of the frame with blank
     # paper reads as an empty half-frame, not as a page that continues.
+    # The cap is not a fit: a crop taller than the canvas is refused, because
+    # clamping it cuts the bottom off a screen and the frame still looks complete.
+    # The floor stays - a short capture is a deliberate cut, and filling the rest of
+    # the frame with paper reads as an empty half-frame.
     if phone_h is None:
         phone_h = cap
-    elif respect_floor:
-        phone_h = min(max(int(phone_h), pr["floor"]), cap)
     else:
-        phone_h = min(int(phone_h), cap)
+        phone_h = int(phone_h)
+        if phone_h > cap:
+            over = phone_h - cap
+            raise SystemExit(
+                "card height (%s): the crop needs %d px, this canvas has %d - over by "
+                "%d. Narrow %s's phone_w from %d to %d px, or shorten the caption by "
+                "%d px." % (profile, phone_h, cap, over, profile, int(pr["phone_w"]),
+                            int(pr["phone_w"] * cap / float(phone_h)), over))
+        if respect_floor:
+            phone_h = max(phone_h, pr["floor"])
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
@@ -144,7 +155,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
   font-weight:400;line-height:1.36}}
-.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{pr['phone_w']}px;
+.phone{{position:absolute;left:{(W - pr['phone_w']) / 2:.1f}px;right:auto;width:{pr['phone_w']}px;
   top:{phone_top}px;height:{phone_h}px;border-radius:{pr['radius']}px;overflow:hidden;background:{p.paper};
   box-shadow:0 50px 130px rgba(0,0,0,.34)}}
 .scaler{{position:absolute;top:0;left:0;width:{pr["screen_w"]}px;transform-origin:top left;transform:scale({phone_scale})}}
