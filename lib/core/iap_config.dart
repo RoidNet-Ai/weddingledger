@@ -32,6 +32,16 @@ class IapConfig {
   /// it, and the standard price is always the anchor it is measured against.
   static const List<String> productIds = [launchOffer, lifetime];
 
+  /// What the two products are meant to cost. The store is the only source of
+  /// a real price; these exist so a proof build can show the paywall it will
+  /// ship with before the products exist. Compiled out of a release build, so
+  /// a store build can never print a price the store does not charge.
+  static const String standardPriceLabel = '6.99 USD';
+  static const String launchPriceLabel = '4.99 USD';
+
+  static const bool proofBuild =
+      bool.fromEnvironment('PROOF_BUILD') && !kReleaseMode;
+
   static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
   static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
 

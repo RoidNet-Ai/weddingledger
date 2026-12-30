@@ -85,6 +85,15 @@ class Billing {
     }
   }
 
+  /// A proof build with no store products shows the intended prices instead of
+  /// an empty wall, and says so. A release build never takes this path.
+  /// Test hook, like [debugPackages].
+  @visibleForTesting
+  static bool? debugProofPrices;
+
+  static bool get proofPricesVisible =>
+      (debugProofPrices ?? IapConfig.proofBuild) && !isPro.value;
+
   /// True when this package is the launch price rather than the standard one.
   /// The store may prefix or suffix the id (a bundle prefix on Apple, a base
   /// plan on Play), so the match is the same shape [packages] accepts.

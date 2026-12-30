@@ -304,6 +304,9 @@ const Map<String, Map<String, String>> baseStrings = {
     'adLabel': 'Ad',
     'adSponsored': 'Sponsored, and it keeps the app free',
     'offerKicker': 'Launch offer',
+    'proofPricesTitle': 'Proof build',
+    'proofPricesBody':
+        'No store product yet. This price comes from the repo config, not from a store.',
     'offerBody':
         'One payment of {price} instead of {anchor}. The launch price is for the first couples who take it.',
     'offerDecline': 'Continue free',
@@ -480,6 +483,9 @@ const Map<String, Map<String, String>> baseStrings = {
     'adLabel': 'إعلان',
     'adSponsored': 'إعلان مدفوع، وهو ما يبقي التطبيق مجانياً.',
     'offerKicker': 'عرض الإطلاق',
+    'proofPricesTitle': 'نسخة برهان',
+    'proofPricesBody':
+        'لا يوجد منتج في المتجر بعد. هذا السعر من إعدادات المستودع، وليس سعراً من المتجر.',
     'offerBody':
         'دفعة واحدة {price} بدل {anchor}. سعر الإطلاق لأول من يأخذه.',
     'offerDecline': 'أكمل مجاناً',

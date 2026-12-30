@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app.dart';
 import '../core/billing.dart';
+import '../core/iap_config.dart';
 import '../core/theme.dart';
 import 'artwork.dart';
 import 'widgets.dart';
@@ -134,11 +135,18 @@ class _PaywallSheetState extends State<PaywallSheet> {
             if (_loading)
               const Center(child: CircularProgressIndicator())
             else if (_packages.isEmpty)
-              Text(
-                s.t('proUnavailable'),
-                style: theme.textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              )
+              if (Billing.proofPricesVisible)
+                _ProofPrice(
+                  label: s.t('proofPricesTitle'),
+                  price: IapConfig.standardPriceLabel,
+                  note: s.t('proofPricesBody'),
+                )
+              else
+                Text(
+                  s.t('proUnavailable'),
+                  style: theme.textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                )
             else
               for (final package in _packages)
                 Padding(
@@ -203,7 +211,9 @@ class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
       }
       _loading = false;
     });
-    if (_offer == null && mounted) Navigator.of(context).maybePop();
+    if (_offer == null && !Billing.proofPricesVisible && mounted) {
+      Navigator.of(context).maybePop();
+    }
   }
 
   Future<void> _buy() async {
@@ -258,8 +268,17 @@ class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
               child: Pill(text: s.t('offerKicker'), tone: PillTone.accent),
             ),
             const SizedBox(height: 14),
-            if (_loading || offer == null)
+            if (_loading)
               const Center(child: CircularProgressIndicator())
+            else if (offer == null && Billing.proofPricesVisible)
+              _ProofPrice(
+                label: s.t('proofPricesTitle'),
+                price: IapConfig.launchPriceLabel,
+                anchor: IapConfig.standardPriceLabel,
+                note: s.t('proofPricesBody'),
+              )
+            else if (offer == null)
+              const SizedBox.shrink()
             else ...[
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -308,6 +327,66 @@ class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The intended price, for a proof build with no store products yet. It says
+/// what it is on the face of it: a price from the repo, not from a store, so
+/// nobody tests a build believing the store charges it.
+class _ProofPrice extends StatelessWidget {
+  const _ProofPrice({
+    required this.label,
+    required this.price,
+    required this.note,
+    this.anchor,
+  });
+
+  final String label;
+  final String price;
+  final String note;
+  final String? anchor;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(AppScope.of(context).spec, theme.brightness);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Pill(text: label, tone: PillTone.quiet),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              price,
+              style: theme.textTheme.headlineMedium?.copyWith(
+                color: p.primary,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            if (anchor != null) ...[
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  anchor!,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: p.inkSoft,
+                    decoration: TextDecoration.lineThrough,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(note, style: theme.textTheme.bodySmall),
+      ],
     );
   }
 }
