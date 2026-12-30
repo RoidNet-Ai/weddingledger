@@ -85,7 +85,14 @@ class AdConfig {
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
-  static String get appId => isIos ? _iosAppId : _androidAppId;
+  /// Google's public test application id, the same one the Android build
+  /// injects under allowTestAdmob. A proof build has no real id to read, and
+  /// without this the SDK never initialises and none of the five placements can
+  /// be seen at all, which is the one thing a proof build exists to show.
+  static const String _proofAppId = 'ca-app-pub-3940256099942544~3347511713';
+
+  static String get appId =>
+      _unit(isIos ? _iosAppId : _androidAppId, _proofAppId);
   static String get bannerUnitId => _unit(
       isIos ? _iosBanner : _androidBanner,
       isIos ? _proofBannerIos : _proofBannerAndroid);
