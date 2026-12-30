@@ -1,11 +1,16 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
+import '../core/ads/ad_breaks.dart';
+import '../core/billing.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../report/export.dart';
 import 'paywall.dart';
+import 'guests_page.dart';
+import 'native_ad_card.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
 import 'widgets.dart';
@@ -69,6 +74,9 @@ class _RecordsPageState extends State<RecordsPage> {
           return;
         }
         await shareFile(file, subject: c.spec.name(c.arabic));
+        // The report has left the app: the next thing the user sees is a
+        // break, not a dialog on top of the sheet they just used.
+        unawaited(AdBreaks.showInterstitial());
       } finally {
         if (mounted) setState(() => _busy = false);
       }
@@ -83,9 +91,12 @@ class _RecordsPageState extends State<RecordsPage> {
             await showPaywall(context);
             return;
           }
-          await navigator.push(
-            MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
+          final saved = await navigator.push<bool>(
+            MaterialPageRoute<bool>(builder: (_) => const RecordEditorPage()),
           );
+          // A finished record is a natural break: the user has closed a task,
+          // not been interrupted in the middle of one.
+          if (saved == true) unawaited(AdBreaks.showInterstitial());
         },
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
@@ -107,6 +118,19 @@ class _RecordsPageState extends State<RecordsPage> {
                   trailing: Pill(
                     text: s.tn('recordsCount', filtered.length),
                     tone: PillTone.quiet,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                // The guest list is the denominator of the cost per guest, so
+                // it is one tap from the money rather than buried in settings.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const GuestsPage()),
+                    ),
+                    icon: const Icon(Icons.groups_outlined, size: 20),
+                    label: Text(s.t('guestsTotal', {'count': '${c.guestCount}'})),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -197,6 +221,8 @@ class _RecordsPageState extends State<RecordsPage> {
                       ],
                     ),
                   ),
+                const NativeAdCard(),
+                const _RewardedOfferCard(),
                 const SizedBox(height: 18),
                 Row(
                   children: [
@@ -262,7 +288,6 @@ class _RecordsPageState extends State<RecordsPage> {
               ],
             ),
           ),
-          const BannerAdBar(),
         ],
       ),
     ));
@@ -277,6 +302,79 @@ String _groupLabel(AppController c, String key) {
   if (key.isEmpty) return c.strings.t('none');
   final label = c.spec.choiceText(c.spec.record.groupField, key, c.arabic);
   return label.isEmpty ? c.strings.t('none') : label;
+}
+
+/// The rewarded placement, offered before the free tier runs out rather than
+/// after it blocks something: a user who is about to hit the limit can trade
+/// one short ad for more room, and a user who is not near it is not asked.
+class _RewardedOfferCard extends StatefulWidget {
+  const _RewardedOfferCard();
+
+  @override
+  State<_RewardedOfferCard> createState() => _RewardedOfferCardState();
+}
+
+class _RewardedOfferCardState extends State<_RewardedOfferCard> {
+  static const int _grant = 3;
+  bool _busy = false;
+
+  Future<void> _watch(AppController c) async {
+    setState(() => _busy = true);
+    final earned = await AdBreaks.showRewarded();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    final s = c.strings;
+    if (earned) {
+      c.grantBonusRecords(_grant);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('rewardedEarned', {'count': '$_grant'}))),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('rewardedNone'))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    return ValueListenableBuilder<bool>(
+      valueListenable: Billing.isPro,
+      builder: (context, pro, _) {
+        // Only while the free limit is close enough to matter, and only while
+        // there is something left to buy with the reward.
+        final near = c.records.length >= c.spec.freeLimit - _grant;
+        if (pro || !near || c.records.length < c.bonusRecords) {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: SectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s.t('rewardedTitle', {'count': '$_grant'}),
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(s.t('rewardedBody', {'count': '$_grant'}),
+                    style: theme.textTheme.bodySmall),
+                const SizedBox(height: 12),
+                FilledButton.tonal(
+                  onPressed: _busy ? null : () => _watch(c),
+                  child: Text(s.t('rewardedCta')),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 class _FilterChip extends StatelessWidget {

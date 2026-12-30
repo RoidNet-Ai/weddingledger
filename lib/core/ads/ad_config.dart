@@ -65,6 +65,18 @@ class AdConfig {
       'ca-app-pub-3940256099942544/1033173712';
   static const String _proofInterstitialIos =
       'ca-app-pub-3940256099942544/4411468910';
+  static const String _proofAppOpenAndroid =
+      'ca-app-pub-3940256099942544/9257395921';
+  static const String _proofAppOpenIos =
+      'ca-app-pub-3940256099942544/5575463023';
+  static const String _proofNativeAndroid =
+      'ca-app-pub-3940256099942544/2247696110';
+  static const String _proofNativeIos =
+      'ca-app-pub-3940256099942544/3986624511';
+  static const String _proofRewardedAndroid =
+      'ca-app-pub-3940256099942544/5224354917';
+  static const String _proofRewardedIos =
+      'ca-app-pub-3940256099942544/1712485313';
 
   /// A real id when there is one; otherwise the proof unit in a proof build;
   /// otherwise empty, which disables the placement. There is no other fallback.
@@ -73,16 +85,29 @@ class AdConfig {
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
-  static String get appId => isIos ? _iosAppId : _androidAppId;
+  /// Google's public test application id, the same one the Android build
+  /// injects under allowTestAdmob. A proof build has no real id to read, and
+  /// without this the SDK never initialises and none of the five placements can
+  /// be seen at all, which is the one thing a proof build exists to show.
+  static const String _proofAppId = 'ca-app-pub-3940256099942544~3347511713';
+
+  static String get appId =>
+      _unit(isIos ? _iosAppId : _androidAppId, _proofAppId);
   static String get bannerUnitId => _unit(
       isIos ? _iosBanner : _androidBanner,
       isIos ? _proofBannerIos : _proofBannerAndroid);
   static String get interstitialUnitId => _unit(
       isIos ? _iosInterstitial : _androidInterstitial,
       isIos ? _proofInterstitialIos : _proofInterstitialAndroid);
-  static String get appOpenUnitId => isIos ? _iosAppOpen : _androidAppOpen;
-  static String get nativeUnitId => isIos ? _iosNative : _androidNative;
-  static String get rewardedUnitId => isIos ? _iosRewarded : _androidRewarded;
+  static String get appOpenUnitId => _unit(
+      isIos ? _iosAppOpen : _androidAppOpen,
+      isIos ? _proofAppOpenIos : _proofAppOpenAndroid);
+  static String get nativeUnitId => _unit(
+      isIos ? _iosNative : _androidNative,
+      isIos ? _proofNativeIos : _proofNativeAndroid);
+  static String get rewardedUnitId => _unit(
+      isIos ? _iosRewarded : _androidRewarded,
+      isIos ? _proofRewardedIos : _proofRewardedAndroid);
 
   static final RegExp _shape = RegExp(r'^ca-app-pub-\d{16}[~/]\d+$');
 
@@ -93,5 +118,11 @@ class AdConfig {
 
   static bool get isConfigured =>
       !captureMode && isUsable(appId) && isUsable(bannerUnitId);
+
+  /// One placement is on only when the app id and that unit are both usable.
+  /// The five placements are asked about separately, because a build with a
+  /// banner and no rewarded unit must still serve the banner.
+  static bool placementOn(String unitId) =>
+      !captureMode && isUsable(appId) && isUsable(unitId);
 }
 

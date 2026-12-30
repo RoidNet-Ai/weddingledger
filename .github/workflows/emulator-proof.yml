@@ -4,6 +4,13 @@
 # Dart runs, so the app cannot report it and a green test suite says nothing
 # about it. The check itself lives in the shared workflow, not here: a copy in an
 # app is as old as the app the day after it was written.
+#
+# This is also how an APK reaches the group before the app has a real AdMob id.
+# A release build refuses Google's test publisher, and the proof build is the one
+# that says out loud it is carrying test ids, so the file that goes out is a
+# proof build and its caption says so. The deliver job below sends that same
+# artifact, and deletes the earlier copy of this app's file so the group holds
+# one.
 name: emulator proof
 
 on:
@@ -13,6 +20,19 @@ on:
         description: 'Android API level for the emulator'
         required: true
         default: '33'
+      version_name:
+        description: 'Version name for the proof build (empty keeps pubspec)'
+        required: false
+        default: ''
+      version_code:
+        description: 'Version code for the proof build (empty keeps pubspec)'
+        required: false
+        default: ''
+      send_telegram:
+        description: 'Send the proved APK to the Telegram group'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,3 +42,40 @@ jobs:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-emulator-proof.yml@main
     with:
       api_level: ${{ inputs.api_level }}
+      version_name: ${{ inputs.version_name }}
+      version_code: ${{ inputs.version_code }}
+      # A proof build, and named as one: this app has no real AdMob id yet, and
+      # the release guard refuses the test publisher unless the build opts in.
+      allow_test_admob: true
+
+  deliver:
+    needs: proof
+    if: ${{ success() && inputs.send_telegram }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take the APK this run proved
+        uses: actions/download-artifact@v4
+        with:
+          name: release-apk
+          path: out
+
+      - name: Send it, and leave exactly one copy
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -eu
+          pip install --quiet telethon
+          python .github/scripts/deliver_to_telegram.py \
+            out/apk/app-release.apk \
+            "Wedding Budget Ledger · دفتر ميزانية الزفاف" \
+            "v${{ inputs.version_name || '1.0.0' }}+${{ inputs.version_code || '1' }} · proof build · run ${{ github.run_id }}" \
+            "وكيل RoidNet" \
+            "Wedding Budget Ledger"

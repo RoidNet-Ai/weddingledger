@@ -18,8 +18,8 @@ class Billing {
   static bool configured = false;
   static String? lastError;
 
-  /// What Pro lifts. Free keeps unlimited manual logging and every rate.
-  static const int freeVehicles = 1;
+  /// What Pro lifts: the free record limit and the ads. Everything else, the
+  /// per-guest cost and every report included, is free.
 
   static bool get gating => !isPro.value;
 
@@ -83,6 +83,24 @@ class Billing {
       lastError = '$e';
       return const [];
     }
+  }
+
+  /// A proof build with no store products shows the intended prices instead of
+  /// an empty wall, and says so. A release build never takes this path.
+  /// Test hook, like [debugPackages].
+  @visibleForTesting
+  static bool? debugProofPrices;
+
+  static bool get proofPricesVisible =>
+      (debugProofPrices ?? IapConfig.proofBuild) && !isPro.value;
+
+  /// True when this package is the launch price rather than the standard one.
+  /// The store may prefix or suffix the id (a bundle prefix on Apple, a base
+  /// plan on Play), so the match is the same shape [packages] accepts.
+  static bool isLaunchOffer(Package package) {
+    final id = package.storeProduct.identifier;
+    const offer = IapConfig.launchOffer;
+    return id == offer || id.startsWith('$offer:') || id.endsWith('.$offer');
   }
 
   static Future<bool> purchase(Package package) async {

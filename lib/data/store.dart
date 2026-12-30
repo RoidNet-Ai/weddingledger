@@ -181,6 +181,7 @@ class AppController extends ChangeNotifier {
     controller.language = prefs.getString('language') ?? 'system';
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
+    controller.guests = controller._decodeGuests(prefs.getString('guests'));
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the
     // app does not speak gets an English example in an English app rather than
@@ -430,7 +431,69 @@ class AppController extends ChangeNotifier {
     await _prefs.setString('records', jsonEncode(records));
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  /// The guest list. One row is a name and the number of people it covers, so
+  /// a family is a single row and still counts as three heads. It is stored
+  /// beside the records and never derived from them: the money and the people
+  /// are two facts, and the cost per guest is the division of one by the other.
+  List<Map<String, dynamic>> guests = [];
+
+  int get guestCount => guests.fold<int>(
+      0, (n, g) => n + ((g['party'] as num?)?.toInt() ?? 1));
+
+  List<Map<String, dynamic>> _decodeGuests(String? raw) {
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final data = jsonDecode(raw);
+      if (data is List) {
+        return data
+            .whereType<Map>()
+            .map((e) => e.cast<String, dynamic>())
+            .toList();
+      }
+    } catch (_) {
+      // A list that will not parse is not worth losing the app over: an empty
+      // guest list is a state the screen already handles.
+    }
+    return [];
+  }
+
+  Future<void> saveGuest(Map<String, dynamic> guest) async {
+    final id = guest['id'];
+    final index = guests.indexWhere((g) => g['id'] == id);
+    if (index >= 0) {
+      guests[index] = guest;
+    } else {
+      guests.add(guest);
+    }
+    await _persistGuests();
+    notifyListeners();
+  }
+
+  Future<void> deleteGuest(String id) async {
+    guests.removeWhere((g) => g['id'] == id);
+    await _persistGuests();
+    notifyListeners();
+  }
+
+  Future<void> _persistGuests() async {
+    await _prefs.setString('guests', jsonEncode(guests));
+  }
+
+  /// Extra records earned by watching a rewarded ad, for this run only. It is
+  /// not persisted on purpose: a reward is for the session that watched it, and
+  /// a stored one would quietly become a second free tier.
+  int bonusRecords = 0;
+
+  int get freeAllowance => spec.freeLimit + bonusRecords;
+
+  bool get atFreeLimit => records.length >= freeAllowance;
+
+  /// Called only when the ad reported the reward earned.
+  void grantBonusRecords(int n) {
+    if (n <= 0) return;
+    bonusRecords += n;
+    notifyListeners();
+  }
 
   // Checklist progress -----------------------------------------------------
 

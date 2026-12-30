@@ -1,0 +1,93 @@
+name: Proof APK
+
+# A build for him to install and test, and nothing else.
+#
+# The shared release workflow publishes a GitHub Release asset, and these repos
+# are public: a download link for his build on the open internet is not
+# something to create without his word. This leaves the APK as a workflow
+# artifact, which only someone signed in to the repo can fetch.
+#
+# Profile, not release: the app compiles its test-ad path out of a release build
+# on purpose, so a release APK cannot show the five placements at all, and a
+# proof that cannot show the ads proves nothing about them.
+#
+# arm64 only, split per ABI: the universal APK carries three ABIs and comes out
+# around 63 MB, which will not cross a 20 MB transfer to the person who has to
+# install it. One ABI is the whole phone for anyone testing tonight.
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'Version code'
+        required: true
+        default: '1'
+      mode:
+        description: 'profile (test ads, installable proof) or release (signed, no test ads)'
+        required: true
+        default: 'profile'
+        type: choice
+        options:
+          - profile
+          - release
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: 'stable'
+          cache: true
+
+      - name: Prepare Android signing
+        run: |
+          set -eu
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          KEY_PASS="${{ secrets.KEYSTORE_KEY_PASSWORD }}"
+          if [ -z "$KEY_PASS" ]; then KEY_PASS="${{ secrets.KEYSTORE_STORE_PASSWORD }}"; fi
+          echo "keyPassword=$KEY_PASS" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+
+      - name: Set the version
+        run: |
+          set -eu
+          sed -i "s/^version: .*/version: ${{ inputs.version_name }}+${{ inputs.version_code }}/" pubspec.yaml
+          grep '^version:' pubspec.yaml
+
+      - name: Build the proof APK, arm64 only
+        env:
+          ALLOW_TEST_ADMOB: 'true'
+        run: |
+          set -eu
+          flutter pub get
+          if [ "${{ inputs.mode }}" = "release" ]; then
+            flutter build apk --release --target-platform android-arm64 --split-per-abi --dart-define=ADMOB_PROOF=false
+          else
+            flutter build apk --profile --target-platform android-arm64 --split-per-abi --dart-define=ADMOB_PROOF=true
+          fi
+          ls -la build/app/outputs/flutter-apk/
+
+      - name: Keep the APK as an artifact only
+        uses: actions/upload-artifact@v4
+        with:
+          name: weddingledger-proof-${{ inputs.mode }}-${{ inputs.version_name }}+${{ inputs.version_code }}
+          path: build/app/outputs/flutter-apk/*.apk
+          retention-days: 14

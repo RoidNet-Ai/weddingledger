@@ -1,5 +1,6 @@
 # Shipping graphics the store uploads, and the sha256 of each.
-# Written by scripts/art_manifest.py --write; checked by --check.
+# Written by RoidNet-Ai/roidnet-workflows .github/scripts/art_manifest.py --write; checked by --check.
+# The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
 store/captures/home.png	963ad5d590f6a1cebe8d87b399d5838fb13a67d70b90e959f8638ffcf95459e7
@@ -10,10 +11,10 @@ store/captures/tab_library.png	45cccdc21260b5ca329c068afac792af63e16a1e9df0e4d0e
 store/captures/tab_library_ar.png	f7a0bc49e243677f3de972ae098cefcf22df7421182f7942dd69ef933efd38c8
 store/captures/tab_library_ar_tablet.png	4cd786ebe38f8e9fcb6638d042e78e1cec0beb25dbd12126cd915683da7b0dec
 store/captures/tab_library_tablet.png	185b12422da1a361d8d53cc152dd221641cf9525b1cef4a4acca57e0e1d715a7
-store/captures/tab_records.png	33b61f30c8af0b52c3e77f1ddd37f2b917a879c46cc79c228f29ad874cf9954e
-store/captures/tab_records_ar.png	83e48fbd1e0663b936b7ece093603d970e8daa7d9b59621ec93736e045b47910
-store/captures/tab_records_ar_tablet.png	e3ea707294db3e88558e03b9cc2e33931a25b84bf4d369291214f1d955a1b973
-store/captures/tab_records_tablet.png	03dc2dff409a5ff9e6b50ad30305985fbffd1f1b62040763fcc3ea98e73a8086
+store/captures/tab_records.png	d17d55e016748fc6a3107521fd5029de97365979bbb6ddd11e0b324aa77d7c06
+store/captures/tab_records_ar.png	beef1259fc29b023936febf88963c3fa4807900bd738265d3c1c35de67a0fb09
+store/captures/tab_records_ar_tablet.png	db6323d96fa30f47d4262e60fd4fb30fe7d52324a54f3d862ecaefce01279b6e
+store/captures/tab_records_tablet.png	7ddcbd5c44676edc02e0277495891bea3ff84dcc31b0e3c4ddfe1ad55ca4d7e1
 store/captures/tab_settings.png	dad04568f469c8181ca0092b985204d8c322c2e9a189c3155e2aad81f2fd6052
 store/captures/tab_settings_ar.png	ac2471b32db70ad4a521235241f6083b767a97ba28b28bab48edaae0d0641388
 store/captures/tab_settings_ar_tablet.png	2503e097783daaf8906dd55b4e8b1b2cb313160ab24b46e2ea82eaf5a67930d2
