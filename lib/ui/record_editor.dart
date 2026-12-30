@@ -126,7 +126,9 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     await c.saveRecord(record);
     if (!mounted) return;
     setState(() => _saving = false);
-    Navigator.of(context).pop();
+    // True, not null: the list that opened the editor uses the difference
+    // between "saved" and "walked away" to decide whether this is a break.
+    Navigator.of(context).pop(true);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(s.t('saved'))),
     );

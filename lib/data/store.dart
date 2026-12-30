@@ -430,7 +430,21 @@ class AppController extends ChangeNotifier {
     await _prefs.setString('records', jsonEncode(records));
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  /// Extra records earned by watching a rewarded ad, for this run only. It is
+  /// not persisted on purpose: a reward is for the session that watched it, and
+  /// a stored one would quietly become a second free tier.
+  int bonusRecords = 0;
+
+  int get freeAllowance => spec.freeLimit + bonusRecords;
+
+  bool get atFreeLimit => records.length >= freeAllowance;
+
+  /// Called only when the ad reported the reward earned.
+  void grantBonusRecords(int n) {
+    if (n <= 0) return;
+    bonusRecords += n;
+    notifyListeners();
+  }
 
   // Checklist progress -----------------------------------------------------
 

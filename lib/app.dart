@@ -1,8 +1,14 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/ads/ad_breaks.dart';
+import 'core/ads/banner_ad_bar.dart';
+import 'core/exit_guard.dart';
+import 'core/l10n.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
@@ -31,9 +37,18 @@ class AppScope extends InheritedNotifier<AppController> {
 }
 
 class RoidApp extends StatefulWidget {
-  const RoidApp({super.key, required this.controller, this.showIntro = false});
+  const RoidApp({
+    super.key,
+    required this.controller,
+    this.showIntro = false,
+    this.onExit,
+  });
   final AppController controller;
   final bool showIntro;
+
+  /// Where the double press ends. The app leaves through the platform; a test
+  /// passes its own so it can watch the exit instead of ending the runner.
+  final VoidCallback? onExit;
 
   @override
   State<RoidApp> createState() => _RoidAppState();
@@ -59,6 +74,13 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final resumed = state == AppLifecycleState.resumed;
     if (resumed != _resumed) setState(() => _resumed = resumed);
+    // The app-open placement: only a real return earns an ad, and the policy
+    // decides what counts as one. Nothing here waits for the ad.
+    if (resumed) {
+      unawaited(AdBreaks.onResumed());
+    } else {
+      AdBreaks.policy.noteBackgrounded();
+    }
   }
 
   @override
@@ -104,7 +126,7 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
                         unawaited(_rememberIntroSeen());
                       },
                     )
-                  : const RootShell(),
+                  : RootShell(onExit: widget.onExit),
             ),
           );
         },
@@ -119,7 +141,10 @@ Future<void> _rememberIntroSeen() async {
 }
 
 class RootShell extends StatefulWidget {
-  const RootShell({super.key});
+  const RootShell({super.key, this.onExit});
+
+  /// See [RoidApp.onExit].
+  final VoidCallback? onExit;
 
   @override
   State<RootShell> createState() => _RootShellState();
@@ -127,6 +152,10 @@ class RootShell extends StatefulWidget {
 
 class _RootShellState extends State<RootShell> {
   int _index = 0;
+
+  /// The two-second window belongs to the app, not to a screen: switching
+  /// tabs and coming back must not count as the first press of a pair.
+  final ExitGuard _exitGuard = ExitGuard(now: () => clock.now());
 
   static const Map<String, Widget> _pages = {
     'records': RecordsPage(),
@@ -204,7 +233,19 @@ class _RootShellState extends State<RootShell> {
         ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
-    return Scaffold(
+    return PopScope(
+      // A key so the guard can be found by a test and by a reader looking for
+      // it: the back rule is one object, not a behaviour smeared over screens.
+      key: const ValueKey('root-back-guard'),
+      // The app owns the back press, so no press can leave by accident and no
+      // inner page can be the thing that quits. Inner pages pop one step on
+      // their own route; this only ever sees the shell.
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        _onBack(s);
+      },
+      child: Scaffold(
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -220,18 +261,57 @@ class _RootShellState extends State<RootShell> {
           ],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: [
-          for (final id in nav)
-            NavigationDestination(
-              icon: Icon(_icon(id, c.spec.signatureIcon, false)),
-              selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
-              label: _label(id, s),
-            ),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // The banner sits above the bar, and takes no room at all until an ad
+          // fills it: a failed load collapses instead of leaving a grey strip.
+          const BannerAdBar(),
+          NavigationBar(
+            selectedIndex: _index,
+            onDestinationSelected: (i) => setState(() => _index = i),
+            destinations: [
+              for (final id in nav)
+                NavigationDestination(
+                  icon: Icon(_icon(id, c.spec.signatureIcon, false)),
+                  selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
+                  label: _label(id, s),
+                ),
+            ],
+          ),
         ],
       ),
+      ),
     );
+  }
+
+  /// One back press, decided.
+  ///
+  /// A press on any other tab goes home and stops there: leaving the app from a
+  /// tab the user was reading is the behaviour this replaces. On home the first
+  /// press warns and the second within two seconds exits; anything else would
+  /// either trap the user or quit on a single stray press.
+  void _onBack(L s) {
+    if (_index != 0) {
+      setState(() => _index = 0);
+      _exitGuard.reset();
+      return;
+    }
+    switch (_exitGuard.pressOnHome()) {
+      case ExitPress.askedAgain:
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(
+            content: Text(s.t('exitHint')),
+            duration: const Duration(seconds: 2),
+          ));
+      case ExitPress.exit:
+        final exit = widget.onExit;
+        if (exit != null) {
+          exit();
+        } else {
+          SystemNavigator.pop();
+        }
+    }
   }
 }
