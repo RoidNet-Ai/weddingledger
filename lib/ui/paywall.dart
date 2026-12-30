@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app.dart';
 import '../core/billing.dart';
-import '../core/iap_config.dart';
 import '../core/theme.dart';
 import 'artwork.dart';
 import 'widgets.dart';
@@ -136,9 +135,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
               const Center(child: CircularProgressIndicator())
             else if (_packages.isEmpty)
               if (Billing.proofPricesVisible)
-                _ProofPrice(
+                _ProofState(
                   label: s.t('proofPricesTitle'),
-                  price: IapConfig.standardPriceLabel,
                   note: s.t('proofPricesBody'),
                 )
               else
@@ -176,9 +174,11 @@ class _PaywallSheetState extends State<PaywallSheet> {
 /// The launch price, shown once, to someone who has already closed the wall.
 ///
 /// Every number on this sheet comes from the store: the offer price from the
-/// offer product and the anchor from the standard one. With no offer product
-/// there is nothing to show, so the sheet closes itself rather than inventing a
-/// discount the store cannot honour.
+/// offer product's own price, and no crossed-out number beside it: the order
+/// forbids a struck-through price, and a second figure that nobody pays is a
+/// decoration, not an offer. With no offer product there is nothing to show, so
+/// the sheet closes itself rather than inventing a discount the store cannot
+/// honour.
 class LaunchOfferSheet extends StatefulWidget {
   const LaunchOfferSheet({super.key});
 
@@ -188,7 +188,6 @@ class LaunchOfferSheet extends StatefulWidget {
 
 class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
   Package? _offer;
-  Package? _anchor;
   bool _loading = true;
   bool _busy = false;
 
@@ -203,11 +202,7 @@ class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
     if (!mounted) return;
     setState(() {
       for (final package in packages) {
-        if (Billing.isLaunchOffer(package)) {
-          _offer ??= package;
-        } else {
-          _anchor ??= package;
-        }
+        if (Billing.isLaunchOffer(package)) _offer ??= package;
       }
       _loading = false;
     });
@@ -238,7 +233,6 @@ class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
     final theme = Theme.of(context);
     final p = Palette.of(c.spec, theme.brightness);
     final offer = _offer;
-    final anchor = _anchor;
 
     return Container(
       decoration: BoxDecoration(
@@ -271,47 +265,27 @@ class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
             if (_loading)
               const Center(child: CircularProgressIndicator())
             else if (offer == null && Billing.proofPricesVisible)
-              _ProofPrice(
+              _ProofState(
                 label: s.t('proofPricesTitle'),
-                price: IapConfig.launchPriceLabel,
-                anchor: IapConfig.standardPriceLabel,
                 note: s.t('proofPricesBody'),
               )
             else if (offer == null)
               const SizedBox.shrink()
             else ...[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    offer.storeProduct.priceString,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      color: p.accent,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  if (anchor != null) ...[
-                    const SizedBox(width: 10),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Text(
-                        anchor.storeProduct.priceString,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: p.inkSoft,
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
+              // The offer price, alone. No crossed-out number beside it: the
+              // order forbids a struck-through price, and the standard price is
+              // its own product on the wall behind this sheet, not a decoration
+              // here.
+              Text(
+                offer.storeProduct.priceString,
+                style: theme.textTheme.displaySmall?.copyWith(
+                  color: p.accent,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
-                s.t('offerBody', {
-                  'price': offer.storeProduct.priceString,
-                  'anchor': anchor?.storeProduct.priceString ??
-                      offer.storeProduct.priceString,
-                }),
+                s.t('offerBody', {'price': offer.storeProduct.priceString}),
                 style: theme.textTheme.bodyLarge,
               ),
               const SizedBox(height: 18),
@@ -331,21 +305,13 @@ class _LaunchOfferSheetState extends State<LaunchOfferSheet> {
   }
 }
 
-/// The intended price, for a proof build with no store products yet. It says
-/// what it is on the face of it: a price from the repo, not from a store, so
-/// nobody tests a build believing the store charges it.
-class _ProofPrice extends StatelessWidget {
-  const _ProofPrice({
-    required this.label,
-    required this.price,
-    required this.note,
-    this.anchor,
-  });
+/// A proof build with no products yet: the wall keeps its shape, carries no
+/// figure, and says why. A price here would be a price nobody can pay.
+class _ProofState extends StatelessWidget {
+  const _ProofState({required this.label, required this.note});
 
   final String label;
-  final String price;
   final String note;
-  final String? anchor;
 
   @override
   Widget build(BuildContext context) {
@@ -359,33 +325,7 @@ class _ProofPrice extends StatelessWidget {
           child: Pill(text: label, tone: PillTone.quiet),
         ),
         const SizedBox(height: 10),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              price,
-              style: theme.textTheme.headlineMedium?.copyWith(
-                color: p.primary,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            if (anchor != null) ...[
-              const SizedBox(width: 10),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  anchor!,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: p.inkSoft,
-                    decoration: TextDecoration.lineThrough,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-        const SizedBox(height: 8),
-        Text(note, style: theme.textTheme.bodySmall),
+        Text(note, style: theme.textTheme.bodyMedium?.copyWith(color: p.inkSoft)),
       ],
     );
   }

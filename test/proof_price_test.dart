@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/billing.dart';
-import 'package:weddingledger/core/iap_config.dart';
 import 'package:weddingledger/data/store.dart';
 import 'package:weddingledger/ui/paywall.dart';
 
@@ -42,9 +41,12 @@ void main() {
     ));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text(IapConfig.standardPriceLabel), findsOneWidget);
     expect(find.text(controller.strings.t('proofPricesTitle')), findsOneWidget);
     expect(find.text(controller.strings.t('proofPricesBody')), findsOneWidget);
+    // No figure at all: a price nobody can pay yet is exactly what the order
+    // forbids, so the proof build proves the shape of the wall and nothing else.
+    expect(find.textContaining('6.99'), findsNothing);
+    expect(find.textContaining('4.99'), findsNothing);
   });
 
   testWidgets('a release build with no products prints no price', (tester) async {
@@ -62,7 +64,7 @@ void main() {
     ));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text(IapConfig.standardPriceLabel), findsNothing);
+    expect(find.textContaining('6.99'), findsNothing);
     expect(find.text(controller.strings.t('proUnavailable')), findsOneWidget);
   });
 }

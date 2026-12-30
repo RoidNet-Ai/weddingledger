@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/store.dart';
 import '../report/export.dart';
 import 'paywall.dart';
+import 'guests_page.dart';
 import 'native_ad_card.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
@@ -117,6 +118,19 @@ class _RecordsPageState extends State<RecordsPage> {
                   trailing: Pill(
                     text: s.tn('recordsCount', filtered.length),
                     tone: PillTone.quiet,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                // The guest list is the denominator of the cost per guest, so
+                // it is one tap from the money rather than buried in settings.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const GuestsPage()),
+                    ),
+                    icon: const Icon(Icons.groups_outlined, size: 20),
+                    label: Text(s.t('guestsTotal', {'count': '${c.guestCount}'})),
                   ),
                 ),
                 const SizedBox(height: 14),

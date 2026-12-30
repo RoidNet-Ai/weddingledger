@@ -29,16 +29,14 @@ class IapConfig {
   static const String launchOffer = 'pro_lifetime_intro';
 
   /// Order matters: the offer is looked up first so a store that has it shows
-  /// it, and the standard price is always the anchor it is measured against.
+  /// it. Both are real products at real prices; neither is a discount on the
+  /// other's listing.
   static const List<String> productIds = [launchOffer, lifetime];
 
-  /// What the two products are meant to cost. The store is the only source of
-  /// a real price; these exist so a proof build can show the paywall it will
-  /// ship with before the products exist. Compiled out of a release build, so
-  /// a store build can never print a price the store does not charge.
-  static const String standardPriceLabel = '6.99 USD';
-  static const String launchPriceLabel = '4.99 USD';
-
+  /// True only in a build explicitly marked as a proof, and never in a release
+  /// build. It does not carry a price: the order forbids any number the store
+  /// does not charge, so a proof build shows the shape of the wall with no
+  /// figure in it and says why. The real prices arrive with the real products.
   static const bool proofBuild =
       bool.fromEnvironment('PROOF_BUILD') && !kReleaseMode;
 

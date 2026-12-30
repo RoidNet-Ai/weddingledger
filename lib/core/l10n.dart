@@ -305,10 +305,20 @@ const Map<String, Map<String, String>> baseStrings = {
     'adSponsored': 'Sponsored, and it keeps the app free',
     'offerKicker': 'Launch offer',
     'proofPricesTitle': 'Proof build',
+    'guestsTitle': 'Guests',
+    'guestsEmptyTitle': 'No guests yet',
+    'guestsEmptyBody':
+        'Add the names you have invited. The cost per guest divides the committed money by these heads.',
+    'guestName': 'Name',
+    'guestParty': 'How many people',
+    'guestAdd': 'Add a guest',
+    'guestEdit': 'Edit the guest',
+    'guestsTotal': '{count} guests',
+    'guestNeedsName': 'Give the guest a name',
     'proofPricesBody':
-        'No store product yet. This price comes from the repo config, not from a store.',
+        'The products are being set up. The price will come from the store, and nothing is charged until then.',
     'offerBody':
-        'One payment of {price} instead of {anchor}. The launch price is for the first couples who take it.',
+        'One payment of {price}, for the first couples who take the launch price.',
     'offerDecline': 'Continue free',
     'rewardedTitle': 'Get {count} more records',
     'rewardedBody':
@@ -484,10 +494,20 @@ const Map<String, Map<String, String>> baseStrings = {
     'adSponsored': 'إعلان مدفوع، وهو ما يبقي التطبيق مجانياً.',
     'offerKicker': 'عرض الإطلاق',
     'proofPricesTitle': 'نسخة برهان',
+    'guestsTitle': 'الضيوف',
+    'guestsEmptyTitle': 'لا يوجد ضيوف بعد',
+    'guestsEmptyBody':
+        'أضف الأسماء التي دعوتها. تكلفة المدعو هي المال الملتزم به مقسوماً على هذه الرؤوس.',
+    'guestName': 'الاسم',
+    'guestParty': 'كم شخصاً',
+    'guestAdd': 'أضف مدعواً',
+    'guestEdit': 'تعديل المدعو',
+    'guestsTotal': '{count} مدعواً',
+    'guestNeedsName': 'أعطِ المدعو اسماً',
     'proofPricesBody':
-        'لا يوجد منتج في المتجر بعد. هذا السعر من إعدادات المستودع، وليس سعراً من المتجر.',
+        'المنتجات قيد الإعداد. السعر بيجي من المتجر، وما بينخصم شيء قبل ذلك.',
     'offerBody':
-        'دفعة واحدة {price} بدل {anchor}. سعر الإطلاق لأول من يأخذه.',
+        'دفعة واحدة {price}، سعر الإطلاق لأول من يأخذه.',
     'offerDecline': 'أكمل مجاناً',
     'rewardedTitle': 'احصل على {count} سجلات إضافية',
     'rewardedBody':
