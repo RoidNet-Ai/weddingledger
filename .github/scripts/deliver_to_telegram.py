@@ -71,7 +71,7 @@ def main():
         return 1
 
     path, name, version = sys.argv[1], sys.argv[2], sys.argv[3]
-    sender = sys.argv[4] if len(sys.argv) > 4 else "Omar"
+    sender = sys.argv[4] if len(sys.argv) > 4 else "وكيل RoidNet"
     # What an earlier copy of this app's file is recognised by. Defaults to the
     # app name, and is passed separately so a caption can carry more than the
     # marker without making the marker unmatchable.

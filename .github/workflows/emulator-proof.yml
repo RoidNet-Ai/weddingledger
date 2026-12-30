@@ -76,6 +76,6 @@ jobs:
           python .github/scripts/deliver_to_telegram.py \
             out/apk/app-release.apk \
             "Wedding Budget Ledger · دفتر ميزانية الزفاف" \
-            "v${{ inputs.version_name || '1.0.0' }}+${{ inputs.version_code || '1' }} · proof build" \
-            "Omar" \
+            "v${{ inputs.version_name || '1.0.0' }}+${{ inputs.version_code || '1' }} · proof build · run ${{ github.run_id }}" \
+            "وكيل RoidNet" \
             "Wedding Budget Ledger"
