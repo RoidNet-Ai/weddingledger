@@ -50,3 +50,42 @@ jobs:
       send_telegram: ${{ inputs.send_telegram }}
       notify_on_failure: ${{ inputs.notify_on_failure }}
     secrets: inherit
+
+  # The delivery the order asks for: the APK into the group, with the app name,
+  # the version and who sent it, and the previous copy of this app's file
+  # deleted so the group holds one. It runs after the release job because the
+  # release is what produces and publishes the APK this downloads.
+  deliver:
+    needs: release
+    if: ${{ success() && inputs.send_telegram }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the APK this run published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="v${{ inputs.version_name }}-${{ inputs.version_code }}"
+          mkdir -p out
+          gh release download "$tag" --pattern '*.apk' --dir out
+          ls -l out
+
+      - name: Send it, and leave exactly one copy
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -eu
+          pip install --quiet telethon
+          python .github/scripts/deliver_to_telegram.py \
+            out/*.apk \
+            "Wedding Budget Ledger · دفتر ميزانية الزفاف" \
+            "v${{ inputs.version_name }}+${{ inputs.version_code }}" \
+            "Omar" \
+            "Wedding Budget Ledger"
