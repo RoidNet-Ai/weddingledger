@@ -423,7 +423,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'aboutTitle': 'عن التطبيق',
     'privacyTitle': 'الخصوصية',
     'privacyBody':
-        'كل ما تدخله يبقى على هذا الهاتف. بلا حساب وبلا خادم. الإعلانات من Google وتُطفأ عند الفتح.',
+        'كل ما تدخله يبقى على هذا الهاتف. بلا حساب وبلا خادم. الإعلانات من Google وتتوقف عند فتح النسخة الكاملة.',
     'version': 'الإصدار',
     'restorePurchases': 'استعادة المشتريات',
     'proTitle': 'افتح كل شيء',

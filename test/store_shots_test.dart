@@ -26,6 +26,7 @@ import 'package:weddingledger/ui/guests_page.dart';
 import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
+import 'package:weddingledger/ui/library_page.dart';
 import 'package:weddingledger/ui/signature_page.dart';
 import 'package:weddingledger/ui/tools_page.dart';
 
@@ -358,6 +359,24 @@ void main() {
           RecordEditorPage(
               record: Map<String, dynamic>.from(arabic ? _recordsAr[0] : _records[0])));
       await shoot('intro', IntroPages(onDone: () {}));
+
+      // The tenth tablet screen: a chapter opened, with its questions and two
+      // of their answers showing. The library tab is the list of chapters and a
+      // chapter open is a different screen - the tablet set needs a tenth that
+      // is not the intro. The longest chapter is used, with the first two
+      // answers open, so the frame carries the answers and not just five titles.
+      final chapter = controller.content.chapters.reduce(
+          (a, b) => a.items.length >= b.items.length ? a : b);
+      final chapterKey = GlobalKey();
+      await _pumpPage(tester, controller, chapterKey, ChapterPage(chapter: chapter),
+          arabic: arabic);
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byType(ExpansionTile).at(i));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+      await _shoot(tester, chapterKey, 'chapter$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
 
       // The tenth screen: one of the three calculators, with its own inputs and
       // its own result. The Budget tab is a list of three, so a capture of the

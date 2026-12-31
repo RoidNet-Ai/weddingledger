@@ -121,9 +121,14 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _w, _h = _Image.open(src).size
         pr = canvas2.PROFILES[profile]
         card_h = int(round(_h * pr["screen_w"] / _w * pr["phone_scale"]))
+    # A frame may be drawn at its own scale, declared in set_config with its
+    # reason, when the page is too long to fit the card at the profile's scale.
+    scale, _why = getattr(cfg, "SCALES", {}).get(
+        (profile, capture, "en" if lang == "en" else "ar"), (None, None))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
-                               phone_h=card_h, respect_floor=not bot)
+                               phone_h=card_h, respect_floor=not bot,
+                               phone_scale=scale)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
@@ -351,7 +356,9 @@ def main():
             # The tablet set: the same frames drawn on a 3:4 canvas from captures
             # taken at tablet size, so the app lays out at tablet width rather
             # than being stretched up from a phone.
-            for i, s in enumerate(cfg.APPLE, start=1):
+            # The tablet set has its own list: ten screens, one of which the
+            # phone sets do not carry.
+            for i, s in enumerate(getattr(cfg, "IPAD", cfg.APPLE), start=1):
                 frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
                       profile="ipad")
                 made += 1

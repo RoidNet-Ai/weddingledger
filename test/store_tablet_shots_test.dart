@@ -32,6 +32,7 @@ import 'package:weddingledger/ui/guests_page.dart';
 import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
+import 'package:weddingledger/ui/library_page.dart';
 import 'package:weddingledger/ui/signature_page.dart';
 import 'package:weddingledger/ui/tools_page.dart';
 
@@ -343,6 +344,23 @@ void main() {
       await inner('editor',
           RecordEditorPage(
               record: Map<String, dynamic>.from(arabic ? _recordsAr[0] : _records[0])));
+
+      // The tenth tablet screen: a chapter opened, with two answers showing.
+      // Same reason as the phone harness - the library tab is the list, a
+      // chapter is the screen behind it, and the answers are what fills it.
+      final chapter = controller.content.chapters.reduce(
+          (a, b) => a.items.length >= b.items.length ? a : b);
+      final chapterKey = GlobalKey();
+      await _pumpPage(tester, controller, chapterKey, ChapterPage(chapter: chapter),
+          arabic: arabic);
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byType(ExpansionTile).at(i));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+      await _shoot(tester, chapterKey, 'chapter$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
       await inner('intro', IntroPages(onDone: () {}));
 
       // The tenth screen at tablet width: the "what is left of the budget"

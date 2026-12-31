@@ -15,7 +15,7 @@ APP = {
     "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
     "motif": "envelope",
     "captures_dir": "store/captures",
-    "captures_commit": "3a2aefb",
+    "captures_commit": "2525bec",
 }
 
 # capture, offset, caption en, caption ar
@@ -42,6 +42,16 @@ APPLE = [
                    "أضف بندا بسرعة مع موعده وملاحظاته"),
     ("intro", (47, 49), "The budget is the wedding: every cost, its date, its state",
                    "الميزانية هي الزفاف: كل بند وموعده وحالته"),
+]
+
+# The tablet set's ten screens. The phone sets use APPLE; the tablet one differs
+# in a single frame: the intro is replaced by a chapter opened. The app centres
+# the intro on a tall display, so that card left more paper than the other nine,
+# and a set may not pad itself to reach ten - so the tenth is a real screen that
+# was not in the set, the list of vendor questions with their answers open.
+IPAD = APPLE[:-1] + [
+    ("chapter", (46, 49), "What to ask each vendor, and what a good answer sounds like",
+     "اسأل كل مورّد الأسئلة الصحيحة"),
 ]
 
 PLAY = [
@@ -103,8 +113,10 @@ OFFSETS = {
 # does not sell, so the card ends in the blank band above that section and the page
 # reads as continuing below the frame.
 BOTTOMS = {
-    ("ipad", "tab_settings", "en"): 1650,
-    ("ipad", "tab_settings", "ar"): 1650,
+    # The tablet settings frame is not cut. At 1650 the card ended where the
+    # export block ends, 1380 px tall on a 2752 canvas - half the canvas empty,
+    # which reads as a broken frame however good the reason. The purchase block
+    # below it prints no price, so the card runs to the frame edge instead.
     # The phone sets carry the same page: the export block ends near the card's
     # bottom and the purchase card starts just under it, so the frame stops in the
     # blank band between the two.
@@ -143,3 +155,19 @@ FEATURE = {
 # render.py applies the offset the way this says; checks/shot_units.py in
 # roidnet-workflows fails an app whose declaration and mechanism disagree.
 OFFSET_UNIT = {"apple": "logical_px", "ipad": "capture_row"}
+
+
+# A frame drawn at its own scale, with the reason beside it.
+#
+# The tablet settings page is 4128 capture rows at 3x. At the profile's scale of
+# 1.5504 the card can show about 2900 of them, so the About card - rows 3333 to
+# 3767 - falls past the frame's bottom edge and the frame ends on half a card.
+# Cropping instead makes the card short and the canvas half empty, which the
+# dead-band rule fails. The page is drawn at 1.30 for this one frame so the whole
+# of it fits: every card complete, the tab bar at the foot, no paper inside the
+# card. Checked at full size - the privacy paragraph and the version rows are the
+# smallest text in the set and they read at the frame's final size.
+SCALES = {
+    ("ipad", "tab_settings", "en"): (1.30, "the whole page fits the card; 1.5504 cuts the About card"),
+    ("ipad", "tab_settings", "ar"): (1.30, "the whole page fits the card; 1.5504 cuts the About card"),
+}
