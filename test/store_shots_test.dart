@@ -151,38 +151,6 @@ Future<void> _loadFonts() async {
 /// 120 the envelope page divides the committed money by: two screens in one set
 /// that disagree about how many people are coming is a set that cannot be
 /// trusted about anything else.
-const _guests = [
-  {'id': 'g1', 'name': 'Al-Rashid family', 'party': 6},
-  {'id': 'g2', 'name': 'Hala and Sami', 'party': 4},
-  {'id': 'g3', 'name': 'The Qasim family', 'party': 8},
-  {'id': 'g4', 'name': 'Nadia and Omar', 'party': 2},
-  {'id': 'g5', 'name': 'The Haddad family', 'party': 7},
-  {'id': 'g6', 'name': 'Yusuf and Layla', 'party': 3},
-  {'id': 'g7', 'name': 'The Nasser family', 'party': 9},
-  {'id': 'g8', 'name': 'Rania and Karim', 'party': 11},
-  {'id': 'g9', 'name': 'The Aziz family', 'party': 12},
-  {'id': 'g10', 'name': 'Friends from work', 'party': 14},
-  {'id': 'g11', 'name': 'The bride\'s cousins', 'party': 16},
-  {'id': 'g12', 'name': 'The groom\'s cousins', 'party': 18},
-  {'id': 'g13', 'name': 'Neighbours', 'party': 10},
-];
-
-const _guestsAr = [
-  {'id': 'g1', 'name': 'عائلة الراشد', 'party': 6},
-  {'id': 'g2', 'name': 'هالة وسامي', 'party': 4},
-  {'id': 'g3', 'name': 'عائلة قاسم', 'party': 8},
-  {'id': 'g4', 'name': 'نادية وعمر', 'party': 2},
-  {'id': 'g5', 'name': 'عائلة الحداد', 'party': 7},
-  {'id': 'g6', 'name': 'يوسف وليلى', 'party': 3},
-  {'id': 'g7', 'name': 'عائلة ناصر', 'party': 9},
-  {'id': 'g8', 'name': 'رانيا وكريم', 'party': 11},
-  {'id': 'g9', 'name': 'عائلة عزيز', 'party': 12},
-  {'id': 'g10', 'name': 'أصدقاء العمل', 'party': 14},
-  {'id': 'g11', 'name': 'أبناء عمومة العروس', 'party': 16},
-  {'id': 'g12', 'name': 'أبناء عمومة العريس', 'party': 18},
-  {'id': 'g13', 'name': 'الجيران', 'party': 10},
-];
-
 // No guest list is seeded: the app keeps the guest list and the guest count
 // under the same prefs key, 'guests' - the store writes a JSON list there and
 // the envelope page's counter reads an int from it. Seeding the list makes the
