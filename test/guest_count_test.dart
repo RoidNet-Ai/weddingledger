@@ -17,6 +17,10 @@ import 'package:weddingledger/ui/record_editor.dart';
 // which is why they get a test rather than a note.
 
 void main() {
+  // AppController.load reads the spec and the content pack from the asset
+  // bundle, which needs the binding before the first test touches it.
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('the first guest does not take the envelope count with it', () async {
     SharedPreferences.setMockInitialValues({});
     final c = await AppController.load();
