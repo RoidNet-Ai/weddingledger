@@ -55,8 +55,6 @@ class _NativeAdCardState extends State<NativeAdCard> {
     if (!mounted || _ad != null) return;
     if (!AdsInit.adsReady.value || Billing.isPro.value) return;
     if (!AdConfig.placementOn(AdConfig.nativeUnitId)) return;
-    final theme = Theme.of(context);
-    final p = Palette.of(AppScope.of(context).spec, theme.brightness);
     final ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
       request: AdConfig.nonPersonalized,
