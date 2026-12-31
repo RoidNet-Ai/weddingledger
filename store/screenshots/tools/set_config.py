@@ -113,8 +113,10 @@ OFFSETS = {
 # does not sell, so the card ends in the blank band above that section and the page
 # reads as continuing below the frame.
 BOTTOMS = {
-    ("ipad", "tab_settings", "en"): 1650,
-    ("ipad", "tab_settings", "ar"): 1650,
+    # The tablet settings frame is not cut. At 1650 the card ended where the
+    # export block ends, 1380 px tall on a 2752 canvas - half the canvas empty,
+    # which reads as a broken frame however good the reason. The purchase block
+    # below it prints no price, so the card runs to the frame edge instead.
     # The phone sets carry the same page: the export block ends near the card's
     # bottom and the purchase card starts just under it, so the frame stops in the
     # blank band between the two.
