@@ -51,7 +51,7 @@ APPLE = [
 # was not in the set, the list of vendor questions with their answers open.
 IPAD = APPLE[:-1] + [
     ("chapter", (46, 49), "What to ask each vendor, and what a good answer sounds like",
-     "ما تسأل عنه كل مورد، وكيف يكون الجواب"),
+     "اسأل كل مورّد الأسئلة الصحيحة"),
 ]
 
 PLAY = [
