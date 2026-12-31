@@ -17,15 +17,17 @@ void main() {
   });
 
   test('a row counts its whole party, and deleting it takes the party with it', () async {
-    final before = controller.guestCount;
     await controller.saveGuest({'id': 'g1', 'name': 'Family', 'party': 4});
     await controller.saveGuest({'id': 'g2', 'name': 'Friend', 'party': 2});
-    expect(controller.guestCount, before + 6);
+    // The list is the count while there is a list. It used to be added to a
+    // separate number the envelope page kept for itself, which is how one phone
+    // came to show 120 guests on one screen and the list's sum on another.
+    expect(controller.guestCount, 6);
 
     await controller.deleteGuest('g1');
-    expect(controller.guestCount, before + 2);
+    expect(controller.guestCount, 2);
     await controller.deleteGuest('g2');
-    expect(controller.guestCount, before);
+    expect(controller.guestCount, 120, reason: 'with no list the set number is the count');
   });
 
   test('editing a row keeps one row', () async {

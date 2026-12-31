@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:clock/clock.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -9,6 +10,7 @@ import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
 import 'paywall.dart';
+import 'widgets.dart';
 
 class RecordEditorPage extends StatefulWidget {
   const RecordEditorPage({super.key, this.record});
@@ -42,8 +44,11 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     for (final field in spec.fields) {
       final initial = record?[field.id];
       if (field.isNumber) {
+        // Grouped from the first frame: the field showed "$45000" while every
+        // other screen printed "$45,000", and a number a person types into is
+        // still a number the app shows them.
         _text[field.id] = TextEditingController(
-          text: initial == null ? '' : '$initial',
+          text: initial == null ? '' : groupDigits('$initial'.replaceAll(RegExp(r'[^0-9-]'), '')),
         );
       } else if (field.type == 'text' || field.type == 'note') {
         _text[field.id] = TextEditingController(text: initial == null ? '' : '$initial');
@@ -116,7 +121,8 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     for (final field in c.spec.fields) {
       if (field.isNumber) {
         final raw = _text[field.id]?.text.trim() ?? '';
-        record[field.id] = raw.isEmpty ? null : num.tryParse(raw);
+        final digits = raw.replaceAll(RegExp(r'[^0-9.-]'), '');
+        record[field.id] = digits.isEmpty ? null : num.tryParse(digits);
       } else if (field.type == 'text' || field.type == 'note') {
         record[field.id] = _text[field.id]?.text.trim() ?? '';
       } else {
@@ -317,6 +323,9 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     return TextFormField(
       controller: _text[field.id],
       keyboardType: field.isNumber ? TextInputType.number : TextInputType.text,
+      inputFormatters: field.isNumber
+          ? const [GroupedNumberFormatter()]
+          : const [],
       textInputAction: TextInputAction.next,
       decoration: InputDecoration(
         labelText: label,

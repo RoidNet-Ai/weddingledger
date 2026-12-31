@@ -22,7 +22,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/theme.dart';
 import 'package:weddingledger/data/store.dart';
+import 'package:weddingledger/ui/guests_page.dart';
+import 'package:weddingledger/ui/reports_page.dart';
+import 'package:weddingledger/ui/record_editor.dart';
+import 'package:weddingledger/ui/intro.dart';
 import 'package:weddingledger/ui/signature_page.dart';
+import 'package:weddingledger/ui/tools_page.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
 /// print dates and countdowns, so a capture taken on the wall clock asserts that
@@ -143,9 +148,52 @@ Future<void> _loadFonts() async {
   await icons.load();
 }
 
+/// The guest list the frames are drawn with. Thirteen rows, 120 heads, the same
+/// 120 the envelope page divides the committed money by: two screens in one set
+/// that disagree about how many people are coming is a set that cannot be
+/// trusted about anything else.
+/// The guest list the frames are drawn with: thirteen households, 120 heads.
+/// 120 is not a decoration - the envelope page divides the committed money by
+/// this number, so a fixture with a different count would put two different
+/// per-guest figures in one set.
+const _guestList = [
+  {'id': 'g1', 'name': 'Al-Rashid family', 'party': 6},
+  {'id': 'g2', 'name': 'Hala and Sami', 'party': 4},
+  {'id': 'g3', 'name': 'The Qasim family', 'party': 8},
+  {'id': 'g4', 'name': 'Nadia and Omar', 'party': 2},
+  {'id': 'g5', 'name': 'The Haddad family', 'party': 7},
+  {'id': 'g6', 'name': 'Yusuf and Layla', 'party': 3},
+  {'id': 'g7', 'name': 'The Nasser family', 'party': 9},
+  {'id': 'g8', 'name': 'Rania and Karim', 'party': 11},
+  {'id': 'g9', 'name': 'The Aziz family', 'party': 12},
+  {'id': 'g10', 'name': 'Friends from work', 'party': 14},
+  {'id': 'g11', 'name': 'The bride cousins', 'party': 16},
+  {'id': 'g12', 'name': 'The groom cousins', 'party': 18},
+  {'id': 'g13', 'name': 'Neighbours', 'party': 10},
+];
+
+const _guestListAr = [
+  {'id': 'g1', 'name': 'عائلة الراشد', 'party': 6},
+  {'id': 'g2', 'name': 'هالة وسامي', 'party': 4},
+  {'id': 'g3', 'name': 'عائلة قاسم', 'party': 8},
+  {'id': 'g4', 'name': 'نادية وعمر', 'party': 2},
+  {'id': 'g5', 'name': 'عائلة الحداد', 'party': 7},
+  {'id': 'g6', 'name': 'يوسف وليلى', 'party': 3},
+  {'id': 'g7', 'name': 'عائلة ناصر', 'party': 9},
+  {'id': 'g8', 'name': 'رانيا وكريم', 'party': 11},
+  {'id': 'g9', 'name': 'عائلة عزيز', 'party': 12},
+  {'id': 'g10', 'name': 'أصدقاء العمل', 'party': 14},
+  {'id': 'g11', 'name': 'أبناء عمومة العروس', 'party': 16},
+  {'id': 'g12', 'name': 'أبناء عمومة العريس', 'party': 18},
+  {'id': 'g13', 'name': 'الجيران', 'party': 10},
+];
+
 Future<AppController> _boot({required bool arabic}) async {
   SharedPreferences.setMockInitialValues({
     'records': jsonEncode(arabic ? _recordsAr : _records),
+    'guest_list': jsonEncode(arabic ? _guestListAr : _guestList),
+    // The list carries the 120: a set count here would be added on top of it.
+    'guest_count': 0,
     'example_active': false,
     'tasks': jsonEncode(_tasks),
     'intro_seen': true,
@@ -166,6 +214,37 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
     File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
   });
+}
+
+
+/// One page on its own, wrapped in the app's scope and theme, the way the home
+/// capture does it: a page only reachable by tapping through the shell still has
+/// to be photographed as the app draws it.
+Future<void> _pumpPage(
+  WidgetTester tester,
+  AppController controller,
+  GlobalKey key,
+  Widget page, {
+  required bool arabic,
+}) async {
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: key,
+      child: AppScope(
+        controller: controller,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
+          locale: arabic ? const Locale('ar') : const Locale('en'),
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: page,
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 600));
 }
 
 void main() {
@@ -249,5 +328,50 @@ void main() {
       await _shoot(tester, key, 'home$suffix');
       await tester.pumpWidget(const SizedBox.shrink());
     }, timeout: const Timeout(Duration(seconds: 60)));
+
+    shotTest('capture ${arabic ? 'ar' : 'en'} inner screens', (tester) async {
+      // Four pages behind the tab bar: the guest list, the reports, a record open
+      // a record open in the editor, and the intro. The set needs ten distinct
+      // screens and the tab bar carries five, so these are the rest - real pages
+      // with their own content, not one page under five headings.
+      debugDisableShadows = false;
+      addTearDown(() => debugDisableShadows = true);
+      final controller = await _boot(arabic: arabic);
+      tester.view.physicalSize = const Size(1170, 2900);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      Future<void> shoot(String name, Widget page) async {
+        final key = GlobalKey();
+        await _pumpPage(tester, controller, key, page, arabic: arabic);
+        await _shoot(tester, key, '$name$suffix');
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+
+      // No profile pump: lib/ui/profile_page.dart is the kit's child-profile
+      // page, and this app's spec has no profile groups, so it draws an app
+      // bar over an empty body. A blank frame is not a screen.
+      await shoot('guests', const GuestsPage());
+      await shoot('reports', const ReportsPage());
+      await shoot('editor',
+          RecordEditorPage(
+              record: Map<String, dynamic>.from(arabic ? _recordsAr[0] : _records[0])));
+      await shoot('intro', IntroPages(onDone: () {}));
+
+      // The tenth screen: one of the three calculators, with its own inputs and
+      // its own result. The Budget tab is a list of three, so a capture of the
+      // tab is not a capture of any of them.
+      final leftTool = controller.spec.tools.firstWhere((t) => t.id == 'left');
+      final calcKey = GlobalKey();
+      await _pumpPage(tester, controller, calcKey, ToolPage(tool: leftTool), arabic: arabic);
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), '300000');
+      await tester.pump();
+      await tester.enterText(fields.at(1), '272700');
+      await tester.pump(const Duration(milliseconds: 600));
+      await _shoot(tester, calcKey, 'calculator$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
+    }, timeout: const Timeout(Duration(seconds: 120)));
   }
 }
