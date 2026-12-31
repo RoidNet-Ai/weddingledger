@@ -355,7 +355,8 @@ void main() {
       await shoot('guests', const GuestsPage());
       await shoot('reports', const ReportsPage());
       await shoot('editor',
-          RecordEditorPage(record: Map<String, dynamic>.from(_records[0])));
+          RecordEditorPage(
+              record: Map<String, dynamic>.from(arabic ? _recordsAr[0] : _records[0])));
       await shoot('intro', IntroPages(onDone: () {}));
 
       // The tenth screen: one of the three calculators, with its own inputs and

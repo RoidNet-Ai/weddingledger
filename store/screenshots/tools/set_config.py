@@ -15,45 +15,78 @@ APP = {
     "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
     "motif": "envelope",
     "captures_dir": "store/captures",
-    "captures_commit": "a5bc082",
+    "captures_commit": "07cca61",
 }
 
 # capture, offset, caption en, caption ar
+# The ten screens, in the order the store shows them. Each entry is a capture
+# the harness actually took, and every one of them is a different page.
 APPLE = [
-    # The offset is per language: Arabic rows are a different height, so one
-    # offset that ends English in the blank band between rows ends Arabic
-    # inside a row and slices its text at the card edge. Each value below was
-    # derived from the capture's own ink profile - the row the card edge lands
-    # on must be a blank band in that language's capture, at the top and the
-    # bottom of the card - not nudged until it looked right.
-    ("tab_signature", (40, 40), "The deposits, the balances, and the cost of each guest",
-                          "العربون والباقي وتكلفة كل ضيف"),
-    ("tab_records",   (40, 85), "Twelve costs, one total, nothing in a spreadsheet",
-                          "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
-    ("tab_library",   (40, 43), "The vendor questions, answered before you sign",
-                          "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("tab_settings",  (15, 0), "Your budget leaves as a file you own",
-                          "ميزانيتك تخرج ملفاً تملكه"),
+    ("tab_signature", (31, 48), "The deposits, the balances, and the cost of each guest",
+                   "العربون والباقي وتكلفة كل ضيف"),
+    ("reports", (43, 56), "What is paid, what is still owed, and what is due next",
+                   "ما دُفع وما بقي وما يحين موعده"),
+    ("guests", (38, 42), "Every household on one list, and what each head costs",
+                   "كل عائلة في قائمة، وتكلفة كل ضيف"),
+    ("tab_records", (46, 80), "Twelve costs, one total, nothing in a spreadsheet",
+                   "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
+    ("tab_library", (66, 85), "The vendor questions, answered before you sign",
+                   "أسئلة الموردين، بأجوبتها قبل التوقيع"),
+    ("calculator", (50, 49), "What is left, worked out from the budget you set",
+                   "ما تبقى، محسوباً من ميزانيتك"),
+    ("tab_tools", (31, 34), "Three calculators, every figure worked out on your phone",
+                   "ثلاث حاسبات، وكل رقم محسوب على هاتفك"),
+    ("tab_settings", (50, 50), "Your budget leaves as a file you own",
+                   "ميزانيتك تخرج ملفاً تملكه"),
+    ("editor", (46, 64), "A cost added in seconds, with its date and its notes",
+                   "أضف بنداً في ثوانٍ، بموعده وملاحظاته"),
+    ("intro", (47, 50), "The budget is the wedding: every cost, its date, its state",
+                   "الميزانية هي الزفاف: كل بند وموعده وحالته"),
 ]
 
-# Play is a separate list, not APPLE[:n]: the Play card is shorter, so the row
-# its edge lands on is a different row and needs its own offset per language.
 PLAY = [
-    ("tab_signature", (40, 40), "The deposits, the balances, and the cost of each guest",
-                          "العربون والباقي وتكلفة كل ضيف"),
-    ("tab_records",   (42, 40), "Twelve costs, one total, nothing in a spreadsheet",
-                          "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
-    ("tab_library",   (40, 43), "The vendor questions, answered before you sign",
-                          "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("tab_settings",  (68, 0), "Your budget leaves as a file you own",
-                          "ميزانيتك تخرج ملفاً تملكه"),
+    ("tab_signature", (31, 48), "The deposits, the balances, and the cost of each guest",
+                   "العربون والباقي وتكلفة كل ضيف"),
+    ("reports", (43, 56), "What is paid, what is still owed, and what is due next",
+                   "ما دُفع وما بقي وما يحين موعده"),
+    ("guests", (38, 42), "Every household on one list, and what each head costs",
+                   "كل عائلة في قائمة، وتكلفة كل ضيف"),
+    ("tab_records", (46, 80), "Twelve costs, one total, nothing in a spreadsheet",
+                   "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
+    ("tab_library", (66, 85), "The vendor questions, answered before you sign",
+                   "أسئلة الموردين، بأجوبتها قبل التوقيع"),
+    ("calculator", (50, 49), "What is left, worked out from the budget you set",
+                   "ما تبقى، محسوباً من ميزانيتك"),
+    ("tab_tools", (31, 34), "Three calculators, every figure worked out on your phone",
+                   "ثلاث حاسبات، وكل رقم محسوب على هاتفك"),
+    ("tab_settings", (50, 50), "Your budget leaves as a file you own",
+                   "ميزانيتك تخرج ملفاً تملكه"),
 ]
 
-# Tablet offsets, in the tablet capture's own pixels: the row the card's top edge
-# lands on, derived from that language's ink profile rather than nudged. A phone
-# offset scaled up is not the same number - the tablet layout puts the heading and
-# the caption at different rows, so the scaled value lands between them and the
-# card opens on a sliced line.
+# Tablet offsets, in the tablet capture's own rows.
+OFFSETS = {
+    ("ipad", "tab_signature", "en"): 93,
+    ("ipad", "tab_signature", "ar"): 101,
+    ("ipad", "reports", "en"): 127,
+    ("ipad", "reports", "ar"): 123,
+    ("ipad", "guests", "en"): 112,
+    ("ipad", "guests", "ar"): 123,
+    ("ipad", "tab_records", "en"): 135,
+    ("ipad", "tab_records", "ar"): 194,
+    ("ipad", "tab_library", "en"): 196,
+    ("ipad", "tab_library", "ar"): 210,
+    ("ipad", "calculator", "en"): 127,
+    ("ipad", "calculator", "ar"): 123,
+    ("ipad", "tab_tools", "en"): 93,
+    ("ipad", "tab_tools", "ar"): 100,
+    ("ipad", "tab_settings", "en"): 147,
+    ("ipad", "tab_settings", "ar"): 149,
+    ("ipad", "editor", "en"): 112,
+    ("ipad", "editor", "ar"): 123,
+    ("ipad", "intro", "en"): 140,
+    ("ipad", "intro", "ar"): 147,
+}
+
 OFFSETS = {
     ("ipad", "tab_signature", "en"): 104,
     ("ipad", "tab_signature", "ar"): 110,

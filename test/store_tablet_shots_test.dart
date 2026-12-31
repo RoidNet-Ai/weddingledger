@@ -341,7 +341,8 @@ void main() {
       await inner('guests', const GuestsPage());
       await inner('reports', const ReportsPage());
       await inner('editor',
-          RecordEditorPage(record: Map<String, dynamic>.from(_records[0])));
+          RecordEditorPage(
+              record: Map<String, dynamic>.from(arabic ? _recordsAr[0] : _records[0])));
       await inner('intro', IntroPages(onDone: () {}));
 
       // The tenth screen at tablet width: the "what is left of the budget"
