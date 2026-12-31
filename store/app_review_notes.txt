@@ -1,0 +1,42 @@
+Wedding Budget Ledger (com.roidnet.weddingledger) is a wedding budget
+ledger for couples planning a wedding. It records every cost with its
+deposit date, what is paid, what is still owed, the next payment due,
+and a cost per guest that updates as the guest list changes.
+
+What it does not do: no marketplace, no vendor booking or steering, no
+payments are moved, and nothing needs an account. It records the
+couple's own figures only; it is not financial advice.
+
+Access: no account, no login, no demo credentials needed. The app works
+offline; records stay on the device. Ads and purchases use the internet.
+Onboarding is short, then the paywall is shown once. Closing the paywall
+shows the discount/launch offer where one exists; closing that goes to
+the free app. Restore Purchases, Terms of Use and Privacy Policy links
+are on the paywall.
+
+External services: RevenueCat for purchases, Google AdMob for ads in
+the free version (banner above the bottom bar, interstitial at natural
+breaks, app-open on return from background, labelled native ads in
+lists, rewarded video). Ads are non-personalised. There is no App
+Tracking Transparency prompt because the app does not track users
+across apps or sites; NSPrivacyTracking is false and all declared data
+types are Not Linked and Tracking No. No analytics SDK, no account
+system, no cloud sync, no server of ours.
+
+Languages and regions: English and Arabic with full RTL. The same
+content and features in every region. Contact follows the UI language:
+Arabic shows a WhatsApp button, English shows a support email first.
+Latin digits (0-9) are used in both languages.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+
+Free and paid: a real ledger up to the free limit, cost per guest and
+reports are free; the user's own entries are never locked. Pro removes
+all ads and lifts the free limit.
+
+Products (entitlement: pro, one payment, never renews):
+- pro_lifetime: Pro lifetime unlock, 6.99 USD.
+- pro_lifetime_intro: the same Pro lifetime unlock at the lower launch
+  price shown on the paywall from the store.
+All prices are shown from the store on the paywall before purchase.
