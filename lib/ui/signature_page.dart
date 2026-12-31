@@ -2,7 +2,6 @@ import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/guest_summary.dart';
 import '../core/l10n.dart';
@@ -328,13 +327,13 @@ class _GuestCardState extends State<_GuestCard> {
             children: [
               Text(s.t('guestsLabel'), style: theme.textTheme.labelSmall),
               IconButton(
-                onPressed: () => _setGuests(c.guestCount - 1),
+                onPressed: c.canSetGuestCount ? () => _setGuests(c.guestCount - 1) : null,
                 icon: const Icon(Icons.remove_circle_outline),
                 tooltip: s.t('guestsLabel'),
               ),
               Text('${venue.guests}', style: theme.textTheme.titleMedium),
               IconButton(
-                onPressed: () => _setGuests(c.guestCount + 1),
+                onPressed: c.canSetGuestCount ? () => _setGuests(c.guestCount + 1) : null,
                 icon: const Icon(Icons.add_circle_outline),
                 tooltip: s.t('guestsLabel'),
               ),

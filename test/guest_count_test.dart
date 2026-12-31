@@ -25,7 +25,7 @@ void main() {
 
     await c.saveGuest({'id': 'g1', 'name': 'Al-Rashid family', 'party': 6});
 
-    expect(c.guestCount, 126, reason: 'the set count plus the heads on the list');
+    expect(c.guestCount, 6, reason: 'the list is the count once there is a list');
   });
 
   test('the list and the count are stored under separate keys', () async {
