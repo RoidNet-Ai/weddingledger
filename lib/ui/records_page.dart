@@ -11,6 +11,7 @@ import '../report/export.dart';
 import 'paywall.dart';
 import 'guests_page.dart';
 import 'native_ad_card.dart';
+import 'reports_page.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
 import 'widgets.dart';
@@ -123,15 +124,25 @@ class _RecordsPageState extends State<RecordsPage> {
                 const SizedBox(height: 12),
                 // The guest list is the denominator of the cost per guest, so
                 // it is one tap from the money rather than buried in settings.
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const GuestsPage()),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const GuestsPage()),
+                      ),
+                      icon: const Icon(Icons.groups_outlined, size: 20),
+                      label: Text(s.t('guestsTotal', {'count': '${c.guestCount}'})),
                     ),
-                    icon: const Icon(Icons.groups_outlined, size: 20),
-                    label: Text(s.t('guestsTotal', {'count': '${c.guestCount}'})),
-                  ),
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const ReportsPage()),
+                      ),
+                      icon: const Icon(Icons.insights_outlined, size: 20),
+                      label: Text(s.t('reportsTitle')),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 14),
                 TextField(

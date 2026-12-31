@@ -305,6 +305,11 @@ const Map<String, Map<String, String>> baseStrings = {
     'adSponsored': 'Sponsored, and it keeps the app free',
     'offerKicker': 'Launch offer',
     'proofPricesTitle': 'Proof build',
+    'reportsTitle': 'Reports',
+    'paidLabel': 'Paid',
+    'overdueTitle': 'Overdue',
+    'upcomingTitle': 'Coming up',
+    'nothingDue': 'Nothing due.',
     'guestsTitle': 'Guests',
     'guestsEmptyTitle': 'No guests yet',
     'guestsEmptyBody':
@@ -494,6 +499,11 @@ const Map<String, Map<String, String>> baseStrings = {
     'adSponsored': 'إعلان مدعوم',
     'offerKicker': 'عرض الإطلاق',
     'proofPricesTitle': 'نسخة برهان',
+    'reportsTitle': 'التقارير',
+    'paidLabel': 'المدفوع',
+    'overdueTitle': 'متأخر',
+    'upcomingTitle': 'القادم',
+    'nothingDue': 'لا شيء مستحق.',
     'guestsTitle': 'الضيوف',
     'guestsEmptyTitle': 'لا يوجد ضيوف بعد',
     'guestsEmptyBody':
