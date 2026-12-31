@@ -35,11 +35,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.3'
           channel: stable
           cache: true
+      - uses: browser-actions/setup-chrome@v1
       - name: Dependencies
         run: flutter pub get
       - name: Capture
@@ -62,8 +65,23 @@ jobs:
           fi
           git commit -m "store captures: the app's own screenshots at ${GITHUB_SHA}"
           git push
+      - name: render frames
+        run: |
+          pip install --quiet pillow numpy
+          HEAD=$(git rev-parse HEAD)
+          sed -i "s/\"captures_commit\": \"[^\"]*\"/\"captures_commit\": \"$HEAD\"/" store/screenshots/tools/set_config.py
+          python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
+          find store/screenshots -type f -name '*.png' | sort
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: store-captures
-          path: store/captures/
+          name: weddingledger-store-frames
+          path: |
+            store/captures/
+            store/screenshots/app-store
+            store/screenshots/google-play
+            store/screenshots/ipad
+            store/screenshots/graphics
+            store/screenshots/header
+            store/screenshots/search-ads
           if-no-files-found: error

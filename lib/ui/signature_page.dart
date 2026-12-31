@@ -2,7 +2,6 @@ import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/guest_summary.dart';
 import '../core/l10n.dart';
@@ -259,27 +258,12 @@ class _GuestCard extends StatefulWidget {
 }
 
 class _GuestCardState extends State<_GuestCard> {
-  static const _key = 'guests';
-  int _guests = 120;
-  var _loaded = false;
-
-  @override
-  void initState() {
-    super.initState();
-    SharedPreferences.getInstance().then((prefs) {
-      if (!mounted) return;
-      setState(() {
-        _guests = prefs.getInt(_key) ?? 120;
-        _loaded = true;
-      });
-    });
-  }
-
+  // The count is the controller's, not this card's. It used to live here under
+  // the same prefs key the guest list was written to, so the first guest added
+  // made the cast in this card throw, and the reports page divided by zero while
+  // this page divided by 120.
   Future<void> _setGuests(int value) async {
-    final next = value < 0 ? 0 : value;
-    setState(() => _guests = next);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_key, next);
+    await AppScope.of(context).setGuestCount(value);
   }
 
   @override
@@ -289,12 +273,12 @@ class _GuestCardState extends State<_GuestCard> {
     final theme = Theme.of(context);
     final venue = guestSummary(
       widget.records,
-      guests: _guests,
+      guests: c.guestCount,
       categories: {'catering', 'venue'},
     );
     final everything = guestSummary(
       widget.records,
-      guests: _guests,
+      guests: c.guestCount,
       categories: widget.records
           .map((r) => '${r['category'] ?? ''}')
           .where((k) => k.isNotEmpty)
@@ -343,13 +327,13 @@ class _GuestCardState extends State<_GuestCard> {
             children: [
               Text(s.t('guestsLabel'), style: theme.textTheme.labelSmall),
               IconButton(
-                onPressed: _loaded ? () => _setGuests(_guests - 1) : null,
+                onPressed: c.canSetGuestCount ? () => _setGuests(c.guestCount - 1) : null,
                 icon: const Icon(Icons.remove_circle_outline),
                 tooltip: s.t('guestsLabel'),
               ),
               Text('${venue.guests}', style: theme.textTheme.titleMedium),
               IconButton(
-                onPressed: _loaded ? () => _setGuests(_guests + 1) : null,
+                onPressed: c.canSetGuestCount ? () => _setGuests(c.guestCount + 1) : null,
                 icon: const Icon(Icons.add_circle_outline),
                 tooltip: s.t('guestsLabel'),
               ),
