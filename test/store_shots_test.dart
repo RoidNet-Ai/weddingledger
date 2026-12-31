@@ -365,7 +365,7 @@ void main() {
       final calcKey = GlobalKey();
       await _pumpPage(tester, controller, calcKey, ToolPage(tool: leftTool), arabic: arabic);
       final fields = find.byType(TextField);
-      await tester.enterText(fields.at(0), '250000');
+      await tester.enterText(fields.at(0), '300000');
       await tester.pump();
       await tester.enterText(fields.at(1), '272700');
       await tester.pump(const Duration(milliseconds: 600));
