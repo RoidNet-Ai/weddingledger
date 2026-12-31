@@ -214,12 +214,14 @@ class AppController extends ChangeNotifier {
         _isGuestList(legacy)) {
       controller.guests = controller._decodeGuests(legacy);
       await prefs.setString('guest_list', legacy);
-      await prefs.remove('guests');
     } else if (legacy is int && prefs.getInt('guest_count') == null) {
       controller._guestCount = legacy;
       await prefs.setInt('guest_count', legacy);
-      await prefs.remove('guests');
     }
+    // Whatever it was, the old key goes once it has been read or judged
+    // unreadable: leaving it behind is a second copy of the truth waiting to be
+    // migrated again by the next build.
+    if (legacy != null) await prefs.remove('guests');
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the
     // app does not speak gets an English example in an English app rather than
