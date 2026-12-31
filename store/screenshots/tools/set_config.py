@@ -155,3 +155,19 @@ FEATURE = {
 # render.py applies the offset the way this says; checks/shot_units.py in
 # roidnet-workflows fails an app whose declaration and mechanism disagree.
 OFFSET_UNIT = {"apple": "logical_px", "ipad": "capture_row"}
+
+
+# A frame drawn at its own scale, with the reason beside it.
+#
+# The tablet settings page is 4128 capture rows at 3x. At the profile's scale of
+# 1.5504 the card can show about 2900 of them, so the About card - rows 3333 to
+# 3767 - falls past the frame's bottom edge and the frame ends on half a card.
+# Cropping instead makes the card short and the canvas half empty, which the
+# dead-band rule fails. The page is drawn at 1.30 for this one frame so the whole
+# of it fits: every card complete, the tab bar at the foot, no paper inside the
+# card. Checked at full size - the privacy paragraph and the version rows are the
+# smallest text in the set and they read at the frame's final size.
+SCALES = {
+    ("ipad", "tab_settings", "en"): (1.30, "the whole page fits the card; 1.5504 cuts the About card"),
+    ("ipad", "tab_settings", "ar"): (1.30, "the whole page fits the card; 1.5504 cuts the About card"),
+}
