@@ -21,6 +21,11 @@ class IapConfig {
   static const String entitlementId = 'pro';
   static const String defaultOfferingId = 'default';
 
+  /// The launch price lives in its own offering, so the store shows the full
+  /// price first and this one only after the paywall is closed. The id is here
+  /// rather than in a dashboard because the app has to ask for it by name.
+  static const String welcomeOfferingId = 'welcome';
+
   /// Fleet naming: `pro_<period>` on Google Play, and the same id behind the
   /// bundle prefix on the App Store. Billing matches either shape.
   static const String lifetime = 'pro_lifetime';

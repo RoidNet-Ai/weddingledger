@@ -62,7 +62,14 @@ class Billing {
       final offerings = await Purchases.getOfferings();
       final offering = offerings.getOffering(IapConfig.defaultOfferingId) ??
           offerings.current;
-      final available = offering?.availablePackages ?? const <Package>[];
+      // The launch price sits in the welcome offering, so the wall and the
+      // discount sheet read the same list: without this the discount product is
+      // in the store and in RevenueCat and still invisible to the app.
+      final welcome = offerings.getOffering(IapConfig.welcomeOfferingId);
+      final available = <Package>[
+        ...?offering?.availablePackages,
+        ...?welcome?.availablePackages,
+      ];
       Package? match(String id) {
         for (final p in available) {
           final storeId = p.storeProduct.identifier;
