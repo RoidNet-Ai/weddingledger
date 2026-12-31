@@ -210,7 +210,7 @@
       {
        "id": "c1t3",
        "en": "Mark it paid",
-       "ar": "علّمه مدفوعاً"
+       "ar": "حدده كمدفوع"
       }
      ]
     },
@@ -224,7 +224,7 @@
       {
        "id": "c2t1",
        "en": "Mark refundable or not",
-       "ar": "علّم: قابل للاسترداد أم لا"
+       "ar": "حدد: قابل للاسترداد أم لا"
       },
       {
        "id": "c2t2",
@@ -302,7 +302,7 @@
     {
      "id": "d10",
      "titleEn": "The balances that fall after the wedding",
-     "titleAr": "الأرصدة التي تستحق بعد الزفاف",
+     "titleAr": "المبالغ المتبقية بعد الزفاف",
      "bodyEn": "The final invoice often arrives the week you are away. Put every balance date in the ledger before the day, so nothing is paid late from a beach and nothing is paid twice by two people who each thought the other had not.",
      "bodyAr": "الفاتورة الأخيرة تصل غالباً في الأسبوع الذي تكون فيه مسافراً. ضع كل تاريخ رصيد في الدفتر قبل اليوم، فلا يُدفع شيء متأخراً من شاطئ، ولا مرتين من شخصين ظنّ كل منهما أن الآخر لم يدفع.",
      "tasks": [
