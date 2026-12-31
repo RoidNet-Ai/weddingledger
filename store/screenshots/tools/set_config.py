@@ -44,6 +44,16 @@ APPLE = [
                    "الميزانية هي الزفاف: كل بند وموعده وحالته"),
 ]
 
+# The tablet set's ten screens. The phone sets use APPLE; the tablet one differs
+# in a single frame: the intro is replaced by a chapter opened. The app centres
+# the intro on a tall display, so that card left more paper than the other nine,
+# and a set may not pad itself to reach ten - so the tenth is a real screen that
+# was not in the set, the list of vendor questions with their answers open.
+IPAD = APPLE[:-1] + [
+    ("chapter", (46, 49), "What to ask each vendor, and what a good answer sounds like",
+     "ما تسأل عنه كل مورد، وكيف يكون الجواب"),
+]
+
 PLAY = [
     ("tab_signature", (31, 22), "The deposits, the balances, and the cost of each guest",
                    "العربون والباقي وتكلفة كل ضيف"),

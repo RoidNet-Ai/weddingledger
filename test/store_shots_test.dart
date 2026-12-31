@@ -26,6 +26,7 @@ import 'package:weddingledger/ui/guests_page.dart';
 import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
+import 'package:weddingledger/ui/library_page.dart';
 import 'package:weddingledger/ui/signature_page.dart';
 import 'package:weddingledger/ui/tools_page.dart';
 
@@ -358,6 +359,15 @@ void main() {
           RecordEditorPage(
               record: Map<String, dynamic>.from(arabic ? _recordsAr[0] : _records[0])));
       await shoot('intro', IntroPages(onDone: () {}));
+
+      // The tenth tablet screen: a chapter opened, with its questions and their
+      // answers. The library tab is the list of chapters and one of them open is
+      // a different screen - the tablet set needs a tenth that is not the intro,
+      // which leaves the card emptier than the other nine on a tall display.
+      final chapter = controller.content.chapters.firstWhere(
+          (ch) => ch.items.isNotEmpty,
+          orElse: () => controller.content.chapters.first);
+      await shoot('chapter', ChapterPage(chapter: chapter));
 
       // The tenth screen: one of the three calculators, with its own inputs and
       // its own result. The Budget tab is a list of three, so a capture of the

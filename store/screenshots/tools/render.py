@@ -351,7 +351,9 @@ def main():
             # The tablet set: the same frames drawn on a 3:4 canvas from captures
             # taken at tablet size, so the app lays out at tablet width rather
             # than being stretched up from a phone.
-            for i, s in enumerate(cfg.APPLE, start=1):
+            # The tablet set has its own list: ten screens, one of which the
+            # phone sets do not carry.
+            for i, s in enumerate(getattr(cfg, "IPAD", cfg.APPLE), start=1):
                 frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
                       profile="ipad")
                 made += 1

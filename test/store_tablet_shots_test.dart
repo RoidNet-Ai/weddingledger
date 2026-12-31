@@ -32,6 +32,7 @@ import 'package:weddingledger/ui/guests_page.dart';
 import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
+import 'package:weddingledger/ui/library_page.dart';
 import 'package:weddingledger/ui/signature_page.dart';
 import 'package:weddingledger/ui/tools_page.dart';
 
@@ -343,6 +344,13 @@ void main() {
       await inner('editor',
           RecordEditorPage(
               record: Map<String, dynamic>.from(arabic ? _recordsAr[0] : _records[0])));
+
+      // The tenth tablet screen: a chapter opened. Same reason as the phone
+      // harness - the library tab is the list, a chapter is the screen behind it.
+      final chapter = controller.content.chapters.firstWhere(
+          (ch) => ch.items.isNotEmpty,
+          orElse: () => controller.content.chapters.first);
+      await inner('chapter', ChapterPage(chapter: chapter));
       await inner('intro', IntroPages(onDone: () {}));
 
       // The tenth screen at tablet width: the "what is left of the budget"
