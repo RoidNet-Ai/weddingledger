@@ -26,7 +26,7 @@ APPLE = [
                    "العربون والباقي وتكلفة كل ضيف"),
     ("reports", (43, 41), "What is paid, what is still owed, and what is due next",
                    "ما دُفع وما بقي وما يحين موعده"),
-    ("guests", (38, 102), "Every household on one list, and what each head costs",
+    ("guests", (38, 60), "Every household on one list, and what each head costs",
                    "كل عائلة في قائمة، وتكلفة كل ضيف"),
     ("tab_records", (46, 132), "Twelve costs, one total, nothing in a spreadsheet",
                    "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
@@ -53,9 +53,9 @@ PLAY = [
                    "كل عائلة في قائمة، وتكلفة كل ضيف"),
     ("tab_records", (46, 74), "Twelve costs, one total, nothing in a spreadsheet",
                    "اثنا عشر بنداً، ومجموع واحد، بلا جداول"),
-    ("tab_library", (66, 79), "The vendor questions, answered before you sign",
+    ("tab_library", (66, 110), "The vendor questions, answered before you sign",
                    "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("calculator", (50, 49), "What is left, worked out from the budget you set",
+    ("calculator", (50, 8), "What is left, worked out from the budget you set",
                    "ما تبقى، محسوباً من ميزانيتك"),
     ("tab_tools", (31, 34), "Three calculators, every figure worked out on your phone",
                    "ثلاث حاسبات، وكل رقم محسوب على هاتفك"),
@@ -94,6 +94,11 @@ OFFSETS = {
     ("ipad", "tab_records", "ar"): 115,
     ("ipad", "tab_library", "en"): 115,
     ("ipad", "tab_library", "ar"): 122,
+    # The tablet settings card runs from the page top like every other frame.
+    # It was cut at the purchase block once, to keep a store frame from selling;
+    # the block carries no price, and the page below it is 1773 capture rows
+    # against a card that needs about 7000, so the cut left the card 60% blank
+    # paper - a worse read than the block itself.
     ("ipad", "tab_settings", "en"): 42,
     ("ipad", "tab_settings", "ar"): 42,
 }
@@ -103,15 +108,11 @@ OFFSETS = {
 # does not sell, so the card ends in the blank band above that section and the page
 # reads as continuing below the frame.
 BOTTOMS = {
-    ("ipad", "tab_settings", "en"): 1650,
-    ("ipad", "tab_settings", "ar"): 1650,
-    # The phone sets carry the same page: the export block ends near the card's
-    # bottom and the purchase card starts just under it, so the frame stops in the
-    # blank band between the two.
-    ("apple", "tab_settings", "en"): 1840,
-    ("apple", "tab_settings", "ar"): 1710,
-    ("play", "tab_settings", "en"): 1840,
-    ("play", "tab_settings", "ar"): 1710,
+    # Nothing is cut short any more. The phone sets used to stop the settings card
+    # in the blank band above the purchase block, so a store frame would not sell;
+    # the block carries no price, and the cut left the lower third of the card as
+    # blank paper, which reads worse than the block does. The card runs to the
+    # frame edge in every set, the same as the tablet one.
 }
 
 SEARCH = {

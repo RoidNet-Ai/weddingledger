@@ -109,6 +109,10 @@ def frame(shot_cfg, lang, out, profile="apple"):
              "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
+    override = getattr(cfg, "CAPTIONS", {}).get(
+        (profile, capture, "en" if lang == "en" else "ar"))
+    if override:
+        caption = override
     card_h = None
     if bot and profile == "ipad":
         # A card cut on purpose ends where its content ends. Left to the canvas
