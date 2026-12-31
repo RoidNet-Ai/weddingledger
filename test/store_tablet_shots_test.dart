@@ -202,6 +202,8 @@ Future<AppController> _boot({required bool arabic}) async {
   SharedPreferences.setMockInitialValues({
     'records': jsonEncode(arabic ? _recordsAr : _records),
     'guest_list': jsonEncode(arabic ? _guestListAr : _guestList),
+    // The list carries the 120: a set count here would be added on top of it.
+    'guest_count': 0,
     'example_active': false,
     'tasks': jsonEncode(_tasks),
     'intro_seen': true,

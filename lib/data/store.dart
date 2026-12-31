@@ -442,20 +442,15 @@ class AppController extends ChangeNotifier {
   /// are two facts, and the cost per guest is the division of one by the other.
   List<Map<String, dynamic>> guests = [];
 
-  /// The number the whole app divides by. One number, one place: the list when
-  /// there is a list, the set number otherwise. Two counts that could drift is
-  /// what put 120 guests on one screen and 0 on another.
+  /// The number the whole app divides by: the count a person sets on the envelope
+  /// page, plus the heads on the guest list. One number, one place - both screens
+  /// read this - where before the envelope page kept its own and the reports page
+  /// read the list's sum, so a phone with a list showed two different figures.
   int _guestCount = 120;
 
-  int get guestCount {
-    if (guests.isEmpty) return _guestCount;
-    return guests.fold<int>(0, (n, g) => n + ((g['party'] as num?)?.toInt() ?? 1));
-  }
-
-  /// Whether the + and - buttons on the envelope page can move the count. With a
-  /// guest list the number belongs to the list, so the buttons would edit a value
-  /// nothing reads.
-  bool get canSetGuestCount => guests.isEmpty;
+  int get guestCount =>
+      _guestCount +
+      guests.fold<int>(0, (n, g) => n + ((g['party'] as num?)?.toInt() ?? 1));
 
   Future<void> setGuestCount(int value) async {
     final next = value < 0 ? 0 : value;

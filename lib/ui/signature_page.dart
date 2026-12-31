@@ -328,13 +328,13 @@ class _GuestCardState extends State<_GuestCard> {
             children: [
               Text(s.t('guestsLabel'), style: theme.textTheme.labelSmall),
               IconButton(
-                onPressed: c.canSetGuestCount ? () => _setGuests(c.guestCount - 1) : null,
+                onPressed: () => _setGuests(c.guestCount - 1),
                 icon: const Icon(Icons.remove_circle_outline),
                 tooltip: s.t('guestsLabel'),
               ),
               Text('${venue.guests}', style: theme.textTheme.titleMedium),
               IconButton(
-                onPressed: c.canSetGuestCount ? () => _setGuests(c.guestCount + 1) : null,
+                onPressed: () => _setGuests(c.guestCount + 1),
                 icon: const Icon(Icons.add_circle_outline),
                 tooltip: s.t('guestsLabel'),
               ),

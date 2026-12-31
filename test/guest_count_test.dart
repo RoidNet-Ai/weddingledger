@@ -22,16 +22,14 @@ void main() {
     final c = await AppController.load();
 
     expect(c.guestCount, 120, reason: 'the app opens on its worked example');
-    expect(c.canSetGuestCount, isTrue);
 
     await c.saveGuest({'id': 'g1', 'name': 'Al-Rashid family', 'party': 6});
 
-    expect(c.guestCount, 6, reason: 'the list is the count once there is a list');
-    expect(c.canSetGuestCount, isFalse, reason: 'the buttons would edit a value nothing reads');
+    expect(c.guestCount, 126, reason: 'the set count plus the heads on the list');
   });
 
   test('the list and the count are stored under separate keys', () async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'guest_count': 0});
     final c = await AppController.load();
     await c.saveGuest({'id': 'g1', 'name': 'Hala and Sami', 'party': 4});
 
@@ -50,7 +48,6 @@ void main() {
 
     final reloaded = await AppController.load();
     expect(reloaded.guestCount, 80);
-    expect(reloaded.canSetGuestCount, isTrue);
   });
 
   test('an amount is printed one way everywhere', () {
