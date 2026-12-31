@@ -144,3 +144,26 @@ FEATURE = {
 # render.py applies the offset the way this says; checks/shot_units.py in
 # roidnet-workflows fails an app whose declaration and mechanism disagree.
 OFFSET_UNIT = {"apple": "logical_px", "ipad": "capture_row"}
+
+
+# The copy behind every frame, in the shape the price gate reads (CONFIG with
+# frames / brand / search). It is built from the tables above rather than typed
+# out again: a caption that changes in APPLE or PLAY changes here with it, so the
+# gate can never be checking copy the frames no longer carry.
+CONFIG = {
+    "frames": {
+        lang: [
+            {"capture": cap, "lines": [[(c_en if lang == "en" else c_ar, False)]], "sub": ""}
+            for cap, _off, c_en, c_ar in APPLE
+        ]
+        for lang in ("en", "ar")
+    },
+    "brand": {
+        "en": (APP["name_en"], "", []),
+        "ar": (APP["name_ar"], "", []),
+    },
+    "search": {
+        "en": SEARCH["claim_en"],
+        "ar": SEARCH["claim_ar"],
+    },
+}
