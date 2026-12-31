@@ -323,7 +323,7 @@ void main() {
     }, timeout: const Timeout(Duration(seconds: 60)));
 
     shotTest('capture ${arabic ? 'ar' : 'en'} inner screens', (tester) async {
-      // Five pages behind the tab bar: the guest list, the reports, the profile,
+      // Four pages behind the tab bar: the guest list, the reports, a record open
       // a record open in the editor, and the intro. The set needs ten distinct
       // screens and the tab bar carries five, so these are the rest - real pages
       // with their own content, not one page under five headings.
