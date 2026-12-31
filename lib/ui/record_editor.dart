@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
 import 'paywall.dart';
+import 'widgets.dart';
 
 class RecordEditorPage extends StatefulWidget {
   const RecordEditorPage({super.key, this.record});
