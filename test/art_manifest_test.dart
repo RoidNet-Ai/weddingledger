@@ -75,6 +75,15 @@ const List<String> notShipping = <String>[
   'ios/',
   'test/',
   'integration_test/',
+  // A capture is what a frame is composed from, not a graphic a store uploads,
+  // and the kit's manifest script has never listed one. Counting them here put
+  // them in the stamp this file compares before and after its own tests, and
+  // the capture harness rewrites every capture it takes on every run - so this
+  // test failed whenever the shots harness wrote inside its window. That is a
+  // race between two test files, not a stale capture. 2026-12-31.
+  'store/captures/',
+  'store/captures_play/',
+  'store/captures_tablet/',
 ];
 
 /// Markers that mean a generator draws with fonts from the machine rather than
