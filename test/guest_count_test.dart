@@ -1,0 +1,76 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:weddingledger/data/store.dart';
+import 'package:weddingledger/ui/record_editor.dart';
+
+// The guard for two defects the store set found:
+//
+//   1. the guest list and the guest count shared one prefs key, so the first
+//      guest added made the envelope page read a JSON list as an int and throw,
+//      while the reports page divided by zero;
+//   2. an amount was printed two ways: "$45,000" on the pages and "$45000" in
+//      the field a person types it into.
+//
+// Both are cheap to reintroduce and invisible until someone looks at a screen,
+// which is why they get a test rather than a note.
+
+void main() {
+  test('the first guest does not take the envelope count with it', () async {
+    SharedPreferences.setMockInitialValues({});
+    final c = await AppController.load();
+
+    expect(c.guestCount, 120, reason: 'the app opens on its worked example');
+    expect(c.canSetGuestCount, isTrue);
+
+    await c.saveGuest({'id': 'g1', 'name': 'Al-Rashid family', 'party': 6});
+
+    expect(c.guestCount, 6, reason: 'the list is the count once there is a list');
+    expect(c.canSetGuestCount, isFalse, reason: 'the buttons would edit a value nothing reads');
+  });
+
+  test('the list and the count are stored under separate keys', () async {
+    SharedPreferences.setMockInitialValues({});
+    final c = await AppController.load();
+    await c.saveGuest({'id': 'g1', 'name': 'Hala and Sami', 'party': 4});
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('guest_list'), isNotNull);
+    expect(prefs.getInt('guests'), isNull, reason: 'nothing writes an int to the list key any more');
+
+    final reloaded = await AppController.load();
+    expect(reloaded.guestCount, 4, reason: 'the count comes back from the list after a restart');
+  });
+
+  test('the count set by hand survives while there is no list', () async {
+    SharedPreferences.setMockInitialValues({});
+    final c = await AppController.load();
+    await c.setGuestCount(80);
+
+    final reloaded = await AppController.load();
+    expect(reloaded.guestCount, 80);
+    expect(reloaded.canSetGuestCount, isTrue);
+  });
+
+  test('an amount is printed one way everywhere', () {
+    expect(formatAmount(45000, 'USD'), r'$45,000');
+    expect(formatAmount(272700, 'USD'), r'$272,700');
+    expect(formatAmount(45000, 'USD', arabic: true), contains('45,000'));
+    expect(formatAmount(45000, 'USD'), isNot(contains('45000')));
+  });
+
+  test('a typed amount is grouped as it is typed', () {
+    const formatter = GroupedNumberFormatter();
+    final out = formatter.formatEditUpdate(
+      TextEditingValue.empty,
+      const TextEditingValue(text: '45000'),
+    );
+    expect(out.text, '45,000');
+    expect(
+      formatter.formatEditUpdate(TextEditingValue.empty, const TextEditingValue(text: '1,234,567')).text,
+      '1,234,567',
+      reason: 're-formatting what is already grouped must not double the commas',
+    );
+  });
+}

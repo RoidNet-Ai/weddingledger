@@ -181,7 +181,12 @@ class AppController extends ChangeNotifier {
     controller.language = prefs.getString('language') ?? 'system';
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
-    controller.guests = controller._decodeGuests(prefs.getString('guests'));
+    // The list and the number are two keys, not one: 'guest_list' is the list of
+    // households and 'guest_count' is the number a person sets with the + and -
+    // buttons. Sharing one key made the envelope page read the list as an int and
+    // throw the moment a guest was added.
+    controller.guests = controller._decodeGuests(prefs.getString('guest_list'));
+    controller._guestCount = prefs.getInt('guest_count') ?? 120;
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the
     // app does not speak gets an English example in an English app rather than
@@ -437,8 +442,27 @@ class AppController extends ChangeNotifier {
   /// are two facts, and the cost per guest is the division of one by the other.
   List<Map<String, dynamic>> guests = [];
 
-  int get guestCount => guests.fold<int>(
-      0, (n, g) => n + ((g['party'] as num?)?.toInt() ?? 1));
+  /// The number the whole app divides by. One number, one place: the list when
+  /// there is a list, the set number otherwise. Two counts that could drift is
+  /// what put 120 guests on one screen and 0 on another.
+  int _guestCount = 120;
+
+  int get guestCount {
+    if (guests.isEmpty) return _guestCount;
+    return guests.fold<int>(0, (n, g) => n + ((g['party'] as num?)?.toInt() ?? 1));
+  }
+
+  /// Whether the + and - buttons on the envelope page can move the count. With a
+  /// guest list the number belongs to the list, so the buttons would edit a value
+  /// nothing reads.
+  bool get canSetGuestCount => guests.isEmpty;
+
+  Future<void> setGuestCount(int value) async {
+    final next = value < 0 ? 0 : value;
+    _guestCount = next;
+    await _prefs.setInt('guest_count', next);
+    notifyListeners();
+  }
 
   List<Map<String, dynamic>> _decodeGuests(String? raw) {
     if (raw == null || raw.isEmpty) return [];
@@ -476,7 +500,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> _persistGuests() async {
-    await _prefs.setString('guests', jsonEncode(guests));
+    await _prefs.setString('guest_list', jsonEncode(guests));
   }
 
   /// Extra records earned by watching a rewarded ad, for this run only. It is
