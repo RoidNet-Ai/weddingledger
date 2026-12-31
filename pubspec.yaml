@@ -1,7 +1,7 @@
 name: weddingledger
 description: "The money side of a wedding, and only the money: every cost with its deposit date, what is paid, what is still owed, the next payment due, and a cost per guest that updates as the list changes. No marketplace, no vendor steering, nothing to sign up for. Works offline, in Arabic and English."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.14.0
@@ -22,6 +22,7 @@ dependencies:
   path: ^1.9.1
   intl: ^0.20.3
   image_picker: ^1.2.4
+  in_app_review: ^2.0.11
   google_mobile_ads: ^9.2.0
   purchases_flutter: ^12.0.0
 

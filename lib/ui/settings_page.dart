@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app.dart';
 import '../core/billing.dart';
@@ -143,18 +145,63 @@ class SettingsPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
+        const SizedBox(height: 12),
+        SectionCard(
+          title: arabic ? 'تواصل معنا' : 'Contact us',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (arabic)
+                FilledButton(
+                  onPressed: () => _open(
+                    'https://wa.me/963933025098?text=${Uri.encodeComponent('السلام عليكم، أنا قادم من تطبيق دفتر ميزانية الزفاف وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.')}',
+                  ),
+                  child: const Text('تواصل عبر واتساب'),
+                )
+              else
+                FilledButton(
+                  onPressed: () => _open('mailto:info@roidnet.com?subject=Wedding Budget Ledger%20support'),
+                  child: const Text('Email support'),
+                ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => _rate(context),
+                child: Text(arabic ? 'قيّم التطبيق' : 'Rate the app'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
         SectionCard(
           title: s.t('aboutTitle'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FactRow(label: s.t('version'), value: '1.0.0'),
+              FactRow(label: s.t('version'), value: '1.0.1'),
               FactRow(label: 'Package', value: c.spec.package),
             ],
           ),
         ),
       ],
     );
+  }
+
+
+  Future<void> _open(String url) async {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
+  Future<void> _rate(BuildContext context) async {
+    try {
+      final review = InAppReview.instance;
+      if (await review.isAvailable().timeout(const Duration(seconds: 3))) {
+        await review.requestReview().timeout(const Duration(seconds: 3));
+        return;
+      }
+    } catch (_) {}
+    await _open(Platform.isAndroid
+        ? 'https://play.google.com/store/apps/details?id=com.roidnet.weddingledger'
+        : 'https://roidnet.com');
   }
 
   Future<void> _restore(BuildContext context, AppController c) async {
