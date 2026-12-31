@@ -182,7 +182,7 @@ class _ToolPageState extends State<ToolPage> {
     final computed = _compute();
 
     String formatted(double value) {
-      if (tool.unit == 'money') return formatAmount(value, c.currency);
+      if (tool.unit == 'money') return formatAmount(value, c.currency, arabic: arabic);
       if (tool.unit == 'days') return '${value.round()} ${s.t('days')}';
       return value == value.roundToDouble()
           ? value.toStringAsFixed(0)

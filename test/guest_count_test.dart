@@ -135,4 +135,27 @@ void main() {
     expect(prefs.getInt('guest_count'), 140);
     expect(prefs.get('guests'), isNull);
   });
+
+  test('a value the app never wrote is treated as absent, not as a crash', () async {
+    SharedPreferences.setMockInitialValues({'guests': 'half a write'});
+    final c = await AppController.load();
+
+    expect(c.guestCount, 120, reason: 'an unreadable old value leaves the app on its default');
+    expect(c.guests, isEmpty);
+  });
+
+  test('a stale old key never overwrites a key that already exists', () async {
+    SharedPreferences.setMockInitialValues({
+      'guests': 999,
+      'guest_count': 90,
+      'guest_list': jsonEncode([
+        {'id': 'new1', 'name': 'Already migrated', 'party': 8},
+      ]),
+    });
+    final c = await AppController.load();
+    final prefs = await SharedPreferences.getInstance();
+
+    expect(c.guestCount, 8, reason: 'the list that is already there is the truth');
+    expect(prefs.get('guests'), isNull, reason: 'the stale key goes');
+  });
 }

@@ -47,6 +47,17 @@ const List<String> currencyList = [
   'AUD', 'INR', 'PKR', 'MYR', 'IDR', 'NGN', 'ZAR',
 ];
 
+/// Whether a string is a guest list this app can read: a JSON array. A string
+/// that will not parse is not a list, and the migration leaves it alone rather
+/// than writing it into the key the guest page reads.
+bool _isGuestList(String raw) {
+  try {
+    return jsonDecode(raw) is List;
+  } catch (_) {
+    return false;
+  }
+}
+
 String groupDigits(String digits) {
   final buffer = StringBuffer();
   for (var i = 0; i < digits.length; i++) {
@@ -192,12 +203,19 @@ class AppController extends ChangeNotifier {
     // phone that updates from that build would otherwise open on 120 guests and
     // an empty list, so the old value is read by its type, moved to the key that
     // now owns it, and removed.
+    // Three rules make this safe to run on any phone, not just a clean one:
+    // a value of a type the app never wrote is treated as absent rather than
+    // cast; a key that already exists wins, because both keys at once means the
+    // phone has updated twice; and a string only counts as a list if it parses
+    // as one, so half a write from a killed process cannot become the list.
     final legacy = prefs.get('guests');
-    if (legacy is String && prefs.getString('guest_list') == null) {
+    if (legacy is String &&
+        prefs.getString('guest_list') == null &&
+        _isGuestList(legacy)) {
       controller.guests = controller._decodeGuests(legacy);
       await prefs.setString('guest_list', legacy);
       await prefs.remove('guests');
-    } else if (legacy is int) {
+    } else if (legacy is int && prefs.getInt('guest_count') == null) {
       controller._guestCount = legacy;
       await prefs.setInt('guest_count', legacy);
       await prefs.remove('guests');
