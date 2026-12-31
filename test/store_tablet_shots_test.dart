@@ -190,6 +190,13 @@ const _guestsAr = [
   {'id': 'g13', 'name': 'الجيران', 'party': 10},
 ];
 
+// No guest list is seeded: the app keeps the guest list and the guest count
+// under the same prefs key, 'guests' - the store writes a JSON list there and
+// the envelope page's counter reads an int from it. Seeding the list makes the
+// envelope page throw (run 53034717972), and seeding the int leaves the guest
+// page empty. The collision is a bug to fix in the app, not a fixture to paper
+// over, so the frames are shot without a guest list until it is fixed.
+
 Future<AppController> _boot({required bool arabic}) async {
   // Each capture is its own test, and every one boots the app again. Without
   // this the second boot hangs on a getInstance() whose completer the previous
@@ -197,7 +204,6 @@ Future<AppController> _boot({required bool arabic}) async {
   SharedPreferences.resetStatic();
   SharedPreferences.setMockInitialValues({
     'records': jsonEncode(arabic ? _recordsAr : _records),
-    'guests': jsonEncode(arabic ? _guestsAr : _guests),
     'example_active': false,
     'tasks': jsonEncode(_tasks),
     'intro_seen': true,
