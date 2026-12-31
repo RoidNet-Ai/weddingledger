@@ -27,6 +27,7 @@ import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
 import 'package:weddingledger/ui/signature_page.dart';
+import 'package:weddingledger/ui/tools_page.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
 /// print dates and countdowns, so a capture taken on the wall clock asserts that
@@ -356,6 +357,20 @@ void main() {
       await shoot('editor',
           RecordEditorPage(record: Map<String, dynamic>.from(_records[0])));
       await shoot('intro', IntroPages(onDone: () {}));
+
+      // The tenth screen: one of the three calculators, with its own inputs and
+      // its own result. The Budget tab is a list of three, so a capture of the
+      // tab is not a capture of any of them.
+      final leftTool = controller.spec.tools.firstWhere((t) => t.id == 'left');
+      final calcKey = GlobalKey();
+      await _pumpPage(tester, controller, calcKey, ToolPage(tool: leftTool), arabic: arabic);
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), '250000');
+      await tester.pump();
+      await tester.enterText(fields.at(1), '272700');
+      await tester.pump(const Duration(milliseconds: 600));
+      await _shoot(tester, calcKey, 'calculator$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
     }, timeout: const Timeout(Duration(seconds: 120)));
   }
 }

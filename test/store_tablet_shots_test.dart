@@ -33,6 +33,7 @@ import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
 import 'package:weddingledger/ui/signature_page.dart';
+import 'package:weddingledger/ui/tools_page.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
 /// print dates and countdowns, so a capture taken on the wall clock asserts that
@@ -342,6 +343,20 @@ void main() {
       await inner('editor',
           RecordEditorPage(record: Map<String, dynamic>.from(_records[0])));
       await inner('intro', IntroPages(onDone: () {}));
+
+      // The tenth screen at tablet width: the "what is left of the budget"
+      // calculator, with its inputs filled so the result is on the frame.
+      final leftTool = controller.spec.tools.firstWhere((t) => t.id == 'left');
+      final calcKey = GlobalKey();
+      await _pumpPage(tester, controller, calcKey, ToolPage(tool: leftTool), arabic: arabic);
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), '250000');
+      await tester.pump();
+      await tester.enterText(fields.at(1), '272700');
+      await tester.pump(const Duration(milliseconds: 600));
+      await _shoot(tester, calcKey, 'calculator$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
     }
   }, timeout: const Timeout(Duration(seconds: 180)));
 }
