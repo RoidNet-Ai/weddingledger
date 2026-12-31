@@ -1,4 +1,5 @@
 import 'package:clock/clock.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -121,7 +122,9 @@ class _ToolPageState extends State<ToolPage> {
   }
 
   double? _number(String id) {
-    final raw = _controllers[id]?.text.trim() ?? '';
+    // The field groups as it is typed, so the separators come out before the
+    // number is parsed - the same rule the record editor saves by.
+    final raw = (_controllers[id]?.text ?? '').replaceAll(RegExp(r'[^0-9.-]'), '');
     if (raw.isEmpty) return null;
     return double.tryParse(raw);
   }
@@ -202,6 +205,9 @@ class _ToolPageState extends State<ToolPage> {
               TextField(
                 controller: _controllers[input.id],
                 keyboardType: TextInputType.number,
+                // The result goes through formatAmount, so the field a person
+                // types into has to group too or the screen shows two formats.
+                inputFormatters: const [GroupedNumberFormatter()],
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(labelText: input.label(arabic)),
               )
