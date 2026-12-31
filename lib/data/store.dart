@@ -187,6 +187,21 @@ class AppController extends ChangeNotifier {
     // throw the moment a guest was added.
     controller.guests = controller._decodeGuests(prefs.getString('guest_list'));
     controller._guestCount = prefs.getInt('guest_count') ?? 120;
+    // Migration: before the list and the number had keys of their own, both were
+    // written to 'guests' - the list as a JSON string, the number as an int. A
+    // phone that updates from that build would otherwise open on 120 guests and
+    // an empty list, so the old value is read by its type, moved to the key that
+    // now owns it, and removed.
+    final legacy = prefs.get('guests');
+    if (legacy is String && prefs.getString('guest_list') == null) {
+      controller.guests = controller._decodeGuests(legacy);
+      await prefs.setString('guest_list', legacy);
+      await prefs.remove('guests');
+    } else if (legacy is int) {
+      controller._guestCount = legacy;
+      await prefs.setInt('guest_count', legacy);
+      await prefs.remove('guests');
+    }
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the
     // app does not speak gets an English example in an English app rather than

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -107,5 +109,30 @@ void main() {
       '1,234,567',
       reason: 're-formatting what is already grouped must not double the commas',
     );
+  });
+
+  test('a list stored under the old shared key moves to its own key', () async {
+    SharedPreferences.setMockInitialValues({
+      'guests': jsonEncode([
+        {'id': 'old1', 'name': 'Family from the old build', 'party': 5},
+        {'id': 'old2', 'name': 'Cousin from the old build', 'party': 2},
+      ]),
+    });
+    final c = await AppController.load();
+    final prefs = await SharedPreferences.getInstance();
+
+    expect(c.guestCount, 7, reason: 'the old list still counts after the update');
+    expect(prefs.getString('guest_list'), isNotNull);
+    expect(prefs.get('guests'), isNull, reason: 'the shared key is gone once it has been read');
+  });
+
+  test('a number stored under the old shared key moves to the count key', () async {
+    SharedPreferences.setMockInitialValues({'guests': 140});
+    final c = await AppController.load();
+    final prefs = await SharedPreferences.getInstance();
+
+    expect(c.guestCount, 140, reason: 'the number a person set survives the update');
+    expect(prefs.getInt('guest_count'), 140);
+    expect(prefs.get('guests'), isNull);
   });
 }
