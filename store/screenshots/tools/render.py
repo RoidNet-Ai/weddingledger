@@ -121,9 +121,14 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _w, _h = _Image.open(src).size
         pr = canvas2.PROFILES[profile]
         card_h = int(round(_h * pr["screen_w"] / _w * pr["phone_scale"]))
+    # A frame may be drawn at its own scale, declared in set_config with its
+    # reason, when the page is too long to fit the card at the profile's scale.
+    scale, _why = getattr(cfg, "SCALES", {}).get(
+        (profile, capture, "en" if lang == "en" else "ar"), (None, None))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
-                               phone_h=card_h, respect_floor=not bot)
+                               phone_h=card_h, respect_floor=not bot,
+                               phone_scale=scale)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
