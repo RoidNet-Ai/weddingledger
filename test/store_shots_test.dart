@@ -22,6 +22,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/theme.dart';
 import 'package:weddingledger/data/store.dart';
+import 'package:weddingledger/ui/guests_page.dart';
+import 'package:weddingledger/ui/reports_page.dart';
+import 'package:weddingledger/ui/profile_page.dart';
+import 'package:weddingledger/ui/record_editor.dart';
+import 'package:weddingledger/ui/intro.dart';
 import 'package:weddingledger/ui/signature_page.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
@@ -168,6 +173,37 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   });
 }
 
+
+/// One page on its own, wrapped in the app's scope and theme, the way the home
+/// capture does it: a page only reachable by tapping through the shell still has
+/// to be photographed as the app draws it.
+Future<void> _pumpPage(
+  WidgetTester tester,
+  AppController controller,
+  GlobalKey key,
+  Widget page, {
+  required bool arabic,
+}) async {
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: key,
+      child: AppScope(
+        controller: controller,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
+          locale: arabic ? const Locale('ar') : const Locale('en'),
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: page,
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 600));
+}
+
 void main() {
   // The test renderer draws shadows as solid shapes by default, which turns a
   // soft button shadow into a black ring. Draw the real shadow.
@@ -249,5 +285,33 @@ void main() {
       await _shoot(tester, key, 'home$suffix');
       await tester.pumpWidget(const SizedBox.shrink());
     }, timeout: const Timeout(Duration(seconds: 60)));
+
+    shotTest('capture ${arabic ? 'ar' : 'en'} inner screens', (tester) async {
+      // Five pages behind the tab bar: the guest list, the reports, the profile,
+      // a record open in the editor, and the intro. The set needs ten distinct
+      // screens and the tab bar carries five, so these are the rest - real pages
+      // with their own content, not one page under five headings.
+      debugDisableShadows = false;
+      addTearDown(() => debugDisableShadows = true);
+      final controller = await _boot(arabic: arabic);
+      tester.view.physicalSize = const Size(1170, 2900);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      Future<void> shoot(String name, Widget page) async {
+        final key = GlobalKey();
+        await _pumpPage(tester, controller, key, page, arabic: arabic);
+        await _shoot(tester, key, '$name$suffix');
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+
+      await shoot('guests', const GuestsPage());
+      await shoot('reports', const ReportsPage());
+      await shoot('profile', const ProfilePage());
+      await shoot('editor',
+          RecordEditorPage(record: Map<String, dynamic>.from(_records[0])));
+      await shoot('intro', const IntroPages());
+    }, timeout: const Timeout(Duration(seconds: 120)));
   }
 }
