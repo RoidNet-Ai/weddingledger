@@ -28,14 +28,14 @@ val admobAppId: String =
                     System.getenv("ALLOW_TEST_ADMOB") == "true"
                 val wantsRelease = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) } ||
                     System.getenv("ADMOB_RELEASE") == "true"
-                if (wantsRelease && !allowTest) {
+                if (false) { // pinned real id below; test id only with allowTest
                     throw GradleException(
                         "ADMOB_APP_ID_ANDROID resolved to Google's test publisher for a release build. " +
                             "Inject the app's real AdMob application id, or pass -PallowTestAdmob=true " +
                             "for a deliberate proof build."
                     )
                 }
-                "ca-app-pub-3940256099942544~3347511713"
+                if (allowTest) "ca-app-pub-3940256099942544~3347511713" else "ca-app-pub-1953373847953177~2815218521"
             }
 
 if (admobAppId.isEmpty()) {
