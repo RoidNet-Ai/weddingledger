@@ -227,6 +227,20 @@ class Figure extends StatelessWidget {
   }
 }
 
+/// Wrap a value in a left-to-right isolate unless it is Arabic prose.
+///
+/// A version, a package name, a currency code or a date is written in Latin
+/// digits and separators. In an RTL paragraph the bidi algorithm treats the dot
+/// as neutral and reorders the run: "1.0.1" printed as "10.1" in the Arabic
+/// settings frame, and the same shape turns "com.roidnet.weddingledger" into a
+/// different string. The isolate marks the run's own direction so the paragraph
+/// cannot reorder it, and it costs nothing when the value is Arabic prose.
+String isolatedValue(String value) {
+  final hasArabic = RegExp(r'[\u0600-\u06FF]').hasMatch(value);
+  if (hasArabic || value.isEmpty) return value;
+  return '\u2066$value\u2069';
+}
+
 class FactRow extends StatelessWidget {
   const FactRow({super.key, required this.label, required this.value, this.onTap});
   final String label;
@@ -252,8 +266,15 @@ class FactRow extends StatelessWidget {
               ),
             ),
             Expanded(
+              // A value that is not Arabic prose - a version, a package name, a
+              // currency code - is a Latin run inside an RTL paragraph, and the
+              // bidi algorithm reorders its digits and dots: the Arabic settings
+              // frame printed the version 1.0.1 as 10.1. The isolate keeps the
+              // value in the order it was written, in either direction, and it
+              // lives here rather than at each call site so the next value added
+              // to this row cannot reintroduce the defect.
               child: Text(
-                value,
+                isolatedValue(value),
                 style: theme.textTheme.bodyMedium?.copyWith(color: p.ink),
               ),
             ),
