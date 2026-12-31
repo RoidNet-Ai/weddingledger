@@ -4,33 +4,47 @@ Everything here is his to create; nothing in this list has been done for him
 except where it says done. Paste values exactly: the package name and the product
 id are matched character for character by the app, RevenueCat and the store.
 
-## 1. AdMob
+## 1. AdMob - done
 
-- Create an app: platform Android, name `Wedding Budget Ledger`, package `com.roidnet.weddingledger`.
-- Copy its App ID (`ca-app-pub-...~...`) into the repo secret `ADMOB_APP_ID_ANDROID`.
-- Create one Banner unit named `weddingledger_home_banner`.
-- Copy its unit ID (`ca-app-pub-.../...`) into the repo secret `ADMOB_BANNER_ANDROID`.
-- Nothing else is needed: the app builds one banner. The interstitial, app-open,
-  native and rewarded secrets can stay empty, and an empty id means no request.
-- The ads are non-personalised by construction (one request constant in the
-  engine, guarded by a check that fails the build), so no consent form is needed
-  for personalised advertising.
+All five placements exist on both platforms and are pinned in
+`lib/core/ads/ad_config.dart`, so nothing here is left for him to create or to
+paste. Recorded here so the console and the code can be compared:
 
-## 2. RevenueCat - done
+| Placement | Android | iOS |
+|---|---|---|
+| App ID | `ca-app-pub-1953373847953177~2815218521` | `ca-app-pub-1953373847953177~5060383113` |
+| Banner | `…/1502136852` | `…/8555318726` |
+| Interstitial | `…/9815741144` | `…/1063153159` |
+| App open | `…/7189577803` | `…/7494974769` |
+| Native advanced | `…/6562891844` | `…/7436989811` |
+| Rewarded | `…/8502659470` | `…/8808056435` |
+
+The ads are non-personalised by construction (one request constant in the engine,
+guarded by a check that fails the build), so no consent form is required for
+personalised advertising.
+
+## 2. RevenueCat and Apple - done
 
 - Project exists, named after the repo, with a Play app and an App Store app.
-- Entitlement `pro`, offering `default`, package `lifetime`, product
-  `pro_lifetime` (one-time, non-consumable), all attached and read back.
+- Entitlement `pro`, offering `default`, package `lifetime`.
+- `pro_lifetime`: Google Play id `pro_lifetime`, App Store id
+  `com.roidnet.weddingledger.pro_lifetime` (Apple needs the id behind the bundle
+  prefix because an identifier is unique across the whole developer account).
+- `pro_lifetime_intro`: the real discount offered when the first paywall is
+  closed. Same entitlement, 4.99 against 6.99. App Store id
+  `com.roidnet.weddingledger.pro_lifetime_intro`.
 - The public SDK keys are already in the repo secrets `RC_ANDROID_KEY` and
   `RC_IOS_KEY`.
-- Nothing to do here unless he wants the project renamed.
+- Open: the intro product has no package in the `default` offering yet, and the
+  Play side of both products has not been created.
 
 ## 3. Play Console
 
 - Create the app: name `Wedding Budget Ledger`, package `com.roidnet.weddingledger`, default language English (US),
   add Arabic as an additional language, app is free, contains in-app purchases.
-- One-time product: id `pro_lifetime`, name "Pro, one payment", price 6.99 USD,
-  let Play generate the local prices. Non-consumable, no subscription.
+- One-time products, let Play generate the local prices, no subscription:
+  `pro_lifetime` at 6.99 USD ("Pro, one payment") and `pro_lifetime_intro` at
+  4.99 USD ("Pro, launch offer").
 - Category: Lifestyle. Purpose, for the review notes: A wedding budget the couple keeps: every cost with its deposit, what is paid, what is owed, cost per guest.
 
 ## 4. Forms, in the order Play asks

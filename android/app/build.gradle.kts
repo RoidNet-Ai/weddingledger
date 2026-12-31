@@ -28,11 +28,16 @@ val admobAppId: String =
                     System.getenv("ALLOW_TEST_ADMOB") == "true"
                 val wantsRelease = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) } ||
                     System.getenv("ADMOB_RELEASE") == "true"
-                if (false) { // pinned real id below; test id only with allowTest
+                // The guard that used to sit here was disabled, so it protected nothing.
+                // It is live again, and it is pointed at the artifact that can actually
+                // reach a store: the app bundle. A proof lane builds an APK, and an APK
+                // that carries Google's test publisher goes to a phone, not to Play, so
+                // those lanes keep working; a bundle with the test publisher stops here.
+                val wantsBundle = gradle.startParameter.taskNames.any { it.contains("Bundle", ignoreCase = true) }
+                if (allowTest && wantsBundle) {
                     throw GradleException(
-                        "ADMOB_APP_ID_ANDROID resolved to Google's test publisher for a release build. " +
-                            "Inject the app's real AdMob application id, or pass -PallowTestAdmob=true " +
-                            "for a deliberate proof build."
+                        "ADMOB_APP_ID_ANDROID resolved to Google's test publisher for a store bundle build. " +
+                            "Inject the app's real AdMob application id; allowTestAdmob is for proof APKs only."
                     )
                 }
                 if (allowTest) "ca-app-pub-3940256099942544~3347511713" else "ca-app-pub-1953373847953177~2815218521"

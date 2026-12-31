@@ -79,7 +79,11 @@ jobs:
           set -eu
           flutter pub get
           if [ "${{ inputs.mode }}" = "release" ]; then
-            flutter build apk --release --target-platform android-arm64 --split-per-abi --dart-define=ADMOB_PROOF=false
+            # A release build carries the real AdMob ids, so it must also carry
+            # the real application id: env -u drops the proof-lane switch that
+            # would otherwise put Google's test publisher in the manifest and
+            # leave the SDK unable to fill the app's own units.
+            env -u ALLOW_TEST_ADMOB flutter build apk --release --target-platform android-arm64 --split-per-abi --dart-define=ADMOB_PROOF=false
           else
             flutter build apk --profile --target-platform android-arm64 --split-per-abi --dart-define=ADMOB_PROOF=true
           fi
