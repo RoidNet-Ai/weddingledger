@@ -28,6 +28,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/theme.dart';
 import 'package:weddingledger/data/store.dart';
+import 'package:weddingledger/ui/guests_page.dart';
+import 'package:weddingledger/ui/reports_page.dart';
+import 'package:weddingledger/ui/profile_page.dart';
+import 'package:weddingledger/ui/record_editor.dart';
+import 'package:weddingledger/ui/intro.dart';
 import 'package:weddingledger/ui/signature_page.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
@@ -179,6 +184,35 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   });
 }
 
+
+/// One page on its own at tablet width, in the app's own scope and theme.
+Future<void> _pumpPage(
+  WidgetTester tester,
+  AppController controller,
+  GlobalKey key,
+  Widget page, {
+  required bool arabic,
+}) async {
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: key,
+      child: AppScope(
+        controller: controller,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
+          locale: arabic ? const Locale('ar') : const Locale('en'),
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: page,
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 600));
+}
+
 void main() {
   // The test renderer draws shadows as solid shapes by default, which turns a
   // soft button shadow into a black ring. Draw the real shadow.
@@ -249,6 +283,23 @@ void main() {
       await _shoot(tester, homeKey, 'home$suffix');
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
+
+      // The five pages behind the tab bar, at the same tablet width, so the
+      // iPad set has ten screens to draw instead of four.
+      Future<void> inner(String name, Widget page) async {
+        final k = GlobalKey();
+        await _pumpPage(tester, controller, k, page, arabic: arabic);
+        await _shoot(tester, k, '$name$suffix');
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      }
+
+      await inner('guests', const GuestsPage());
+      await inner('reports', const ReportsPage());
+      await inner('profile', const ProfilePage());
+      await inner('editor',
+          RecordEditorPage(record: Map<String, dynamic>.from(_records[0])));
+      await inner('intro', IntroPages(onDone: () {}));
     }
   }, timeout: const Timeout(Duration(seconds: 180)));
 }
