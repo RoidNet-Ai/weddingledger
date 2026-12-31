@@ -75,11 +75,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
           });
         },
       ),
-      nativeTemplateStyle: NativeTemplateStyle(
-        templateType: TemplateType.small,
-        mainBackgroundColor: p.paper,
-        cornerRadius: 16,
-      ),
+      factoryId: 'listTile',
     );
     _ad = ad;
     ad.load();
