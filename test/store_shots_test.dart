@@ -311,7 +311,7 @@ void main() {
       await shoot('profile', const ProfilePage());
       await shoot('editor',
           RecordEditorPage(record: Map<String, dynamic>.from(_records[0])));
-      await shoot('intro', const IntroPages());
+      await shoot('intro', IntroPages(onDone: () {}));
     }, timeout: const Timeout(Duration(seconds: 120)));
   }
 }
