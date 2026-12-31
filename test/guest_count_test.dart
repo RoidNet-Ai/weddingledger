@@ -60,6 +60,40 @@ void main() {
     expect(formatAmount(45000, 'USD'), isNot(contains('45000')));
   });
 
+  test('the caret stays where the person is typing', () {
+    const formatter = GroupedNumberFormatter();
+
+    // Typing a digit at the end of a grouped value: the caret ends up after the
+    // digit just typed, not back at the start of the field.
+    var out = formatter.formatEditUpdate(
+      const TextEditingValue(text: '45,00', selection: TextSelection.collapsed(offset: 5)),
+      const TextEditingValue(text: '45,000', selection: TextSelection.collapsed(offset: 6)),
+    );
+    expect(out.text, '45,000');
+    expect(out.selection.baseOffset, 6);
+
+    // Typing in the middle: one digit added after the 1, and the caret stays
+    // after that digit even though a comma was inserted ahead of it.
+    out = formatter.formatEditUpdate(
+      const TextEditingValue(text: '1,234', selection: TextSelection.collapsed(offset: 1)),
+      const TextEditingValue(text: '19,234', selection: TextSelection.collapsed(offset: 2)),
+    );
+    expect(out.text, '19,234');
+    expect(out.selection.baseOffset, 2);
+  });
+
+  test('deleting a digit does not put it back', () {
+    const formatter = GroupedNumberFormatter();
+    // Backspace on the last digit of 45,000: the field must show 4,500, not
+    // 45,000 again with the caret in the wrong place.
+    final out = formatter.formatEditUpdate(
+      const TextEditingValue(text: '45,000', selection: TextSelection.collapsed(offset: 6)),
+      const TextEditingValue(text: '45,00', selection: TextSelection.collapsed(offset: 5)),
+    );
+    expect(out.text, '4,500');
+    expect(out.selection.baseOffset, 5);
+  });
+
   test('a typed amount is grouped as it is typed', () {
     const formatter = GroupedNumberFormatter();
     final out = formatter.formatEditUpdate(

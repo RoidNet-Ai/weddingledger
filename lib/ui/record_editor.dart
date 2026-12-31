@@ -13,6 +13,11 @@ import 'paywall.dart';
 
 /// Keeps a typed amount grouped as it is typed: digits in, thousands apart out.
 /// One formatter for every number field, so the app cannot print two formats.
+///
+/// The caret is carried by digit count, not by offset: the grouped string is
+/// longer than what was typed, so an offset copied across would land the caret
+/// in a different place on every keystroke. The number of digits to the left of
+/// the caret is the one thing that survives regrouping, so that is what moves.
 class GroupedNumberFormatter extends TextInputFormatter {
   const GroupedNumberFormatter();
 
@@ -22,11 +27,22 @@ class GroupedNumberFormatter extends TextInputFormatter {
     TextEditingValue newValue,
   ) {
     final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits.isEmpty) return newValue.copyWith(text: '');
+    if (digits.isEmpty) {
+      return const TextEditingValue(text: '', selection: TextSelection.collapsed(offset: 0));
+    }
     final grouped = groupDigits(digits);
+    final caret = newValue.selection.baseOffset.clamp(0, newValue.text.length);
+    final digitsBeforeCaret =
+        newValue.text.substring(0, caret).replaceAll(RegExp(r'[^0-9]'), '').length;
+    var offset = 0;
+    var seen = 0;
+    while (offset < grouped.length && seen < digitsBeforeCaret) {
+      if (grouped[offset] != ',') seen++;
+      offset++;
+    }
     return TextEditingValue(
       text: grouped,
-      selection: TextSelection.collapsed(offset: grouped.length),
+      selection: TextSelection.collapsed(offset: offset),
     );
   }
 }
