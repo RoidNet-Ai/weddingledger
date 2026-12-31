@@ -113,20 +113,41 @@ def frame(shot_cfg, lang, out, profile="apple"):
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     card_h = None
-    if bot and profile == "ipad":
+    phone_top = "auto"
+    if bot:
         # A card cut on purpose ends where its content ends. Left to the canvas
         # default it runs to the frame's bottom edge and the rest is blank paper,
         # which reads as an empty half-frame rather than a page continuing below.
+        # The same rule applies to a phone frame as to a tablet one: the Arabic
+        # settings page stopped at its export block and left 27.9% of the card
+        # bare below it, because the card kept a height the cut page no longer
+        # needed.
         from PIL import Image as _Image
         _w, _h = _Image.open(src).size
         pr = canvas2.PROFILES[profile]
         card_h = int(round(_h * pr["screen_w"] / _w * pr["phone_scale"]))
+        # The cut card is anchored to the frame's bottom edge, not floated up
+        # under the headline: a card that ends early with the canvas below it is
+        # the other half of the same defect. cap in canvas_html is H - top + 30k,
+        # so a top of H + 30k - card_h makes the card end exactly at the edge.
+        bleed = int(30 * pr["W"] / 1290)
+        if card_h > pr["H"] - int(pr["cap_lo"]) + bleed:
+            # The cut page is taller than the frame can hold even with the card
+            # starting at the highest top the layout allows. Then the card keeps
+            # the frame's own height and the capture is clipped by it, which is
+            # how every Play frame is drawn: on a 9:16 canvas the card shows the
+            # top of a 19.5:9 page. Cutting there would refuse the render, not
+            # fill the frame.
+            card_h = None
+        else:
+            phone_top = pr["H"] + bleed - card_h
     # A frame may be drawn at its own scale, declared in set_config with its
     # reason, when the page is too long to fit the card at the profile's scale.
     scale, _why = getattr(cfg, "SCALES", {}).get(
         (profile, capture, "en" if lang == "en" else "ar"), (None, None))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
+                               phone_top=phone_top,
                                phone_h=card_h, respect_floor=not bot,
                                phone_scale=scale)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
