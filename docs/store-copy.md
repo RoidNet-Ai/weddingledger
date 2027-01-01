@@ -19,9 +19,13 @@ Every cost, every deposit, and what is still unpaid
 
 The money side of a wedding, and only the money: every cost with its deposit date, what is paid, what is still owed, the next payment due, and a cost per guest that updates as the list changes. No marketplace, no vendor steering, nothing to sign up for. Works offline, in Arabic and English.
 
+Free: 30 costs, every report and the cost per guest. Watch a short ad to add 10 more. Pro is one payment, no subscription: it removes the ads and the limit. The free version shows non-personalised ads. Your costs stay on this phone unless you copy a backup.
+
 ## Full description, Arabic
 
 الجانب المالي من الزفاف، وهو فقط: كل تكلفة مع موعد عربونها، وما دُفع، وما بقي، والدفعة القادمة، وتكلفة الضيف الواحد التي تتغير مع تغير القائمة. لا سوق ولا توجيه إلى موردين، ولا حساب تسجّل فيه. يعمل دون إنترنت، بالعربية والإنجليزية.
+
+المجاني: 30 تكلفة، وكل التقارير، وتكلفة الضيف الواحد. شاهد إعلانًا قصيرًا لإضافة 10 تكاليف. النسخة الكاملة دفعة واحدة بلا اشتراك: تزيل الإعلانات والحد. تعرض النسخة المجانية إعلانات غير مخصصة. تبقى تكاليفك على هذا الهاتف ما لم تنسخ نسخة احتياطية.
 
 ## App Store
 
