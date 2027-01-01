@@ -10,7 +10,7 @@
   "motif": "rings",
   "homeVariant": "hero",
   "defaultCurrency": "USD",
-  "freeLimit": 20,
+  "freeLimit": 30,
   "private": true,
   "palette": {
     "paper": "#FAF4F2",
