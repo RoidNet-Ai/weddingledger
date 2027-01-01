@@ -370,6 +370,10 @@ void main() {
       await tester.pump();
       await tester.enterText(fields.at(1), '272700');
       await tester.pump(const Duration(milliseconds: 600));
+      // A store frame shows a page, not a text cursor: the field is typed into
+      // to reach a realistic state, then let go before the shot.
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump(const Duration(milliseconds: 200));
       await _shoot(tester, calcKey, 'calculator$suffix');
       await tester.pumpWidget(const SizedBox.shrink());
     }, timeout: const Timeout(Duration(seconds: 120)));
