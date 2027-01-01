@@ -159,13 +159,32 @@ def frame(shot_cfg, lang, out, profile="apple"):
     # reason, when the page is too long to fit the card at the profile's scale.
     scale, _why = getattr(cfg, "SCALES", {}).get(
         (profile, capture, "en" if lang == "en" else "ar"), (None, None))
+    meta = {}
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
                                phone_top=phone_top,
                                phone_h=card_h, respect_floor=not bot,
-                               phone_scale=scale)
+                               phone_scale=scale, meta=meta)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
-    return shot(html, out, size)
+    shot(html, out, size)
+    # The frame carries the numbers it was drawn from. A checker that has to
+    # decide whether the card fits its canvas cannot read that off the pixels -
+    # a clipped card and one drawn past the edge on purpose leave the same rows -
+    # so the composer writes both numbers beside the frame instead.
+    try:
+        import json as _json
+        _json.dump({
+            "frame": os.path.basename(out),
+            "capture": capture,
+            "lang": lang,
+            "profile": profile,
+            "phone_top": meta.get("phone_top"),
+            "phone_h": meta.get("phone_h"),
+            "canvas_h": size[1],
+        }, open(os.path.splitext(out)[0] + ".json", "w"), indent=1, sort_keys=True)
+    except Exception as exc:
+        print("sidecar: %s could not be written (%s)" % (out, exc))
+    return out
 
 
 def graphics(lang, out_dir):

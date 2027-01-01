@@ -75,7 +75,7 @@ PROFILES["ipad"] = TABLET
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None, respect_floor=True):
+                phone_h=None, respect_floor=True, meta=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
@@ -136,6 +136,12 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                             int(pr["phone_w"] * cap / float(phone_h)), over))
         if respect_floor:
             phone_h = max(phone_h, pr["floor"])
+    if meta is not None:
+        # The composer is the only place that knows these two numbers, and a
+        # checker deciding whether the card fits its canvas needs both: the
+        # pixels cannot tell a clipped card from one drawn past the edge.
+        meta["phone_top"] = int(phone_top)
+        meta["phone_h"] = int(phone_h)
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
