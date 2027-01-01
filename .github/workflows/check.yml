@@ -42,3 +42,24 @@ concurrency:
 jobs:
   check:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-check.yml@main
+
+  # Does the tree hold the frames the composer says it draws? Seconds, no
+  # captures, and it names the frames that exist in one and not the other. Runs
+  # here on weddingledger's own pushes for a few days before it is offered to the
+  # fleet: a check that has never run on a real push is a check nobody knows the
+  # noise level of.
+  #
+  # Pinned to the kit branch that carries the check until it is merged; switch to
+  # @main then.
+  frame-reproduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: RoidNet-Ai/roidnet-workflows
+          ref: feat/frame-reproduction-static
+          path: .kit
+      - name: Frames match the composer
+        run: python3 .kit/checks/frame_reproduction.py --repo .
