@@ -1,0 +1,73 @@
+/// What the money on the calculator is made of, from records the app holds.
+///
+/// Musa's ruling on #39: under the calculator's result, show the amount broken
+/// into what is paid and what is not, and the categories it is spread across.
+/// Display only - no new arithmetic that changes a number - and the parts have
+/// to add up to the total above them. That last part is the test, because a
+/// breakdown that drifts from the figure it explains is worse than no breakdown.
+class BreakdownLine {
+  const BreakdownLine({
+    required this.key,
+    required this.committed,
+    required this.paid,
+  });
+
+  /// The category id, or the app's "none" label for a record with no category.
+  final String key;
+  final num committed;
+  final num paid;
+
+  num get unpaid => committed - paid;
+}
+
+class RemainingBreakdown {
+  const RemainingBreakdown({
+    required this.lines,
+    required this.paid,
+    required this.unpaid,
+  });
+
+  final List<BreakdownLine> lines;
+  final num paid;
+  final num unpaid;
+
+  num get committed => paid + unpaid;
+
+  bool get isEmpty => lines.isEmpty;
+
+  /// One pass over the records. Committed is every row that counts; paid is the
+  /// rows the app already marks done, so the split is read, not recomputed.
+  static RemainingBreakdown from({
+    required List<Map<String, dynamic>> records,
+    required num Function(Map<String, dynamic>) amountOf,
+    required bool Function(Map<String, dynamic>) isDone,
+    required String groupField,
+    required String noneKey,
+  }) {
+    final committed = <String, num>{};
+    final paidBy = <String, num>{};
+    num paid = 0;
+    num unpaid = 0;
+    for (final record in records) {
+      final raw = groupField.isEmpty ? '' : '${record[groupField] ?? ''}'.trim();
+      final key = raw.isEmpty ? noneKey : raw;
+      final amount = amountOf(record);
+      committed[key] = (committed[key] ?? 0) + amount;
+      if (isDone(record)) {
+        paidBy[key] = (paidBy[key] ?? 0) + amount;
+        paid += amount;
+      } else {
+        unpaid += amount;
+      }
+    }
+    final lines = [
+      for (final entry in committed.entries)
+        BreakdownLine(
+          key: entry.key,
+          committed: entry.value,
+          paid: paidBy[entry.key] ?? 0,
+        ),
+    ]..sort((a, b) => b.committed.compareTo(a.committed));
+    return RemainingBreakdown(lines: lines, paid: paid, unpaid: unpaid);
+  }
+}
