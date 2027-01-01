@@ -45,6 +45,11 @@ jobs:
       - uses: browser-actions/setup-chrome@v1
       - name: Dependencies
         run: flutter pub get
+      - name: Run start
+        # The window the run started in, taken once before anything is written:
+        # the provenance check refuses a capture older than this, so it has to be
+        # the real start and not the moment the record is written.
+        run: echo "CAPTURE_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
       - name: Capture
         # The capture test leaves an existing PNG alone, so a checkout that
         # already carries a set would upload the old one. Delete first.
@@ -54,6 +59,15 @@ jobs:
           flutter test test/store_tablet_shots_test.dart --dart-define=CAPTURE_MODE=true
       - name: What was captured
         run: ls -l store/captures | head -40 && echo "count=$(ls store/captures | wc -l)"
+      - name: Write provenance
+        # The record is written by the run that shot the captures, and checked
+        # against itself in the same invocation. Reading the committed file first
+        # would compare this run's fresh work with the previous run's claim.
+        run: |
+          python3 store/screenshots/tools/capture_provenance.py \
+            --captures store/captures --write \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --started-at "$CAPTURE_STARTED_AT" --commit "$GITHUB_SHA"
       - name: Commit the captures
         run: |
           git config user.name "roidnet captures"
@@ -63,12 +77,16 @@ jobs:
             echo "captures are unchanged at this head; nothing to commit"
             exit 0
           fi
-          git commit -m "store captures: the app's own screenshots at ${GITHUB_SHA}"
+          git commit -m "store captures: the app's own screenshots at ${GITHUB_SHA}, run ${GITHUB_RUN_ID}"
           git push
       - name: render frames
         run: |
           pip install --quiet pillow numpy
-          HEAD=$(git rev-parse HEAD)
+          # The head comes from the run's own record, not from a value a person
+          # typed and not from HEAD: the record names the commit the captures
+          # were shot at, and the check refuses a capture older than the run.
+          python3 store/screenshots/tools/capture_provenance.py --captures store/captures --check
+          HEAD=$(python3 -c "import json;print(json.load(open('store/captures/PROVENANCE.json'))['commit'])")
           sed -i "s/\"captures_commit\": \"[^\"]*\"/\"captures_commit\": \"$HEAD\"/" store/screenshots/tools/set_config.py
           python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
           find store/screenshots -type f -name '*.png' | sort
