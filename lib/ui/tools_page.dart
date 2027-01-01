@@ -81,6 +81,25 @@ class ToolsPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
           ],
+        // Musa's ruling on #39: a small card from the records themselves, not a
+        // budget field - the app stores no budget and a wedding budget is not a
+        // month. Nothing new is stored here.
+        if (c.spec.tools.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          RemainingCard(
+            breakdown: RemainingBreakdown.from(
+              records: c.records,
+              amountOf: c.amountOf,
+              isDone: c.isDone,
+              groupField: c.spec.record.groupField,
+              noneKey: s.t('none'),
+            ),
+            arabic: arabic,
+            currency: c.currency,
+            label: (key) => key,
+            categories: false,
+          ),
+        ],
       ],
     );
   }
@@ -110,6 +129,28 @@ class _ToolPageState extends State<ToolPage> {
             input.options.isNotEmpty ? input.options.first.id : '';
       } else if (input.type == 'date') {
         _dates[input.id] = clock.now();
+      }
+    }
+  }
+
+  bool _prefilled = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_prefilled) return;
+    _prefilled = true;
+    // The committed field opens on the records' own total, and stays editable:
+    // a figure typed by hand over a breakdown read from the records is two
+    // numbers that can disagree on the same page. The card below says where the
+    // breakdown comes from, so an edited figure is still readable.
+    if (widget.tool.id != 'left') return;
+    final c = AppScope.of(context);
+    final total = RemainingBreakdown.totalOf(c.records, c.amountOf);
+    for (final input in widget.tool.inputs) {
+      final field = _controllers[input.id];
+      if (field != null && input.id == 'committed' && field.text.isEmpty) {
+        field.text = total == 0 ? '' : total.toStringAsFixed(0);
       }
     }
   }
@@ -316,12 +357,18 @@ class RemainingCard extends StatelessWidget {
     required this.arabic,
     required this.currency,
     required this.label,
+    this.categories = true,
   });
 
   final RemainingBreakdown breakdown;
   final bool arabic;
   final String currency;
   final String Function(String) label;
+
+  /// The tools page carries the three totals only: a category list there would
+  /// repeat the reports tab and bury the point, which is what the calculators
+  /// start from.
+  final bool categories;
 
   @override
   Widget build(BuildContext context) {
@@ -360,13 +407,17 @@ class RemainingCard extends StatelessWidget {
         children: [
           Text(s.t('breakdownTitle'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
+          line(s.t('recordsTotalLabel'), money(breakdown.committed)),
+          const SizedBox(height: 4),
           line(s.t('paidLabel'), money(breakdown.paid), strong: true),
           line(s.t('unpaidLabel'), money(breakdown.unpaid), strong: true),
-          const SizedBox(height: 6),
-          const Divider(height: 1),
-          const SizedBox(height: 6),
-          for (final row in breakdown.lines)
-            line(label(row.key), money(row.committed)),
+          if (categories) ...[
+            const SizedBox(height: 6),
+            const Divider(height: 1),
+            const SizedBox(height: 6),
+            for (final row in breakdown.lines)
+              line(label(row.key), money(row.committed)),
+          ],
         ],
       ),
     );
