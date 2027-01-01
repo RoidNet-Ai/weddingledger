@@ -14,6 +14,7 @@ import 'data/store.dart';
 import 'ui/extra_page.dart';
 import 'ui/intro.dart';
 import 'ui/library_page.dart';
+import 'ui/paywall.dart';
 import 'ui/records_page.dart';
 import 'ui/settings_page.dart';
 import 'ui/signature_page.dart';
@@ -57,6 +58,7 @@ class RoidApp extends StatefulWidget {
 class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   bool _resumed = true;
   late bool _intro = widget.showIntro;
+  bool _paywallAfterIntro = false;
 
   @override
   void initState() {
@@ -122,11 +124,17 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
               home: _intro
                   ? IntroPages(
                       onDone: () {
-                        setState(() => _intro = false);
+                        setState(() {
+                          _intro = false;
+                          _paywallAfterIntro = true;
+                        });
                         unawaited(_rememberIntroSeen());
                       },
                     )
-                  : RootShell(onExit: widget.onExit),
+                  : RootShell(
+                      onExit: widget.onExit,
+                      showPaywallOnStart: _paywallAfterIntro,
+                    ),
             ),
           );
         },
@@ -141,10 +149,14 @@ Future<void> _rememberIntroSeen() async {
 }
 
 class RootShell extends StatefulWidget {
-  const RootShell({super.key, this.onExit});
+  const RootShell({super.key, this.onExit, this.showPaywallOnStart = false});
 
   /// See [RoidApp.onExit].
   final VoidCallback? onExit;
+
+  /// True only on the first run, straight after onboarding: the paywall is
+  /// shown once there (owner rule), and closing it shows the discount.
+  final bool showPaywallOnStart;
 
   @override
   State<RootShell> createState() => _RootShellState();
@@ -152,6 +164,16 @@ class RootShell extends StatefulWidget {
 
 class _RootShellState extends State<RootShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.showPaywallOnStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(showPaywall(context));
+      });
+    }
+  }
 
   /// The two-second window belongs to the app, not to a screen: switching
   /// tabs and coming back must not count as the first press of a pair.
