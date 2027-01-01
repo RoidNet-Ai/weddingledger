@@ -44,7 +44,15 @@ def shot(html, path, size):
     _result = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                     "--hide-scrollbars", "--force-device-scale-factor=1", "--user-data-dir=" + _prof,
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
+                    "--virtual-time-budget=1500",
+                    # Virtual time expiring is not the compositor finishing: another
+                    # lane got a frame with 80,511 black pixels in a corner while the
+                    # two renders before it agreed. Wait for the stages.
+                    "--run-all-compositor-stages-before-draw",
+                    # Virtual time expiring is not the compositor finishing: a frame
+                    # came out with 80,511 black pixels in a corner while the two
+                    # renders before it agreed with each other. Wait for the stages.
+                    "--screenshot=" + path,
                     "file://" + hp], capture_output=True, text=True, timeout=180)
     _shutil.rmtree(_prof, ignore_errors=True)
     if not os.path.exists(path):
