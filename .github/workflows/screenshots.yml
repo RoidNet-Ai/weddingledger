@@ -90,6 +90,24 @@ jobs:
           sed -i "s/\"captures_commit\": \"[^\"]*\"/\"captures_commit\": \"$HEAD\"/" store/screenshots/tools/set_config.py
           python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
           find store/screenshots -type f -name '*.png' | sort
+      - name: Commit the frames
+        # The frames are rendered from the captures this run wrote, so they belong
+        # in the same run. Left uncommitted, the tree keeps yesterday's frames
+        # beside today's captures - the same drift as a stale capture, only
+        # quieter. Committed only when the bytes change, so the history does not
+        # fill with identical PNGs, and the tree's frames then match the artifact
+        # at the same commit by construction rather than by remembering.
+        run: |
+          git config user.name "roidnet captures"
+          git config user.email "captures@roidnet.invalid"
+          git add store/screenshots
+          if git diff --cached --quiet; then
+            echo "frames are unchanged at this head; nothing to commit"
+            exit 0
+          fi
+          HEAD=$(python3 -c "import json;print(json.load(open('store/captures/PROVENANCE.json'))['commit'])")
+          git commit -m "store frames: rendered from the captures at ${HEAD}, run ${GITHUB_RUN_ID}"
+          git push
       - uses: actions/upload-artifact@v4
         if: always()
         with:
