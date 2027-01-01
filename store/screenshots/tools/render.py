@@ -41,6 +41,12 @@ def shot(html, path, size):
         f.write(html)
     import shutil as _shutil
     _prof = tempfile.mkdtemp(prefix="chrome-shot-")
+    # The shot budget scales with the canvas. Waiting for every compositor stage
+    # is the point of the flag above, but it costs time in proportion to pixels:
+    # a 3840x2560 graphic timed out at 180 s after the flag went in, having
+    # rendered fine before it. Four megapixels is where a phone or tablet frame
+    # sits comfortably; above it the budget triples.
+    shot_budget = 420 if size[0] * size[1] > 4_000_000 else 180
     _result = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                     "--hide-scrollbars", "--force-device-scale-factor=1", "--user-data-dir=" + _prof,
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
@@ -53,7 +59,7 @@ def shot(html, path, size):
                     # came out with 80,511 black pixels in a corner while the two
                     # renders before it agreed with each other. Wait for the stages.
                     "--screenshot=" + path,
-                    "file://" + hp], capture_output=True, text=True, timeout=180)
+                    "file://" + hp], capture_output=True, text=True, timeout=shot_budget)
     _shutil.rmtree(_prof, ignore_errors=True)
     if not os.path.exists(path):
         raise RuntimeError("render failed: %s rc=%s stderr=%s" % (path, _result.returncode, _result.stderr[-1000:]))
