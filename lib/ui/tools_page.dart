@@ -134,12 +134,18 @@ class _ToolPageState extends State<ToolPage> {
   }
 
   bool _prefilled = false;
+  bool _userEdited = false;
+  AppController? _watching;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_prefilled) return;
     _prefilled = true;
+    if (widget.tool.id == 'left') {
+      _watching = AppScope.of(context);
+      _watching!.addListener(_onRecordsChanged);
+    }
     // The committed field opens on the records' own total, and stays editable:
     // a figure typed by hand over a breakdown read from the records is two
     // numbers that can disagree on the same page. The card below says where the
@@ -155,8 +161,29 @@ class _ToolPageState extends State<ToolPage> {
     }
   }
 
+  /// The records changed while this page was open. A figure the person typed is
+  /// theirs and stays; a figure we filled is ours and follows the records. Fill
+  /// once on open is not enough on its own - it leaves a stale total on screen
+  /// if a record is added in another tab - and filling on every rebuild is
+  /// worse, because it pulls the number out from under someone mid-edit.
+  void _onRecordsChanged() {
+    if (_userEdited || !mounted) return;
+    final c = _watching;
+    if (c == null) return;
+    final total = RemainingBreakdown.totalOf(c.records, c.amountOf);
+    final field = _controllers['committed'];
+    if (field != null && total > 0) {
+      final next = total.toStringAsFixed(0);
+      if (field.text != next) {
+        field.text = next;
+        setState(() {});
+      }
+    }
+  }
+
   @override
   void dispose() {
+    _watching?.removeListener(_onRecordsChanged);
     for (final controller in _controllers.values) {
       controller.dispose();
     }
@@ -250,7 +277,10 @@ class _ToolPageState extends State<ToolPage> {
                 // The result goes through formatAmount, so the field a person
                 // types into has to group too or the screen shows two formats.
                 inputFormatters: const [GroupedNumberFormatter()],
-                onChanged: (_) => setState(() {}),
+                onChanged: (_) {
+                  if (input.id == 'committed') _userEdited = true;
+                  setState(() {});
+                },
                 decoration: InputDecoration(labelText: input.label(arabic)),
               )
             else if (input.type == 'choice')
