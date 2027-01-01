@@ -326,7 +326,7 @@ class _RewardedOfferCard extends StatefulWidget {
 }
 
 class _RewardedOfferCardState extends State<_RewardedOfferCard> {
-  static const int _grant = 3;
+  static const int _grant = 10;
   bool _busy = false;
 
   Future<void> _watch(AppController c) async {
@@ -355,9 +355,9 @@ class _RewardedOfferCardState extends State<_RewardedOfferCard> {
     return ValueListenableBuilder<bool>(
       valueListenable: Billing.isPro,
       builder: (context, pro, _) {
-        // Only while the free limit is close enough to matter, and only while
-        // there is something left to buy with the reward.
-        final near = c.records.length >= c.spec.freeLimit - _grant;
+        // Visible well before the free limit runs out (owner rule), from
+        // half the limit, while there is something left to buy with it.
+        final near = c.records.length >= c.spec.freeLimit ~/ 2;
         if (pro || !near || c.records.length < c.bonusRecords) {
           return const SizedBox.shrink();
         }

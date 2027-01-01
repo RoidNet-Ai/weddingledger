@@ -177,7 +177,7 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FactRow(label: s.t('version'), value: '1.0.1'),
+              FactRow(label: s.t('version'), value: '1.0.2'),
               FactRow(label: 'Package', value: c.spec.package),
             ],
           ),
