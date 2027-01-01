@@ -372,7 +372,15 @@ class RemainingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (breakdown.isEmpty) return const SizedBox.shrink();
+    if (breakdown.isEmpty) {
+      // A simple empty state rather than a row of zeros: a card of zeros reads
+      // as a wedding with no costs, which is not what an empty list means.
+      final strings = AppScope.of(context).strings;
+      return SectionCard(
+        child: Text(strings.t('recordsEmptyTotals'),
+            style: Theme.of(context).textTheme.bodyMedium),
+      );
+    }
     final s = AppScope.of(context).strings;
     final theme = Theme.of(context);
     final p = Palette.of(AppScope.of(context).spec, theme.brightness);
