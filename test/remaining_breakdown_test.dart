@@ -56,6 +56,21 @@ void main() {
     expect(summed + remainder, budget);
   });
 
+  test('the field the calculator opens with is the records total', () {
+    // Musa's point on #39: a hand-typed committed figure over a breakdown read
+    // from the records is two numbers that can disagree on one page, so the
+    // field is prefilled with this and stays editable.
+    final records = [
+      row('venue', 120000, true),
+      row('catering', 90000, false),
+      row('photo', 40000, false),
+      row('dress', 22700, true),
+    ];
+    final total = RemainingBreakdown.totalOf(records, (r) => r['amount'] as num);
+    expect(total, 272700);
+    expect(total, build(records).committed);
+  });
+
   test('a line carries its own paid and unpaid parts', () {
     final b = build([
       row('venue', 120000, true),

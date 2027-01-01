@@ -40,6 +40,17 @@ class RemainingBreakdown {
   /// and the committed total plus this remainder accounts for the budget.
   num remainderFrom(num budget) => budget - committed;
 
+  /// The committed total in the records, which is what the calculator's field is
+  /// filled with when it opens. Kept here so the field and the card below it
+  /// cannot compute the same total two ways - Musa's point on #39: a hand-typed
+  /// figure over a breakdown read from the records is two numbers that can
+  /// disagree on one page.
+  static num totalOf(
+    List<Map<String, dynamic>> records,
+    num Function(Map<String, dynamic>) amountOf,
+  ) =>
+      records.fold<num>(0, (sum, record) => sum + amountOf(record));
+
   /// One pass over the records. Committed is every row that counts; paid is the
   /// rows the app already marks done, so the split is read, not recomputed.
   static RemainingBreakdown from({
