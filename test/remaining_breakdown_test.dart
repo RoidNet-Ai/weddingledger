@@ -36,6 +36,26 @@ void main() {
     expect(summed, b.committed, reason: 'the categories must sum to the total');
   });
 
+  test('the walk from the budget to the remainder holds end to end', () {
+    // Musa's sentence ties the breakdown to the remainder on screen. Rather
+    // than choose which noun «المتبقي» means, the whole chain is asserted: the
+    // categories explain the committed total, and the committed total plus the
+    // remainder accounts for the budget the person typed in.
+    const budget = 300000;
+    final b = build([
+      row('venue', 120000, true),
+      row('catering', 90000, false),
+      row('photo', 40000, false),
+      row('dress', 22700, true),
+    ]);
+    final remainder = b.remainderFrom(budget);
+    expect(remainder, 27300);
+    final summed = b.lines.fold<num>(0, (sum, line) => sum + line.committed);
+    expect(summed, b.committed);
+    expect(b.committed + remainder, budget);
+    expect(summed + remainder, budget);
+  });
+
   test('a line carries its own paid and unpaid parts', () {
     final b = build([
       row('venue', 120000, true),

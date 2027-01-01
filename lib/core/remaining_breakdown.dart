@@ -35,6 +35,11 @@ class RemainingBreakdown {
 
   bool get isEmpty => lines.isEmpty;
 
+  /// The remainder the calculator shows for a given budget. Kept here so the
+  /// walk can be asserted end to end: the parts explain the committed total,
+  /// and the committed total plus this remainder accounts for the budget.
+  num remainderFrom(num budget) => budget - committed;
+
   /// One pass over the records. Committed is every row that counts; paid is the
   /// rows the app already marks done, so the split is read, not recomputed.
   static RemainingBreakdown from({
