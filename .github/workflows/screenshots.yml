@@ -78,6 +78,10 @@ jobs:
             exit 0
           fi
           git commit -m "store captures: the app's own screenshots at ${GITHUB_SHA}, run ${GITHUB_RUN_ID}"
+          # Someone may push to the branch while the captures are being shot; a
+          # rebase before the push keeps the run from failing on a race it did
+          # not cause, and the frame commit below has to rebase onto this one.
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
       - name: render frames
         run: |
@@ -107,6 +111,7 @@ jobs:
           fi
           HEAD=$(python3 -c "import json;print(json.load(open('store/captures/PROVENANCE.json'))['commit'])")
           git commit -m "store frames: rendered from the captures at ${HEAD}, run ${GITHUB_RUN_ID}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
       - uses: actions/upload-artifact@v4
         if: always()
