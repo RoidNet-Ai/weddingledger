@@ -156,7 +156,7 @@ class _ToolPageState extends State<ToolPage> {
     for (final input in widget.tool.inputs) {
       final field = _controllers[input.id];
       if (field != null && input.id == 'committed' && field.text.isEmpty) {
-        field.text = total == 0 ? '' : total.toStringAsFixed(0);
+        field.text = total == 0 ? '' : groupDigits(total.toStringAsFixed(0));
       }
     }
   }
@@ -173,7 +173,7 @@ class _ToolPageState extends State<ToolPage> {
     final total = RemainingBreakdown.totalOf(c.records, c.amountOf);
     final field = _controllers['committed'];
     if (field != null && total > 0) {
-      final next = total.toStringAsFixed(0);
+      final next = groupDigits(total.toStringAsFixed(0));
       if (field.text != next) {
         field.text = next;
         setState(() {});
