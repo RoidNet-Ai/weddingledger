@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/remaining_breakdown.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
@@ -268,10 +269,104 @@ class _ToolPageState extends State<ToolPage> {
               ],
             ),
           ),
+          if (tool.id == 'left') ...[
+            const SizedBox(height: 14),
+            RemainingCard(
+              breakdown: RemainingBreakdown.from(
+                records: c.records,
+                amountOf: c.amountOf,
+                isDone: c.isDone,
+                groupField: c.spec.record.groupField,
+                noneKey: s.t('none'),
+              ),
+              arabic: arabic,
+              currency: c.currency,
+              label: (key) {
+                final field = c.spec.field(c.spec.record.groupField);
+                if (field == null) return key;
+                for (final option in field.options) {
+                  if (option.id == key) return option.label(arabic);
+                }
+                return key;
+              },
+            ),
+          ],
           if (tool.note(arabic).isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(tool.note(arabic), style: theme.textTheme.bodySmall),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The breakdown under the calculator's result: what the committed money is
+/// made of, read from the records the app already holds.
+///
+/// Musa's ruling on #39 asked for this under the result rather than as a new
+/// screen, because the reader of that calculator is asking one question and the
+/// answer is only trustworthy if it shows its parts. Nothing here computes a
+/// new figure: paid and unpaid are the app's own done flag, and the category
+/// lines are the same amounts grouped.
+class RemainingCard extends StatelessWidget {
+  const RemainingCard({
+    super.key,
+    required this.breakdown,
+    required this.arabic,
+    required this.currency,
+    required this.label,
+  });
+
+  final RemainingBreakdown breakdown;
+  final bool arabic;
+  final String currency;
+  final String Function(String) label;
+
+  @override
+  Widget build(BuildContext context) {
+    if (breakdown.isEmpty) return const SizedBox.shrink();
+    final s = AppScope.of(context).strings;
+    final theme = Theme.of(context);
+    final p = Palette.of(AppScope.of(context).spec, theme.brightness);
+    String money(num value) => formatAmount(value, currency, arabic: arabic);
+
+    Widget line(String name, String amount, {bool strong = false}) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  name,
+                  style: strong
+                      ? theme.textTheme.titleSmall
+                      : theme.textTheme.bodyMedium,
+                ),
+              ),
+              Text(
+                amount,
+                style: (strong
+                        ? theme.textTheme.titleSmall
+                        : theme.textTheme.bodyMedium)
+                    ?.copyWith(color: strong ? p.primary : null),
+              ),
+            ],
+          ),
+        );
+
+    return SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.t('breakdownTitle'), style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          line(s.t('paidLabel'), money(breakdown.paid), strong: true),
+          line(s.t('unpaidLabel'), money(breakdown.unpaid), strong: true),
+          const SizedBox(height: 6),
+          const Divider(height: 1),
+          const SizedBox(height: 6),
+          for (final row in breakdown.lines)
+            line(label(row.key), money(row.committed)),
         ],
       ),
     );
