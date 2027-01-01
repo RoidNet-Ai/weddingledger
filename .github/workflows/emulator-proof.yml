@@ -9,11 +9,11 @@ on:
       version_name:
         description: 'Version name (empty keeps pubspec)'
         required: false
-        default: '1.0.1'
+        default: '1.0.2'
       version_code:
         description: 'Version code (empty keeps pubspec)'
         required: false
-        default: '2'
+        default: '4'
       send_telegram:
         description: 'Send the proved APK to the Telegram group'
         required: false
