@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app.dart';
 import '../core/billing.dart';
@@ -12,11 +11,12 @@ import 'widgets.dart';
 /// because a close is what opens the launch offer.
 enum PaywallOutcome { bought, closed }
 
-/// The paywall, then the launch offer if this is the first time it is closed.
+/// The paywall, then the launch offer every time it is closed without
+/// buying (owner rule 2026-12-15, all apps).
 ///
 /// The order is the promise: the wall first, at the real standard price; the
-/// discount only for someone who has already said no once, and only once. A
-/// discount shown before the price is a price, not an offer.
+/// discount only for someone who has already said no once. A discount shown
+/// before the price is a price, not an offer.
 Future<void> showPaywall(BuildContext context) async {
   final outcome = await showModalBottomSheet<PaywallOutcome>(
     context: context,
@@ -25,10 +25,6 @@ Future<void> showPaywall(BuildContext context) async {
     builder: (_) => const PaywallSheet(),
   );
   if (outcome != PaywallOutcome.closed) return;
-
-  final prefs = await SharedPreferences.getInstance();
-  if (prefs.getBool(_offerSeenKey) ?? false) return;
-  await prefs.setBool(_offerSeenKey, true);
   if (!context.mounted) return;
   await showModalBottomSheet<void>(
     context: context,
@@ -37,8 +33,6 @@ Future<void> showPaywall(BuildContext context) async {
     builder: (_) => const LaunchOfferSheet(),
   );
 }
-
-const String _offerSeenKey = 'launch_offer_seen';
 
 class PaywallSheet extends StatefulWidget {
   const PaywallSheet({super.key});
