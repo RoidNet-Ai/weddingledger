@@ -1,12 +1,12 @@
 {
  "attempt": 1,
- "commit": "97230ef090cf733f72a0f65fd25502816a474263",
+ "commit": "9c382186c8111dfa784afca46125c23da13cce44",
  "count": 48,
  "files": {
-  "calculator.png": "fdb191624f0ae9d455c644307af79df35fbe72d0ca1bada356642ea1a8fec141",
-  "calculator_ar.png": "99275a76a3c19c91176c524bab9578681dceb7c3f10977da50fa36fa063e79b2",
-  "calculator_ar_tablet.png": "3db3eb3b8c0a3d1d2084483f7b20248add5979af774028ae68339c226ad8a4eb",
-  "calculator_tablet.png": "8d367fa31556a3892d748f229ca3e1abe0da44b0043cffd40052bac995ec3495",
+  "calculator.png": "edbfec8852025348d1e9b853a0c45e00401ccdcedbd4e5b3bcaae33ca628f2be",
+  "calculator_ar.png": "bb5e3a8fb206d27b38218789e509587024414b2cdef6da98dcc93ef9ce9826d2",
+  "calculator_ar_tablet.png": "15db58d9689faa10216b835e35ea625523fc456ca6ff789e6111d405a519fb8d",
+  "calculator_tablet.png": "a7ee44591385fca3ecde740fecc943822e19a21faad5dce04208994352fe8701",
   "chapter.png": "cff31d3b418bdb7f34078560421decdc0a7f4f6d6b4c0870752f0a795d61c141",
   "chapter_ar.png": "c57f42f24014960da4596bfee2b2e1d624990ee592adc2f67efbc70b6e3461d6",
   "chapter_ar_tablet.png": "dc99d074dac6a1bb21ca04b54ea734fad8486b9efb109dad78f5fd11f0884c6b",
@@ -52,8 +52,8 @@
   "tab_tools_ar_tablet.png": "ff007be660b13245bfd8a09fa57072b799da16ba61da3b17b726802bc7d173bf",
   "tab_tools_tablet.png": "0d6a93515f5b25ab660633097799a7e40921fcfa9c85b093662226366037f677"
  },
- "run_id": "53067291918",
+ "run_id": "53067769790",
  "schema": 1,
- "started_at": "2027-01-01T01:12:14Z",
- "written_at": "2027-01-01T01:12:55Z"
+ "started_at": "2027-01-01T01:15:59Z",
+ "written_at": "2027-01-01T01:16:51Z"
 }
