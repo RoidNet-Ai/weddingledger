@@ -55,8 +55,15 @@ PLAY = [
                    "12 بندا ومبلغ كلي واحد دون جداول"),
     ("tab_library", (66, 79), "The vendor questions, answered before you sign",
                    "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("calculator", (50, 49), "What is left, worked out from the budget you set",
-                   "المبلغ المتبقي محسوب من ميزانيتك"),
+    # Slot 06 is the editor, not the calculator. The calculator page's content
+    # is 1170x1055 px inside a 1170x2900 capture: a landscape block that fills
+    # 38% of its own screen, against a portrait card (864x1420 on Play). Filling
+    # that card from it means scaling 1.7x, which keeps 43% of the width and cuts
+    # the form's own fields off both sides, so no crop of that screen fills a
+    # frame without cutting the form. The editor screen fills 91% of its capture
+    # and carries the caption the set already had for it on the App Store.
+    ("editor", (46, 14), "A cost added in seconds, with its date and its notes",
+                   "أضف بندا بسرعة مع موعده وملاحظاته"),
     ("tab_tools", (31, 34), "Three calculators, every figure worked out on your phone",
                    "3 حاسبات وكل رقم يحسب على هاتفك"),
     ("tab_settings", (50, 50), "Your budget leaves as a file you own",
