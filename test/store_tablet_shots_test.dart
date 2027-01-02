@@ -29,6 +29,7 @@ import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/theme.dart';
 import 'package:weddingledger/data/store.dart';
 import 'package:weddingledger/ui/guests_page.dart';
+import 'package:weddingledger/ui/library_page.dart';
 import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
@@ -338,6 +339,8 @@ void main() {
       }
 
       // No profile pump, for the reason given in store_shots_test.dart.
+      // A chapter opened: the tenth screen of the set, at tablet width too.
+      await inner('chapter', ChapterPage(chapter: controller.content.chapters.first));
       await inner('guests', const GuestsPage());
       await inner('reports', const ReportsPage());
       await inner('editor',
