@@ -23,6 +23,7 @@ import 'package:weddingledger/app.dart';
 import 'package:weddingledger/core/theme.dart';
 import 'package:weddingledger/data/store.dart';
 import 'package:weddingledger/ui/guests_page.dart';
+import 'package:weddingledger/ui/library_page.dart';
 import 'package:weddingledger/ui/reports_page.dart';
 import 'package:weddingledger/ui/record_editor.dart';
 import 'package:weddingledger/ui/intro.dart';
@@ -352,6 +353,11 @@ void main() {
       // No profile pump: lib/ui/profile_page.dart is the kit's child-profile
       // page, and this app's spec has no profile groups, so it draws an app
       // bar over an empty body. A blank frame is not a screen.
+      // A chapter opened: the library's own detail page, with its answers and
+      // its checklist. The set needs ten distinct screens and the tab bar plus
+      // the four inner pages give nine; this is the tenth, and it is a real page
+      // with its own content rather than a tab under a second heading.
+      await shoot('chapter', ChapterPage(chapter: controller.content.chapters.first));
       await shoot('guests', const GuestsPage());
       await shoot('reports', const ReportsPage());
       await shoot('editor',

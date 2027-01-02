@@ -151,9 +151,14 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _w, _h = _Image.open(src).size
         pr = canvas2.PROFILES[profile]
         card_h = int(round(_h * pr["screen_w"] / _w * pr["phone_scale"]))
+    # A frame whose caption is short leaves the canvas's own gap under it, which
+    # on Play read as a hole between the words and the card. PHONE_TOP pins the
+    # card's top for that frame instead of letting the auto layout decide.
+    top = getattr(cfg, "PHONE_TOP", {}).get(key)
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
-                               phone_h=card_h, respect_floor=not (bot or ends))
+                               phone_h=card_h, respect_floor=not (bot or ends),
+                               phone_top=("auto" if top is None else top))
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 

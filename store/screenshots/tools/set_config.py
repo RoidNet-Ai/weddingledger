@@ -32,14 +32,20 @@ APPLE = [
                    "12 بندا ومبلغ كلي واحد دون جداول"),
     ("tab_library", (66, 98), "The vendor questions, answered before you sign",
                    "أسئلة الموردين، بأجوبتها قبل التوقيع"),
-    ("calculator", (50, 8), "What is left, worked out from the budget you set",
-                   "المبلغ المتبقي محسوب من ميزانيتك"),
+    # Slot 06 is a chapter opened, not the calculator. The calculator page is
+    # 1170x1055 of content inside a 1170x2900 capture - a landscape block that
+    # fills 38% of its own screen - so it cannot fill a portrait card without
+    # cutting the form's own fields, and the set does not ship a frame that
+    # cannot be drawn whole. A chapter is a real, distinct page with its own
+    # answers and checklist, and it fills the card. The set stays at ten.
+    ("chapter", (46, 14), "What to ask, and what to check, before you sign",
+                   "ماذا تسأل وماذا تتحقق قبل أن توقّع"),
     ("tab_tools", (31, 98), "Three calculators, every figure worked out on your phone",
                    "3 حاسبات وكل رقم يحسب على هاتفك"),
     ("tab_settings", (50, 50), "Your budget leaves as a file you own",
                    "ميزانيتك تخرج في ملف خاص بك"),
     ("editor", (46, 14), "A cost added in seconds, with its date and its notes",
-                   "أضف بندا بسرعة مع موعده وملاحظاته"),
+                   "أضف بندًا بسرعة مع موعده وملاحظاته"),
     ("intro", (47, 49), "The budget is the wedding: every cost, its date, its state",
                    "الميزانية هي الزفاف: كل بند وموعده وحالته"),
 ]
@@ -63,7 +69,7 @@ PLAY = [
     # frame without cutting the form. The editor screen fills 91% of its capture
     # and carries the caption the set already had for it on the App Store.
     ("editor", (46, 14), "A cost added in seconds, with its date and its notes",
-                   "أضف بندا بسرعة مع موعده وملاحظاته"),
+                   "أضف بندًا بسرعة مع موعده وملاحظاته"),
     ("tab_tools", (31, 34), "Three calculators, every figure worked out on your phone",
                    "3 حاسبات وكل رقم يحسب على هاتفك"),
     ("tab_settings", (50, 50), "Your budget leaves as a file you own",
@@ -135,6 +141,14 @@ BOTTOMS = {
     ("apple", "tab_settings", "ar"): 1710,
     ("play", "tab_settings", "en"): 1840,
     ("play", "tab_settings", "ar"): 1710,
+}
+
+# The card's top, per frame, where the auto layout leaves too much air under the
+# caption. Play's slot 06 is a two-line caption over a card that started 90 px
+# below it, which read as a hole in the frame.
+PHONE_TOP = {
+    ("play", "editor", "en"): 700,
+    ("play", "editor", "ar"): 700,
 }
 
 SEARCH = {
