@@ -353,11 +353,25 @@ void main() {
       // No profile pump: lib/ui/profile_page.dart is the kit's child-profile
       // page, and this app's spec has no profile groups, so it draws an app
       // bar over an empty body. A blank frame is not a screen.
-      // A chapter opened: the library's own detail page, with its answers and
-      // its checklist. The set needs ten distinct screens and the tab bar plus
-      // the four inner pages give nine; this is the tenth, and it is a real page
-      // with its own content rather than a tab under a second heading.
-      await shoot('chapter', ChapterPage(chapter: controller.content.chapters.first));
+      // A chapter opened with its answers showing: the library's own detail
+      // page. Collapsed it is a list of five closed rows and the page ends at
+      // 59% of the screen, which leaves the frame's card bare under it; every
+      // row open is the same page in the state a person actually reads it in,
+      // and it fills. The longest chapter is the one shot, so the frame shows
+      // the most the page can hold.
+      final chapterKey = GlobalKey();
+      final longest = controller.content.chapters
+          .reduce((a, b) => a.items.length >= b.items.length ? a : b);
+      await _pumpPage(tester, controller, chapterKey, ChapterPage(chapter: longest),
+          arabic: arabic);
+      final rows = find.byType(ExpansionTile);
+      for (var i = 0; i < rows.evaluate().length; i++) {
+        await tester.tap(rows.at(i));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      await _shoot(tester, chapterKey, 'chapter$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
       await shoot('guests', const GuestsPage());
       await shoot('reports', const ReportsPage());
       await shoot('editor',

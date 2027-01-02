@@ -15,7 +15,7 @@ APP = {
     "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
     "motif": "envelope",
     "captures_dir": "store/captures",
-    "captures_commit": "951e51a",
+    "captures_commit": "dd60d7a",
 }
 
 # capture, offset, caption en, caption ar
@@ -38,7 +38,7 @@ APPLE = [
     # cutting the form's own fields, and the set does not ship a frame that
     # cannot be drawn whole. A chapter is a real, distinct page with its own
     # answers and checklist, and it fills the card. The set stays at ten.
-    ("chapter", (46, 14), "What to ask, and what to check, before you sign",
+    ("chapter", (0, 0), "What to ask, and what to check, before you sign",
                    "ماذا تسأل وماذا تتحقق قبل أن توقّع"),
     ("tab_tools", (31, 98), "Three calculators, every figure worked out on your phone",
                    "3 حاسبات وكل رقم يحسب على هاتفك"),

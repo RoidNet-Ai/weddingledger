@@ -339,8 +339,22 @@ void main() {
       }
 
       // No profile pump, for the reason given in store_shots_test.dart.
-      // A chapter opened: the tenth screen of the set, at tablet width too.
-      await inner('chapter', ChapterPage(chapter: controller.content.chapters.first));
+      // A chapter with its answers showing, at tablet width too: the same page
+      // and the same state as the phone capture.
+      final chapterKey = GlobalKey();
+      final longest = controller.content.chapters
+          .reduce((a, b) => a.items.length >= b.items.length ? a : b);
+      await _pumpPage(tester, controller, chapterKey, ChapterPage(chapter: longest),
+          arabic: arabic);
+      final rows = find.byType(ExpansionTile);
+      for (var i = 0; i < rows.evaluate().length; i++) {
+        await tester.tap(rows.at(i));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      await _shoot(tester, chapterKey, 'chapter$suffix');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
       await inner('guests', const GuestsPage());
       await inner('reports', const ReportsPage());
       await inner('editor',
