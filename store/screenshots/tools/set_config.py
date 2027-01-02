@@ -15,7 +15,7 @@ APP = {
     "palette": dict(primary="#6B4A63", paper="#FAF4F2", accent="#B08A3E", ink="#1C1719"),
     "motif": "envelope",
     "captures_dir": "store/captures",
-    "captures_commit": "3a2aefb",
+    "captures_commit": "951e51a",
 }
 
 # capture, offset, caption en, caption ar
@@ -102,6 +102,22 @@ OFFSETS = {
 # Settings carries a purchase card and a privacy line that names it; a store frame
 # does not sell, so the card ends in the blank band above that section and the page
 # reads as continuing below the frame.
+# Frames whose card ends where the screen's content ends, in capture rows.
+#
+# The calculator page is a short form: its last block is the "Left" figure and
+# the page under it is empty paper. Drawn to the canvas edge the frame showed
+# about 40% bare card under $27,300, in both languages and on all three surfaces.
+# The card now stops in the blank band under that block, so the frame ends on the
+# content instead of on emptiness.
+ENDS = {
+    ("apple", "calculator", "en"): 1150,
+    ("apple", "calculator", "ar"): 1080,
+    ("play", "calculator", "en"): 1150,
+    ("play", "calculator", "ar"): 1080,
+    ("ipad", "calculator", "en"): 1150,
+    ("ipad", "calculator", "ar"): 1080,
+}
+
 BOTTOMS = {
     ("ipad", "tab_settings", "en"): 1650,
     ("ipad", "tab_settings", "ar"): 1650,

@@ -73,6 +73,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         raise SystemExit("missing capture: " + src)
     shift = ""
     bot = None
+    ends = None
     if profile == "ipad":
         # A tablet offset is a row in the capture itself, cropped with PIL before
         # the card is built, because the number comes from the capture's own ink
@@ -80,7 +81,21 @@ def frame(shot_cfg, lang, out, profile="apple"):
         key = (profile, capture, "en" if lang == "en" else "ar")
         off = getattr(cfg, "OFFSETS", {}).get(key, 0)
         bot = getattr(cfg, "BOTTOMS", {}).get(key)
-        if off or bot:
+        ends = getattr(cfg, "ENDS", {}).get(key)
+        if ends:
+            # A card that ends where its screen's content ends: the capture is
+            # cropped there and the card is drawn to the crop, so the frame stops
+            # on the app's last block instead of on blank paper.
+            from PIL import Image
+            cropped = os.path.join(tempfile.gettempdir(),
+                                   "crop_%s_%s_%s_end.png" % (profile, capture, lang))
+            im = Image.open(src)
+            # The tablet offset is a row of the capture, so the crop keeps it:
+            # the card opens at the same row it always did and ends at the
+            # content instead of at the frame's bottom.
+            im.crop((0, off, im.width, ends)).save(cropped)
+            src = cropped
+        elif off or bot:
             from PIL import Image
             cropped = os.path.join(tempfile.gettempdir(),
                                    "crop_%s_%s_%d_%s.png" % (capture, lang, off, bot))
@@ -97,12 +112,13 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # and the card keeps its full height, so the page reads as continuing.
         key = (profile, capture, "en" if lang == "en" else "ar")
         bot = getattr(cfg, "BOTTOMS", {}).get(key)
-        if bot:
+        ends = getattr(cfg, "ENDS", {}).get(key)
+        if bot or ends:
             from PIL import Image
             cropped = os.path.join(tempfile.gettempdir(),
                                    "crop_%s_%s_%s.png" % (profile, capture, lang))
             im = Image.open(src)
-            im.crop((0, 0, im.width, bot)).save(cropped)
+            im.crop((0, 0, im.width, bot or ends)).save(cropped)
             src = cropped
     # The capture is drawn at the width the profile expects: 396 logical px for a
     # phone capture, 1032 for a tablet one. A fixed width here drew the tablet
@@ -113,7 +129,21 @@ def frame(shot_cfg, lang, out, profile="apple"):
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     card_h = None
-    if bot and profile == "ipad":
+    if ends:
+        # A frame whose card ends where its screen's content ends. The capture is
+        # cropped to the content and the card is drawn to that crop, so the frame
+        # ends in the app's last block instead of running to the canvas edge and
+        # filling the rest with blank paper.
+        from PIL import Image as _Image
+        _w, _h = _Image.open(src).size
+        pr = canvas2.PROFILES[profile]
+        inner_logical = _h * pr["screen_w"] / _w
+        # A phone offset shifts the screen in CSS inside the card, so the card is
+        # that much shorter than the crop. A tablet offset is a crop row, already
+        # taken out above; subtracting it again cut the last block in half.
+        offset_px = 0 if profile == "ipad" else (offset or 0)
+        card_h = int(round((inner_logical - offset_px) * pr["phone_scale"]))
+    elif bot and profile == "ipad":
         # A card cut on purpose ends where its content ends. Left to the canvas
         # default it runs to the frame's bottom edge and the rest is blank paper,
         # which reads as an empty half-frame rather than a page continuing below.
@@ -123,7 +153,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         card_h = int(round(_h * pr["screen_w"] / _w * pr["phone_scale"]))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
-                               phone_h=card_h, respect_floor=not bot)
+                               phone_h=card_h, respect_floor=not (bot or ends))
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
